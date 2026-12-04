@@ -55,8 +55,13 @@ export type EventRound = {
   xPollWinner: 'artist1' | 'artist2' | null
   solVoteWinner: 'artist1' | 'artist2' | null
   judgedAt: string | null
-  /** false when none of the three judging factors was recorded for this round (winnerSide is still authoritative). */
-  factorsRecorded: boolean
+  /**
+   * Every round here is judged: winnerSide is the decided result. This is
+   * false when only that final result was saved and not which way the human
+   * judge, X poll and SOL vote each went (most rounds before 2026-07-22, when
+   * the judging panel started saving the breakdown).
+   */
+  breakdownRecorded: boolean
 }
 
 type EventArtist = { name: string; wallet: string; profileId: string | null; profilePictureUrl: string | null; twitterHandle: string | null }
@@ -206,7 +211,7 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
         xPollWinner: resolveFactorSide(b.main_event_x_poll_winner, r1IsArtist1),
         solVoteWinner: resolveFactorSide(b.main_event_sol_vote_winner, r1IsArtist1),
         judgedAt: b.main_event_judged_at,
-        factorsRecorded: !!(b.main_event_human_judge || b.main_event_x_poll_winner || b.main_event_sol_vote_winner),
+        breakdownRecorded: !!(b.main_event_human_judge || b.main_event_x_poll_winner || b.main_event_sol_vote_winner),
       })
     })
 

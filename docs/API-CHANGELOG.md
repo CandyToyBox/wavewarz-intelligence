@@ -31,7 +31,7 @@ move · how to verify it yourself.
 - `/leaderboards/artists` takes `year` or `from` / `to`. Without them it is all-time, as before.
 - Every list response now echoes the `filters` it applied, and lists any parameter it did not recognise under `ignoredParams`. A malformed `year`, `from`, `to` or `wallet` returns 400.
 
-**Artist identity on each battle side.** New fields on `artist1` / `artist2` in `/battles` and `/battles/:id`: `profileId`, `artistName` (the curated profile name; on a Quick Battle the existing `name` is the song title as typed), and `audiusHandle` (the Audius account that uploaded the song, else the one on the profile). Events and the artist leaderboard gain `profileId`. Events gain `tie`, and each round gains `factorsRecorded`.
+**Artist identity on each battle side.** New fields on `artist1` / `artist2` in `/battles` and `/battles/:id`: `profileId`, `artistName` (the curated profile name; on a Quick Battle the existing `name` is the song title as typed), and `audiusHandle` (the Audius account that uploaded the song, else the one on the profile). Events and the artist leaderboard gain `profileId`. Events gain `tie`, and each round gains `breakdownRecorded`.
 
 **Corrections.**
 
@@ -40,7 +40,7 @@ move · how to verify it yourself.
 - On `/leaderboards/artists` and `/events`, `twitterHandle` now prefers the handle on the artist's profile over the last one typed on a battle.
 - Artist and song names lose stray leading and trailing spaces (" IndieZ" → "IndieZ"; 300+ Quick Battle song titles).
 
-**Known gaps (data, not code).** 116 of 155 official Main Event rounds have no judging factors recorded (`factorsRecorded: false`). Their `winnerSide` is correct, but judge and poll agreement can't be computed from them. Event numbers, team labels and X Space data are not in this API.
+**Known gaps (data, not code).** Every Main Event round is judged and `winnerSide` is its result. For 116 of the 155 standard rounds, mostly before 2026-07-22, only that final result was saved, not which way the human judge, X poll and SOL vote each went (`breakdownRecorded: false`, factor fields `null`). Leave those rounds out of judge or poll agreement stats. The events example in the docs used to show factor values for round 1783899858 that were never stored; it now shows the real nulls. Event numbers, team labels and X Space data are not in this API.
 
 **How much your numbers move:** no win, loss, volume or earnings figure changes. `twitterHandle` is filled in where it was empty; `wallet` changes only for the two sub-profiles; names lose surrounding spaces.
 

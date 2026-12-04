@@ -266,7 +266,7 @@ export default function ApiDocsPage() {
         id="events"
         method="GET"
         path="/api/public/events"
-        summary="Main Events grouped from individual rounds. A Main Event is typically 3 rounds (each its own battle_id from /api/public/battles) between the same two artists. Each round's winner is decided 2-of-3 (Human Judge + X Poll + SOL/Chart vote, entered by the WaveWarZ team through the admin judging panel). The EVENT winner is best-of-3: whoever wins the majority of rounds. Use this endpoint for the real event result — don't infer it from a single round's pool or volume. tie is true when a finished event ended level on rounds. Each round's factorsRecorded is false when none of the three judging factors was entered for it; the round's winnerSide is still authoritative, but don't compute judge or poll agreement from those rounds."
+        summary="Main Events grouped from individual rounds. A Main Event is typically 3 rounds (each its own battle_id from /api/public/battles) between the same two artists. Each round's winner is decided 2-of-3 (Human Judge + X Poll + SOL/Chart vote, entered by the WaveWarZ team through the admin judging panel). The EVENT winner is best-of-3: whoever wins the majority of rounds. Use this endpoint for the real event result — don't infer it from a single round's pool or volume. tie is true when a finished event ended level on rounds. Every round is judged and winnerSide is its result. breakdownRecorded is false when only that final result was saved and not which way each of the three factors went (most rounds before 2026-07-22); the factor fields are then null, so leave those rounds out of judge or poll agreement stats."
         params={[
           { name: 'subtype', type: 'string', desc: `"standard" | "charity" | "spotlight" | "prediction" — omit for all` },
           { name: 'live', type: 'boolean', desc: '"true" to return only events with a round currently live' },
@@ -293,7 +293,7 @@ export default function ApiDocsPage() {
       "startedAt": "2026-07-12T23:44:53.15946+00:00",
       "endsAt": "2026-07-13T00:46:57.808Z",
       "rounds": [
-        { "battleId": 1783899858, "roundNumber": 1, "winnerSide": "artist2", "artist1PoolSol": 0.0712, "artist2PoolSol": 0.3546, "artist1VolumeSol": 0.3655, "artist2VolumeSol": 0.36, "live": false, "url": "https://wavewarz.info/battles/1783899858", "humanJudgeWinner": "artist2", "xPollWinner": "artist1", "solVoteWinner": "artist2", "judgedAt": "2026-07-13T00:50:12.000Z" }
+        { "battleId": 1783899858, "roundNumber": 1, "winnerSide": "artist2", "artist1PoolSol": 0.0712, "artist2PoolSol": 0.3546, "artist1VolumeSol": 0.3655, "artist2VolumeSol": 0.36, "live": false, "url": "https://wavewarz.info/battles/1783899858", "humanJudgeWinner": null, "xPollWinner": null, "solVoteWinner": null, "judgedAt": null, "breakdownRecorded": false }
       ]
     }
   ]
