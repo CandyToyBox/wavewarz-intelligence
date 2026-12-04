@@ -18,6 +18,36 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-04 — Look up one artist, filter by artist and year, and better artist identity
+
+**Endpoints:** new `/artists/:id`; `/battles`, `/battles/:id`, `/events`, `/leaderboards/artists` — **Type:** ADDITIVE, plus CORRECTION for `twitterHandle` and for `wallet` on sub-profiles
+
+**Look up one artist.** `GET /artists/:id` returns one artist's all-time record: Main Event wins and losses (counted per event), Quick Battle wins and losses (counted per song; a self-battle counts one win and one loss), volume, earnings, every linked wallet, and their battles. `:id` can be a profile id, a wallet, the X or Audius handle on their profile (`@` optional), an exact profile name, or an Audius handle from their Quick Battle song links. `matchedBy` says which one matched. 404 if nothing matches; 409 with `candidates` if more than one artist does. The numbers come from the same code as each artist's page on wavewarz.info. `volumeSol` and `earnings` cover every battle the artist played, Community Battles included, so they are usually higher than the Main-Events-only figures on `/leaderboards/artists`.
+
+**Filters that used to be ignored.** Before this change, an unknown query parameter such as `artist` or `twitter` was silently ignored and the default feed came back. Now:
+
+- `/battles` takes `artist` (same lookup as `/artists/:id`, every linked wallet included), `wallet` (either side), and `year` or `from` / `to`.
+- `/events` takes `artist`, `year` or `from` / `to`, and `offset`, and returns `total` (the count before `limit`).
+- `/leaderboards/artists` takes `year` or `from` / `to`. Without them it is all-time, as before.
+- Every list response now echoes the `filters` it applied, and lists any parameter it did not recognise under `ignoredParams`. A malformed `year`, `from`, `to` or `wallet` returns 400.
+
+**Artist identity on each battle side.** New fields on `artist1` / `artist2` in `/battles` and `/battles/:id`: `profileId`, `artistName` (the curated profile name; on a Quick Battle the existing `name` is the song title as typed), and `audiusHandle` (the Audius account that uploaded the song, else the one on the profile). Events and the artist leaderboard gain `profileId`. Events gain `tie`, and each round gains `factorsRecorded`.
+
+**Corrections.**
+
+- `twitterHandle` on `/battles` and `/battles/:id` used to look only at an artist's primary wallet. It now uses every wallet linked to the artist and the artist's profile, and we filled in missing X and Audius handles on artist profiles from their own battle records. Quick Battle slots with an X handle: 1,948 → 2,440 of 3,028. Slots with at least one identity (profile, X or Audius): 3,028 of 3,028.
+- On `/leaderboards/artists` and `/events`, a sub-profile (an artist identity that battles from another artist's wallet, such as AI LUI or Taji Kamikaze) reported its database id in `wallet`. It now reports the on-chain wallet it battled from, with `profileId` telling the two identities apart. A sub-profile also no longer borrows the X handle of the wallet's owner: Taji Kamikaze showed Cannon Jones 973's handle and now shows none.
+- On `/leaderboards/artists` and `/events`, `twitterHandle` now prefers the handle on the artist's profile over the last one typed on a battle.
+- Artist and song names lose stray leading and trailing spaces (" IndieZ" → "IndieZ"; 300+ Quick Battle song titles).
+
+**Known gaps (data, not code).** 116 of 155 official Main Event rounds have no judging factors recorded (`factorsRecorded: false`). Their `winnerSide` is correct, but judge and poll agreement can't be computed from them. Event numbers, team labels and X Space data are not in this API.
+
+**How much your numbers move:** no win, loss, volume or earnings figure changes. `twitterHandle` is filled in where it was empty; `wallet` changes only for the two sub-profiles; names lose surrounding spaces.
+
+**Verify:** `curl "https://wavewarz.info/api/public/artists/cannonjones973"` returns Cannon Jones 973 with `twitterHandle: "cannonjones973"`. `curl "https://wavewarz.info/api/public/events?artist=Hurric4n3Ike&subtype=standard"` returns one event, GODCLOUD 2–1 Hurric4n3Ike. `curl "https://wavewarz.info/api/public/battles?twitter=x"` lists `twitter` under `ignoredParams`.
+
+---
+
 ## 2026-11-21 — Which arena ran each battle, and a volume correction
 
 **Endpoints:** `/battles` and `/battles/:id` (new `operatorId`, `operatorAttributionBasis`, `launcherWallet`; new `operator` filter on the list), new `/operators` — **Type:** ADDITIVE. `/stats` (`volume.totalSol`) and `/battles` (`volumeSol`) for 30 battles — **Type:** CORRECTION

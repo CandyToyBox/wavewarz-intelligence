@@ -2,6 +2,10 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { isBattleLive } from '@/lib/battle-metrics'
 import { canonicalSongKey } from '@/lib/song-identity'
+import {
+  loadProfileIndex, sideIdentity, resolveArtistScope, parseTimeWindow, unknownParams, SOLANA_WALLET,
+  type ProfileIndex, type MatchedBy,
+} from '@/lib/public-api/artist-identity'
 
 /**
  * Public battles list API — flat, paginated feed of every battle.
@@ -11,6 +15,10 @@ import { canonicalSongKey } from '@/lib/song-identity'
  *   type   - 'main' | 'quick' | 'community' (default: all types)
  *   live   - 'true' to return only the currently live battle
  *   operator - an operator id (see /api/public/operators), only that arena's battles
+ *   artist - one artist's battles: profile id, wallet, X/Audius handle or profile
+ *            name (same lookup as /api/public/artists/:id, linked wallets included)
+ *   wallet - battles where this exact wallet is on either side
+ *   year   - e.g. 2026; or from / to (ISO dates, to exclusive)
  *   limit  - default 50, max 200
  *   offset - default 0
  *
@@ -82,27 +90,24 @@ function normalizeFactorSide(raw: string | null, artist1Name: string | null): 'a
   return null
 }
 
-type ProfileInfo = { profilePictureUrl: string | null; twitterHandle: string | null }
 type ArtUrlByKey = Map<string, string | null>
 
 function resolveArtist(
-  wallet: string | null, name: string | null, twitter: string | null, musicLink: string | null,
-  profileByWallet: Map<string, ProfileInfo>, artByKey: ArtUrlByKey,
+  battleId: number, wallet: string | null, name: string | null, twitter: string | null, musicLink: string | null,
+  profiles: ProfileIndex, artByKey: ArtUrlByKey,
 ) {
-  const profile = wallet ? profileByWallet.get(wallet) : undefined
   const songKey = musicLink ? canonicalSongKey(musicLink, name) : null
   return {
-    name,
+    name: name?.trim() || null,
     wallet,
     musicLink,
-    profilePictureUrl: profile?.profilePictureUrl ?? null,
-    twitterHandle: (profile?.twitterHandle ?? twitter)?.replace(/^@/, '') || null,
+    ...sideIdentity(profiles.forSide(battleId, wallet), twitter, musicLink),
     albumArtUrl: songKey ? (artByKey.get(songKey) ?? null) : null,
   }
 }
 
 function toPublicBattle(
-  b: Row, now: number, profileByWallet: Map<string, ProfileInfo>, artByKey: ArtUrlByKey,
+  b: Row, now: number, profiles: ProfileIndex, artByKey: ArtUrlByKey,
 ) {
   const round = (n: number) => Math.round(n * 10000) / 10000
   const type = b.is_quick_battle ? 'quick' : b.is_community_battle ? 'community' : 'main'
@@ -111,8 +116,8 @@ function toPublicBattle(
     ? (Number(b.winner_artist_a) >= 0.5 ? 'artist1' : 'artist2')
     : null
 
-  const a1 = resolveArtist(b.artist1_wallet, b.artist1_name, b.artist1_twitter, b.artist1_music_link, profileByWallet, artByKey)
-  const a2 = resolveArtist(b.artist2_wallet, b.artist2_name, b.artist2_twitter, b.artist2_music_link, profileByWallet, artByKey)
+  const a1 = resolveArtist(b.battle_id, b.artist1_wallet, b.artist1_name, b.artist1_twitter, b.artist1_music_link, profiles, artByKey)
+  const a2 = resolveArtist(b.battle_id, b.artist2_wallet, b.artist2_name, b.artist2_twitter, b.artist2_music_link, profiles, artByKey)
 
   const factors = type === 'quick'
     ? {
@@ -162,6 +167,23 @@ export async function GET(request: Request) {
     const limit = Math.min(Math.max(Number(searchParams.get('limit')) || 50, 1), 200)
     const offset = Math.max(Number(searchParams.get('offset')) || 0, 0)
 
+    const tw = parseTimeWindow(searchParams)
+    if ('error' in tw) return NextResponse.json({ error: tw.error }, { status: 400, headers: corsHeaders() })
+    const wallet = searchParams.get('wallet')?.trim() ?? ''
+    if (wallet && !SOLANA_WALLET.test(wallet)) {
+      return NextResponse.json({ error: 'wallet must be a Solana address' }, { status: 400, headers: corsHeaders() })
+    }
+    const artistParam = searchParams.get('artist')?.trim() ?? ''
+    let artistIds: number[] | null = null
+    let artistFilter: { query: string; matchedBy: MatchedBy; profileId: string | null; displayName: string } | null = null
+    if (artistParam) {
+      const scope = await resolveArtistScope(artistParam)
+      if (!scope.ok) return NextResponse.json(scope.body, { status: scope.status, headers: corsHeaders() })
+      artistIds = scope.stats.allBattleIds
+      artistFilter = { query: artistParam, matchedBy: scope.matchedBy, profileId: scope.stats.profileId, displayName: scope.stats.displayName.trim() }
+    }
+    const ignored = unknownParams(searchParams, ['type', 'live', 'operator', 'artist', 'wallet', 'year', 'from', 'to', 'limit', 'offset'])
+
     const supabase = await createClient()
     let query = supabase
       .from('battles')
@@ -173,9 +195,13 @@ export async function GET(request: Request) {
     else if (type === 'quick') query = query.eq('is_quick_battle', true)
     else if (type === 'community') query = query.eq('is_community_battle', true)
     if (operator) query = query.eq('operator_id', operator)
+    if (wallet) query = query.or(`artist1_wallet.eq.${wallet},artist2_wallet.eq.${wallet}`)
+    if (artistIds) query = query.in('battle_id', artistIds.length ? artistIds : [-1])
+    if (tw.from) query = query.gte('created_at', tw.from)
+    if (tw.to) query = query.lt('created_at', tw.to)
 
     // Live battles are rare (WaveWarz runs one at a time) and recent, so pull
-    // a bounded recent window rather than paginating past the 1000-row cap.
+    // a bounded recent tw rather than paginating past the 1000-row cap.
     if (liveOnly) query = query.limit(50)
     else query = query.range(offset, offset + limit - 1)
 
@@ -184,9 +210,8 @@ export async function GET(request: Request) {
 
     const rows = (data ?? []) as Row[]
 
-    // Batch-resolve artist profile pictures/Twitter and Quick Battle album art
+    // Batch-resolve artist profiles (primary + linked wallets + overrides) and Quick Battle album art
     // in two extra queries rather than N+1 per battle.
-    const wallets = Array.from(new Set(rows.flatMap(b => [b.artist1_wallet, b.artist2_wallet]).filter((w): w is string => !!w)))
     const songKeys = Array.from(new Set(
       rows.flatMap(b => [
         b.artist1_music_link ? canonicalSongKey(b.artist1_music_link, b.artist1_name) : null,
@@ -194,29 +219,28 @@ export async function GET(request: Request) {
       ]).filter((k): k is string => !!k)
     ))
 
-    const [profilesRes, registryRes] = await Promise.all([
-      wallets.length
-        ? supabase.from('artist_profiles').select('primary_wallet,profile_picture_url,twitter_handle').in('primary_wallet', wallets)
-        : Promise.resolve({ data: [] }),
+    const [profiles, registryRes] = await Promise.all([
+      loadProfileIndex(rows.map(b => b.battle_id)),
       songKeys.length
         ? supabase.from('song_registry').select('permalink_key,artwork_url').in('permalink_key', songKeys)
         : Promise.resolve({ data: [] }),
     ])
 
-    const profileByWallet = new Map<string, ProfileInfo>(
-      (profilesRes.data ?? []).map((p: { primary_wallet: string; profile_picture_url: string | null; twitter_handle: string | null }) =>
-        [p.primary_wallet, { profilePictureUrl: p.profile_picture_url, twitterHandle: p.twitter_handle }])
-    )
     const artByKey: ArtUrlByKey = new Map(
       (registryRes.data ?? []).map((r: { permalink_key: string; artwork_url: string | null }) => [r.permalink_key, r.artwork_url])
     )
 
     const now = Date.now()
-    let battles = rows.map(b => toPublicBattle(b, now, profileByWallet, artByKey))
+    let battles = rows.map(b => toPublicBattle(b, now, profiles, artByKey))
     if (liveOnly) battles = battles.filter(b => b.live).slice(0, 1)
 
     return NextResponse.json({
       updatedAt: new Date().toISOString(),
+      filters: {
+        type: type ?? null, live: liveOnly, operator: operator || null, wallet: wallet || null,
+        artist: artistFilter, from: tw.from, to: tw.to, limit, offset,
+      },
+      ...(ignored.length ? { ignoredParams: ignored } : {}),
       count: battles.length,
       battles,
     }, { headers: corsHeaders() })
