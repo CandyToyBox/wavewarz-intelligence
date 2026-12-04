@@ -55,16 +55,22 @@ export type EventRound = {
   xPollWinner: 'artist1' | 'artist2' | null
   solVoteWinner: 'artist1' | 'artist2' | null
   judgedAt: string | null
+  /** false when none of the three judging factors was recorded for this round (winnerSide is still authoritative). */
+  factorsRecorded: boolean
 }
+
+type EventArtist = { name: string; wallet: string; profileId: string | null; profilePictureUrl: string | null; twitterHandle: string | null }
 
 export type MainEvent = {
   eventId: string
   eventSubtype: string
   live: boolean
-  artist1: { name: string; wallet: string; profilePictureUrl: string | null; twitterHandle: string | null }
-  artist2: { name: string; wallet: string; profilePictureUrl: string | null; twitterHandle: string | null }
+  artist1: EventArtist
+  artist2: EventArtist
   roundsWon: { artist1: number; artist2: number }
   winnerSide: 'artist1' | 'artist2' | null
+  /** true when the event is over and both artists won the same number of rounds. */
+  tie: boolean
   totalVolumeSol: number
   imageUrl: string | null
   startedAt: string
@@ -107,18 +113,23 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
 
   function resolveWallet(battleId: number, wallet: string, fallbackName: string, twitter: string | null) {
     const overrideId = overrideMap.get(`${battleId}|${wallet}`)
-    const profileId = overrideId ?? walletToProfileId.get(wallet)
+    const ownerId = walletToProfileId.get(wallet)
+    const profileId = overrideId ?? ownerId
     if (profileId) {
       const p = profileById.get(profileId)
+      // A sub-profile reassigned by override (e.g. "AI LUI") has no wallet of
+      // its own and doesn't own the battle row's X handle.
+      const viaOverride = !!overrideId && overrideId !== ownerId
       if (p) return {
         key: profileId,
-        wallet: p.primaryWallet ?? profileId,
-        name: p.displayName ?? fallbackName,
+        profileId,
+        wallet: p.primaryWallet ?? wallet,
+        name: (p.displayName ?? fallbackName).trim(),
         pfpUrl: p.pfpUrl,
-        twitterHandle: (p.twitter ?? twitter)?.replace(/^@/, '') || null,
+        twitterHandle: (p.twitter ?? (viaOverride ? null : twitter))?.replace(/^@/, '').trim() || null,
       }
     }
-    return { key: wallet, wallet, name: fallbackName, pfpUrl: null, twitterHandle: twitter?.replace(/^@/, '') || null }
+    return { key: wallet, profileId: null, wallet, name: fallbackName.trim(), pfpUrl: null, twitterHandle: twitter?.replace(/^@/, '').trim() || null }
   }
 
   function resolvedPairKey(b: RawBattle): string {
@@ -195,6 +206,7 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
         xPollWinner: resolveFactorSide(b.main_event_x_poll_winner, r1IsArtist1),
         solVoteWinner: resolveFactorSide(b.main_event_sol_vote_winner, r1IsArtist1),
         judgedAt: b.main_event_judged_at,
+        factorsRecorded: !!(b.main_event_human_judge || b.main_event_x_poll_winner || b.main_event_sol_vote_winner),
       })
     })
 
@@ -204,10 +216,11 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
       eventId: `event-${firstBattle.battle_id}`,
       eventSubtype: firstBattle.event_subtype ?? 'standard',
       live: rounds.some(r => r.live),
-      artist1: { name: r1.name, wallet: r1.wallet, profilePictureUrl: r1.pfpUrl, twitterHandle: r1.twitterHandle },
-      artist2: { name: r2.name, wallet: r2.wallet, profilePictureUrl: r2.pfpUrl, twitterHandle: r2.twitterHandle },
+      artist1: { name: r1.name, wallet: r1.wallet, profileId: r1.profileId, profilePictureUrl: r1.pfpUrl, twitterHandle: r1.twitterHandle },
+      artist2: { name: r2.name, wallet: r2.wallet, profileId: r2.profileId, profilePictureUrl: r2.pfpUrl, twitterHandle: r2.twitterHandle },
       roundsWon: { artist1: r1RoundWins, artist2: r2RoundWins },
       winnerSide: (r1RoundWins === r2RoundWins ? null : (r1RoundWins > r2RoundWins ? 'artist1' : 'artist2')) as 'artist1' | 'artist2' | null,
+      tie: r1RoundWins === r2RoundWins && !rounds.some(r => r.live),
       totalVolumeSol: round(totalVolume),
       imageUrl: firstBattle.image_url,
       startedAt: firstBattle.created_at,

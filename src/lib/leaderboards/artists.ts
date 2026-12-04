@@ -43,9 +43,16 @@ export type ArtistLeaderboardRow = {
   battles: number
   pfpUrl: string | null
   twitterHandle: string | null
+  /** artist_profiles id when the artist has a profile. */
+  profileId: string | null
+  /** An on-chain wallet the artist battled from. Same as `wallet` except for a
+   *  sub-profile (e.g. "AI LUI"), whose `wallet` is its profile id because it
+   *  has no wallet of its own. */
+  battleWallet: string
 }
 
-export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardRow[] }> {
+/** `from` / `to` (ISO, `to` exclusive) limit which Main Events count; omitted = all-time. */
+export async function getArtistLeaderboard(opts: { from?: string | null; to?: string | null } = {}): Promise<{ rows: ArtistLeaderboardRow[] }> {
   const supabase = await createClient()
   const [battlesRes, profilesRes, walletsRes, overridesRes, solPrice] = await Promise.all([
     // fetchAll paginates past the 1000-row cap; .then keeps the {data} shape.
@@ -61,7 +68,7 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
     // Note: event_subtype charity/spotlight filtered below (neq excludes NULLs in SQL)
     supabase
       .from('artist_profiles')
-      .select('artist_id,primary_wallet,display_name,profile_picture_url'),
+      .select('artist_id,primary_wallet,display_name,profile_picture_url,twitter_handle'),
     supabase
       .from('artist_wallets')
       .select('artist_id,wallet_address'),
@@ -74,9 +81,14 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
   ])
 
   // Filter out charity/spotlight/prediction — done in JS because SQL neq() excludes NULL rows
+  const fromMs = opts.from ? Date.parse(opts.from) : null
+  const toMs = opts.to ? Date.parse(opts.to) : null
   const battles = ((battlesRes.data ?? []) as RawBattle[]).filter(
     b => b.event_subtype !== 'charity' && b.event_subtype !== 'spotlight' && b.event_subtype !== 'prediction'
-  )
+  ).filter(b => {
+    const t = Date.parse(b.created_at)
+    return (fromMs === null || t >= fromMs) && (toMs === null || t < toMs)
+  })
 
   // Build wallet → Twitter handle map from battles (strip @ if present)
   const twitterByWallet = new Map<string, string>()
@@ -90,8 +102,11 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
   }
 
   // Build wallet → canonical profile map (merges multi-wallet artists)
-  const profileById = new Map<string, { primaryWallet: string; displayName: string | null; pfpUrl: string | null }>(
-    (profilesRes.data ?? []).map(p => [p.artist_id, { primaryWallet: p.primary_wallet, displayName: p.display_name, pfpUrl: p.profile_picture_url }])
+  const profileById = new Map<string, { primaryWallet: string; displayName: string | null; pfpUrl: string | null; twitter: string | null }>(
+    (profilesRes.data ?? []).map(p => [p.artist_id, {
+      primaryWallet: p.primary_wallet, displayName: p.display_name?.trim() || null, pfpUrl: p.profile_picture_url,
+      twitter: (p.twitter_handle as string | null)?.trim().replace(/^@/, '') || null,
+    }])
   )
   const walletToProfileId = new Map<string, string>()
   for (const p of profilesRes.data ?? []) {
@@ -105,12 +120,19 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
 
   function resolveWallet(battleId: number, wallet: string, fallbackName: string) {
     const overrideId = overrideMap.get(`${battleId}|${wallet}`)
-    const profileId = overrideId ?? walletToProfileId.get(wallet)
+    const ownerId = walletToProfileId.get(wallet)
+    const profileId = overrideId ?? ownerId
     if (profileId) {
       const p = profileById.get(profileId)
-      if (p) return { key: profileId, wallet: p.primaryWallet ?? profileId, name: p.displayName ?? fallbackName, pfpUrl: p.pfpUrl, twitterHandle: (p.primaryWallet && twitterByWallet.get(p.primaryWallet)) ?? twitterByWallet.get(wallet) ?? null }
+      // A sub-profile reassigned by override doesn't own the wallet's X handle.
+      const viaOverride = !!overrideId && overrideId !== ownerId
+      if (p) return {
+        key: profileId, profileId, wallet: p.primaryWallet ?? profileId, battleWallet: p.primaryWallet ?? wallet,
+        name: p.displayName ?? fallbackName.trim(), pfpUrl: p.pfpUrl,
+        twitterHandle: p.twitter ?? (viaOverride ? null : ((p.primaryWallet && twitterByWallet.get(p.primaryWallet)) || twitterByWallet.get(wallet) || null)),
+      }
     }
-    return { key: wallet, wallet, name: fallbackName, pfpUrl: null, twitterHandle: twitterByWallet.get(wallet) ?? null }
+    return { key: wallet, profileId: null, wallet, battleWallet: wallet, name: fallbackName.trim(), pfpUrl: null, twitterHandle: twitterByWallet.get(wallet) ?? null }
   }
 
   // Build pair key using resolved keys so multi-wallet artists group correctly
@@ -153,7 +175,7 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
   // For each event: count rounds won by each artist, majority wins the event.
   // Volume + earnings are accumulated from every round regardless of tie.
   const map = new Map<string, {
-    wallet: string; name: string; events: number; wins: number; losses: number
+    wallet: string; battleWallet: string; profileId: string | null; name: string; events: number; wins: number; losses: number
     totalVolume: number; totalEarnings: number; winRate: number
     pfpUrl: string | null; twitterHandle: string | null
   }>()
@@ -198,7 +220,7 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
     // If r1RoundWins === r2RoundWins the event is a draw — events++ but no W/L
 
     const ex1 = map.get(r1.key) ?? {
-      wallet: r1.wallet, name: r1.name, events: 0, wins: 0, losses: 0,
+      wallet: r1.wallet, battleWallet: r1.battleWallet, profileId: r1.profileId, name: r1.name, events: 0, wins: 0, losses: 0,
       totalVolume: 0, totalEarnings: 0, winRate: 0, pfpUrl: r1.pfpUrl, twitterHandle: r1.twitterHandle,
     }
     ex1.events++
@@ -209,7 +231,7 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
     map.set(r1.key, ex1)
 
     const ex2 = map.get(r2.key) ?? {
-      wallet: r2.wallet, name: r2.name, events: 0, wins: 0, losses: 0,
+      wallet: r2.wallet, battleWallet: r2.battleWallet, profileId: r2.profileId, name: r2.name, events: 0, wins: 0, losses: 0,
       totalVolume: 0, totalEarnings: 0, winRate: 0, pfpUrl: r2.pfpUrl, twitterHandle: r2.twitterHandle,
     }
     ex2.events++
@@ -243,6 +265,8 @@ export async function getArtistLeaderboard(): Promise<{ rows: ArtistLeaderboardR
     battles: r.events,
     pfpUrl: r.pfpUrl,
     twitterHandle: r.twitterHandle,
+    profileId: r.profileId,
+    battleWallet: r.battleWallet,
   }))
 
   return { rows: clientRows }
