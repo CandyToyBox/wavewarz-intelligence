@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { isBattleLive } from '@/lib/battle-metrics'
 import { calculateArtistEarnings, getWinnerLoserPools } from '@/lib/wavewarz-math'
 import { canonicalSongKey } from '@/lib/song-identity'
+import { mainEventFactorSources } from '@/lib/public-api/factor-sources'
 import { loadProfileIndex, sideIdentity } from '@/lib/public-api/artist-identity'
 
 /**
@@ -51,7 +52,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const supabase = await createClient()
     const { data: b, error } = await supabase
       .from('battles')
-      .select('battle_id,is_quick_battle,is_community_battle,created_at,battle_duration,winner_decided,winner_artist_a,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_name,artist2_name,artist1_wallet,artist2_wallet,artist1_music_link,artist2_music_link,artist1_twitter,artist2_twitter,image_url,stream_link,poll_winner,poll_votes_a,poll_votes_b,dj_wavy_winner,dj_wavy_reasoning,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at,operator_id,operator_basis,launcher_wallet')
+      .select('battle_id,is_quick_battle,is_community_battle,created_at,battle_duration,winner_decided,winner_artist_a,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_name,artist2_name,artist1_wallet,artist2_wallet,artist1_music_link,artist2_music_link,artist1_twitter,artist2_twitter,image_url,stream_link,poll_winner,poll_votes_a,poll_votes_b,dj_wavy_winner,dj_wavy_reasoning,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at,main_event_factor_sources,main_event_x_poll_url,main_event_x_poll_votes_a,main_event_x_poll_votes_b,operator_id,operator_basis,launcher_wallet')
       .eq('battle_id', battleId)
       .maybeSingle()
 
@@ -75,6 +76,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
           xPollWinner: normalizeFactorSide(b.main_event_x_poll_winner, b.artist1_name),
           solVoteWinner: normalizeFactorSide(b.main_event_sol_vote_winner, b.artist1_name),
           judgedAt: b.main_event_judged_at,
+          factorSources: mainEventFactorSources(b),
+          xPollUrl: b.main_event_x_poll_url,
+          xPollVotesArtist1: b.main_event_x_poll_votes_a,
+          xPollVotesArtist2: b.main_event_x_poll_votes_b,
         }
     const now = Date.now()
     const live = isBattleLive({ created_at: b.created_at, battle_duration: b.battle_duration }, now)

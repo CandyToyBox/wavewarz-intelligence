@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { isBattleLive } from '@/lib/battle-metrics'
 import { canonicalSongKey } from '@/lib/song-identity'
+import { mainEventFactorSources } from '@/lib/public-api/factor-sources'
 import {
   loadProfileIndex, sideIdentity, resolveArtistScope, parseTimeWindow, unknownParams, SOLANA_WALLET,
   type ProfileIndex, type MatchedBy,
@@ -40,7 +41,7 @@ export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: corsHeaders() })
 }
 
-const SELECT = 'battle_id,artist1_name,artist2_name,artist1_wallet,artist2_wallet,artist1_twitter,artist2_twitter,artist1_music_link,artist2_music_link,artist1_pool,artist2_pool,total_volume_a,total_volume_b,winner_decided,winner_artist_a,is_quick_battle,is_main_battle,is_community_battle,battle_duration,created_at,image_url,poll_winner,poll_votes_a,poll_votes_b,dj_wavy_winner,dj_wavy_reasoning,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at,operator_id,operator_basis,launcher_wallet'
+const SELECT = 'battle_id,artist1_name,artist2_name,artist1_wallet,artist2_wallet,artist1_twitter,artist2_twitter,artist1_music_link,artist2_music_link,artist1_pool,artist2_pool,total_volume_a,total_volume_b,winner_decided,winner_artist_a,is_quick_battle,is_main_battle,is_community_battle,battle_duration,created_at,image_url,poll_winner,poll_votes_a,poll_votes_b,dj_wavy_winner,dj_wavy_reasoning,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at,main_event_factor_sources,main_event_x_poll_url,main_event_x_poll_votes_a,main_event_x_poll_votes_b,operator_id,operator_basis,launcher_wallet'
 
 type Row = {
   battle_id: number
@@ -76,6 +77,10 @@ type Row = {
   main_event_x_poll_winner: string | null
   main_event_sol_vote_winner: string | null
   main_event_judged_at: string | null
+  main_event_factor_sources: Record<string, unknown> | null
+  main_event_x_poll_url: string | null
+  main_event_x_poll_votes_a: number | null
+  main_event_x_poll_votes_b: number | null
 }
 
 // Normalizes a stored factor value ("A"/"B", "artist_a"/"artist_b", "TIE", or
@@ -132,6 +137,10 @@ function toPublicBattle(
         xPollWinner: normalizeFactorSide(b.main_event_x_poll_winner, b.artist1_name),
         solVoteWinner: normalizeFactorSide(b.main_event_sol_vote_winner, b.artist1_name),
         judgedAt: b.main_event_judged_at,
+        factorSources: mainEventFactorSources(b),
+        xPollUrl: b.main_event_x_poll_url,
+        xPollVotesArtist1: b.main_event_x_poll_votes_a,
+        xPollVotesArtist2: b.main_event_x_poll_votes_b,
       }
 
   return {

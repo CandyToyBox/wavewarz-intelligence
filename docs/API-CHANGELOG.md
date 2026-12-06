@@ -18,6 +18,27 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-06 — Main Event judging breakdown rebuilt for older rounds
+
+**Endpoints:** `/battles`, `/battles/:id` (Main and Community `factors`), `/events` (each round) — **Type:** ADDITIVE (new `factorSources`, `xPollUrl`, `xPollVotesArtist1`, `xPollVotesArtist2`), plus factor values that were `null` and are now filled
+
+**What changed.** Every Main Event round was judged, but until 2026-07-22 the judging panel saved only the final winner, not which way the human judge, X poll and SOL vote each went. For those rounds the breakdown is now rebuilt from public records where it can be, and each factor says where it came from in `factorSources`:
+
+- `judging_panel`: entered by the judge in the panel (every factor saved since 2026-07-22).
+- `x_poll`: the result of the public X poll for that round. `xPollUrl` links the poll; `xPollVotesArtist1` / `xPollVotesArtist2` are its final counts.
+- `final_pool`: the side with the bigger final SOL pool, read from the chain. In the 51 rounds where the panel saved all three factors, the SOL vote was the bigger pool in 50.
+- `two_of_three`: the judge's pick was not saved. The X poll and SOL vote went to different sides, so under the 2-of-3 rule the judge must have picked the official winner. This value agrees with the winner by construction, so leave it out of judge-agreement stats.
+
+A factor that could not be rebuilt stays `null` with a `null` source. On `/events`, `breakdownRecorded` stays `false` for rebuilt rounds; it is `true` only when the panel saved the breakdown.
+
+**How much your numbers move.** No winner, win/loss, volume or earnings figure changes. Of the 151 Main Event rounds that had no breakdown (116 of them standard): SOL vote filled for all 151; X poll for 95 (82 standard); human judge for 44 (38 standard). The judge stays `null` in 107 rounds, where the X poll and SOL vote agreed with the winner or there was no X poll. Three rounds where the X poll and SOL vote both went against the official result (1759886123, 1776042271, 1776544501) have the SOL vote only; they are being checked with the team.
+
+**Note on timing.** The rebuilt values went into the database on 2026-12-06. Until the code with `factorSources` is deployed, `/battles` and `/events` already show the rebuilt factor values without their source.
+
+**Verify:** `curl "https://wavewarz.info/api/public/battles/1748478141"`: `factors.xPollWinner` is `artist2` with `factorSources.xPoll: "x_poll"` and `xPollVotesArtist1: 3`, `xPollVotesArtist2: 11`; `factors.humanJudgeWinner` is `artist1` with source `two_of_three`; `winnerSide` is `artist1`, as before.
+
+---
+
 ## 2026-12-04 — Look up one artist, filter by artist and year, and better artist identity
 
 **Endpoints:** new `/artists/:id`; `/battles`, `/battles/:id`, `/events`, `/leaderboards/artists` — **Type:** ADDITIVE, plus CORRECTION for `twitterHandle` and for `wallet` on sub-profiles
@@ -40,7 +61,7 @@ move · how to verify it yourself.
 - On `/leaderboards/artists` and `/events`, `twitterHandle` now prefers the handle on the artist's profile over the last one typed on a battle.
 - Artist and song names lose stray leading and trailing spaces (" IndieZ" → "IndieZ"; 300+ Quick Battle song titles).
 
-**Known gaps (data, not code).** Every Main Event round is judged and `winnerSide` is its result. For 116 of the 155 standard rounds, mostly before 2026-07-22, only that final result was saved, not which way the human judge, X poll and SOL vote each went (`breakdownRecorded: false`, factor fields `null`). Leave those rounds out of judge or poll agreement stats. The events example in the docs used to show factor values for round 1783899858 that were never stored; it now shows the real nulls. Event numbers, team labels and X Space data are not in this API.
+**Known gaps (data, not code).** Every Main Event round is judged and `winnerSide` is its result. For 116 of the 155 standard rounds, mostly before 2026-07-22, only that final result was saved, not which way the human judge, X poll and SOL vote each went (`breakdownRecorded: false`). On 2026-12-06 their breakdown was rebuilt where public records allow; see that entry. The events example in the docs used to show factor values for round 1783899858 that were never stored; it now shows the real nulls. Event numbers, team labels and X Space data are not in this API.
 
 **How much your numbers move:** no win, loss, volume or earnings figure changes. `twitterHandle` is filled in where it was empty; `wallet` changes only for the two sub-profiles; names lose surrounding spaces.
 

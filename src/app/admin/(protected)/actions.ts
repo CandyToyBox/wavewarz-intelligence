@@ -39,6 +39,9 @@ export async function submitJudging(payload: JudgingPayload): Promise<{ ok: bool
       main_event_x_poll_winner: payload.xPoll === 'a' ? 'artist_a' : 'artist_b',
       main_event_sol_vote_winner: payload.solVote === 'a' ? 'artist_a' : 'artist_b',
       main_event_judged_at: new Date().toISOString(),
+      // Entered by hand now, so none of the factors are rebuilt any more
+      // (migrations/010_main_event_factor_sources.sql).
+      main_event_factor_sources: null,
     })
     .eq('battle_id', payload.battleId)
   if (error) return { ok: false, error: error.message }

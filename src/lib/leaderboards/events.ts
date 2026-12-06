@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { fetchAll } from '@/lib/supabase/fetch-all'
 import { isBattleLive } from '@/lib/battle-metrics'
+import { mainEventFactorSources, type FactorSources } from '@/lib/public-api/factor-sources'
 
 /**
  * Main Event grouping — a Main Event is typically 3 rounds (battle_id each)
@@ -37,6 +38,10 @@ type RawBattle = {
   main_event_x_poll_winner: string | null
   main_event_sol_vote_winner: string | null
   main_event_judged_at: string | null
+  main_event_factor_sources: Record<string, unknown> | null
+  main_event_x_poll_url: string | null
+  main_event_x_poll_votes_a: number | null
+  main_event_x_poll_votes_b: number | null
 }
 
 export type EventRound = {
@@ -57,11 +62,16 @@ export type EventRound = {
   judgedAt: string | null
   /**
    * Every round here is judged: winnerSide is the decided result. This is
-   * false when only that final result was saved and not which way the human
-   * judge, X poll and SOL vote each went (most rounds before 2026-07-22, when
-   * the judging panel started saving the breakdown).
+   * true only when the judging panel saved which way the human judge, X poll
+   * and SOL vote each went (most rounds from 2026-07-22 on). Earlier rounds
+   * saved just the final result; their factors were rebuilt where public
+   * records allow, and factorSources says where each one came from.
    */
   breakdownRecorded: boolean
+  factorSources: FactorSources
+  xPollUrl: string | null
+  xPollVotesArtist1: number | null
+  xPollVotesArtist2: number | null
 }
 
 type EventArtist = { name: string; wallet: string; profileId: string | null; profilePictureUrl: string | null; twitterHandle: string | null }
@@ -88,7 +98,7 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
   const [battlesRes, profilesRes, walletsRes, overridesRes] = await Promise.all([
     fetchAll<RawBattle>((from, to) => supabase
       .from('battles')
-      .select('battle_id,created_at,artist1_name,artist1_wallet,artist1_twitter,artist2_name,artist2_wallet,artist2_twitter,artist1_pool,artist2_pool,total_volume_a,total_volume_b,winner_artist_a,event_subtype,battle_duration,image_url,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at')
+      .select('battle_id,created_at,artist1_name,artist1_wallet,artist1_twitter,artist2_name,artist2_wallet,artist2_twitter,artist1_pool,artist2_pool,total_volume_a,total_volume_b,winner_artist_a,event_subtype,battle_duration,image_url,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at,main_event_factor_sources,main_event_x_poll_url,main_event_x_poll_votes_a,main_event_x_poll_votes_b')
       .eq('is_main_battle', true)
       .eq('is_community_battle', false)
       .eq('is_quick_battle', false)
@@ -211,7 +221,12 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
         xPollWinner: resolveFactorSide(b.main_event_x_poll_winner, r1IsArtist1),
         solVoteWinner: resolveFactorSide(b.main_event_sol_vote_winner, r1IsArtist1),
         judgedAt: b.main_event_judged_at,
-        breakdownRecorded: !!(b.main_event_human_judge || b.main_event_x_poll_winner || b.main_event_sol_vote_winner),
+        breakdownRecorded: !b.main_event_factor_sources
+          && !!(b.main_event_human_judge || b.main_event_x_poll_winner || b.main_event_sol_vote_winner),
+        factorSources: mainEventFactorSources(b),
+        xPollUrl: b.main_event_x_poll_url,
+        xPollVotesArtist1: r1IsArtist1 ? b.main_event_x_poll_votes_a : b.main_event_x_poll_votes_b,
+        xPollVotesArtist2: r1IsArtist1 ? b.main_event_x_poll_votes_b : b.main_event_x_poll_votes_a,
       })
     })
 
