@@ -16,12 +16,19 @@
  *   npx tsx scripts/backfill-trades-from-chain.ts --ids=1781142090,1781140240
  *   npx tsx scripts/backfill-trades-from-chain.ts --limit=50      # newest 50 only
  *   npx tsx scripts/backfill-trades-from-chain.ts --dry-run
+ *   npx tsx scripts/backfill-trades-from-chain.ts --unstamped     # battles with no trades_status yet (nightly)
  *
  * Default: battles that already have trades rows are skipped. --force ignores
  * that and replaces every battle's buy/sell rows via replace_battle_trades
  * (atomic, no dupes) — the only mode that can fix a battle whose stored list is
  * partial. Every battle gets a battles.trades_status of complete / incomplete /
  * no_onchain_trades so trader P&L can exclude anything not fully fetched.
+ *
+ * --unstamped re-fetches and replaces only battles whose trades_status is still
+ * empty, skipping any battle that has not ended on chain. It is the nightly
+ * safety net for battles the webhook could not check (fetch failed, webhook
+ * never arrived) and the repair for the 36 battles of 2026-11-24 to 2026-12-08
+ * that the webhook saved before it set a status.
  * Requires .env.local: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
  * NEXT_PUBLIC_HELIUS_API_KEY.
  */
@@ -84,6 +91,8 @@ async function main() {
   // Use it for the full-history repair -- the default skip-if-present mode
   // cannot fix a battle whose stored list is partial, because it looks "done".
   const force = process.argv.includes('--force')
+  const unstamped = process.argv.includes('--unstamped')
+  if (force && unstamped) { console.error('Use --force or --unstamped, not both'); process.exit(1) }
 
   // Target battles — paginated with fetchAll: a bare select caps at PostgREST's
   // 1000 rows, so an unpaginated query silently ignored the oldest ~600 battles.
@@ -95,6 +104,7 @@ async function main() {
       .eq('is_test_battle', false)
       .order('created_at', { ascending: false })
       .range(from, to)
+    if (unstamped) q = q.is('trades_status', null)
     if (idsFilter) q = q.in('battle_id', idsFilter)
     if (sinceArg) q = q.gte('created_at', sinceArg.replace('--since=', ''))
     return q
@@ -105,14 +115,14 @@ async function main() {
   // carry a wrong 0 while having real trades on chain, so force checks every
   // non-test battle and lets the chain say whether there were trades.
   let targets = (battles ?? []).filter(b =>
-    force
+    force || unstamped
       ? true
       : (!haveTrades.has(b.battle_id) && ((b.total_volume_a ?? 0) + (b.total_volume_b ?? 0)) > 0)
   )
   if (limitArg) targets = targets.slice(0, Number(limitArg.replace('--limit=', '')) || targets.length)
 
-  console.log(`\nBattles to ${force ? 're-fetch (force)' : 'backfill'}: ${targets.length}` +
-    (force ? '' : ` (skipping ${haveTrades.size} already populated)`) + '\n')
+  console.log(`\nBattles to ${force ? 're-fetch (force)' : unstamped ? 'check (no trades_status yet)' : 'backfill'}: ${targets.length}` +
+    (force || unstamped ? '' : ` (skipping ${haveTrades.size} already populated)`) + '\n')
   if (!targets.length) { console.log('Nothing to do.'); return }
 
   let done = 0, skipped = 0, failed = 0, incomplete = 0, totalTrades = 0
@@ -134,6 +144,13 @@ async function main() {
         skipped++
         continue
       }
+      // A battle still running has more trades to come: marking it complete now
+      // would vouch for a partial list. Leave it for the next run.
+      if (unstamped && onchain.end_time_sec * 1000 > Date.now()) {
+        console.log('still running on chain — skipped')
+        skipped++
+        continue
+      }
       const trades = await fetchBattleTradesFromChain(b.battle_id, onchain.start_time_sec, onchain.end_time_sec)
       if (trades === null) {
         // fetch failed or history exceeded the page cap — do NOT touch stored
@@ -145,7 +162,7 @@ async function main() {
       }
       if (trades.length === 0) {
         console.log('0 trades on chain')
-        if (force && haveTrades.has(b.battle_id)) {
+        if ((force || unstamped) && haveTrades.has(b.battle_id)) {
           await supabase.rpc('replace_battle_trades', { p_battle_id: b.battle_id, p_trades: [] })
         }
         await setStatus(b.battle_id, 'no_onchain_trades')
@@ -154,7 +171,7 @@ async function main() {
       }
       const vol = trades.reduce((s, t) => s + t.amount_sol, 0)
       if (!dryRun) {
-        if (force || haveTrades.has(b.battle_id)) {
+        if (force || unstamped || haveTrades.has(b.battle_id)) {
           // atomic delete-non-claim + insert, advisory-locked per battle
           const { error: rpcErr } = await supabase.rpc('replace_battle_trades', {
             p_battle_id: b.battle_id, p_trades: trades,

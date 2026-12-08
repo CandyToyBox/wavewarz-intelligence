@@ -18,6 +18,22 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-08 — Trader P&L shown again for 10 traders; 22 missing trades added in 4 battles
+
+**Endpoints:** `/leaderboards/traders` (`dataComplete`, `netPnlSol`, `totalVolumeSol`, `tradeCount`, `battleCount`, `dataCompleteShare`) — **Type:** CORRECTION
+
+**What changed.** A trader's P&L is only shown when every battle they traded in has had its full buy and sell history checked against the chain. Battles saved since 2026-11-24 were never marked as checked, so from then on any wallet that traded in one of them showed `dataComplete: false` and no P&L. On 2026-12-08 that was 10 of 170 traders. All 36 battles from 2026-11-24 to 2026-12-08 have now been checked against the chain: 34 had trades, 2 had none. New battles are now marked when they end, and a nightly check marks any the first pass missed.
+
+The check also found 22 trades that were missing from 4 battles, because the battle never reached an ended state in our feed: `1796004004` (7 trades), `1796001945` (4), `1795999985` (10) and `1796099035` (1 more, 5 in all). They are now in the trade history.
+
+**How much your numbers move:** `dataComplete` is `true` for all 170 traders (it was `false` for 10). `dataCompleteShare` is 0.963 (it counts the 66 battles with no trades as not checked). The 5 wallets that traded in those 4 battles gain their missing trades in `totalVolumeSol`, `tradeCount`, `battleCount` and P&L. No winner, withdrawal, artist earnings or `/stats` figure changed.
+
+**Not changed:** battle `1796099035` stores 0.17 SOL of volume, while its 5 trades on chain add up to 0.22 SOL. Its volume is left as stored, pending review.
+
+**Verify:** `curl "https://wavewarz.info/api/public/leaderboards/traders?limit=500"`: every row has `dataComplete: true`. `curl "https://wavewarz.info/api/public/battles/1795999985"` and compare with the buy and sell instructions on that battle's vault.
+
+---
+
 ## 2026-12-06 — Main Event judging breakdown rebuilt for older rounds
 
 **Endpoints:** `/battles`, `/battles/:id` (Main and Community `factors`), `/events` (each round) — **Type:** ADDITIVE (new `factorSources`, `xPollUrl`, `xPollVotesArtist1`, `xPollVotesArtist2`), plus factor values that were `null` and are now filled

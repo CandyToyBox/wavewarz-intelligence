@@ -227,8 +227,21 @@ export async function POST(request: NextRequest) {
               p_trades: chainTrades,
             })
             if (rpcErr) console.warn(`[webhook] replace_battle_trades failed for ${battleId}: ${rpcErr.message}`)
-            else console.log(`[webhook] stored ${chainTrades.length} trades for battle ${battleId}`)
+            else {
+              console.log(`[webhook] stored ${chainTrades.length} trades for battle ${battleId}`)
+              // Mark the battle's buy/sell list as complete, the same status the
+              // backfill script sets. The trader leaderboard and trader pages hide
+              // P&L for any wallet with a battle not marked 'complete', so before
+              // this every battle saved by the webhook (36 between 2026-11-24 and
+              // 2026-12-08) hid its traders' P&L until someone ran the backfill.
+              hydrated.trades_status = 'complete'
+            }
           } else {
+            // [] = nothing traded on chain. null = the fetch failed or hit the
+            // page cap: leave the status as it is (a re-fired webhook must not
+            // downgrade a battle already checked); an unchecked battle stays
+            // empty and the nightly job's --unstamped step checks it.
+            if (chainTrades !== null) hydrated.trades_status = 'no_onchain_trades'
             // Fallback to artist_sol_balance (buys only), unless chain-derived volume is already stored
             if (!keepStoredVolume && (onchain.artist1_sol_balance > 0 || onchain.artist2_sol_balance > 0)) {
               hydrated.total_volume_a = onchain.artist1_sol_balance
