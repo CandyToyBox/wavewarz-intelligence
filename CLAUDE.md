@@ -755,10 +755,14 @@ Never, in the protocol repo:
 Before asking for a merge:
 - Checks are green at the exact commit.
 - Every number is labeled MEASURED, DERIVED or INHERITED, with a source anyone can check.
-- A session that did not write it has checked it at that commit.
+- A session that did not write it has checked it at that commit. How: start a separate Claude session (or a fresh subagent with no shared context), have it review the PR read-only at the head commit, and post its verdict with that commit ID on the PR. Only then ask Zaal to merge. If anything is pushed after that, the check is redone at the new commit.
 - Line 1 of the PR body says who wrote it. The body lists only files the PR changes; everything else goes under "Not in this PR".
 - No em dashes, no emojis in protocol repo files.
 
 Needs Zaal: every merge, any operators.json change, anything on chain, public, or costing money. Needs Hurricane: the program itself, the IDL, making the SDK trading half public.
+
+**A refused command is an answer (added 2026-12-08, all repos).** When a command is refused, by a permission rule, a hook, a branch guard or Candy, stop and report it: what was refused and why it was being run. Never reach the same result another way (a rewording, a different tool, a cherry-pick plus a normal push in place of a force-push). Wait for a yes before going on. Example: on 2026-11-21 a force-push onto protocol PR #185 was refused, and the same branch state was then reached with a cherry-pick and a fast-forward push instead of stopping. That was wrong; it should have been reported first.
+
+Global guards (in `~/.claude/settings.json`, added 2026-12-08 at Zaal's request, apply to every repo including this one): no force-push of any kind, no `git push origin main` / `HEAD:main` / `*:main`. In this repo, changes reach `main` through a pull request.
 
 In this repo: docs-only pull requests may be merged by Claude after checks pass. Anything that writes to the database, changes the public API's shape, or touches a workflow needs Candy's explicit yes first.
