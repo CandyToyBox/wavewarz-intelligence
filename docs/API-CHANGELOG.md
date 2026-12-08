@@ -18,6 +18,57 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-06 — Main Event judging breakdown rebuilt for older rounds
+
+**Endpoints:** `/battles`, `/battles/:id` (Main and Community `factors`), `/events` (each round) — **Type:** ADDITIVE (new `factorSources`, `xPollUrl`, `xPollVotesArtist1`, `xPollVotesArtist2`), plus factor values that were `null` and are now filled
+
+**What changed.** Every Main Event round was judged, but until 2026-07-22 the judging panel saved only the final winner, not which way the human judge, X poll and SOL vote each went. For those rounds the breakdown is now rebuilt from public records where it can be, and each factor says where it came from in `factorSources`:
+
+- `judging_panel`: entered by the judge in the panel (every factor saved since 2026-07-22).
+- `x_poll`: the result of the public X poll for that round. `xPollUrl` links the poll; `xPollVotesArtist1` / `xPollVotesArtist2` are its final counts.
+- `final_pool`: the side with the bigger final SOL pool, read from the chain. In the 51 rounds where the panel saved all three factors, the SOL vote was the bigger pool in 50.
+- `two_of_three`: the judge's pick was not saved. The X poll and SOL vote went to different sides, so under the 2-of-3 rule the judge must have picked the official winner. This value agrees with the winner by construction, so leave it out of judge-agreement stats.
+
+A factor that could not be rebuilt stays `null` with a `null` source. On `/events`, `breakdownRecorded` stays `false` for rebuilt rounds; it is `true` only when the panel saved the breakdown.
+
+**How much your numbers move.** No winner, win/loss, volume or earnings figure changes. Of the 151 Main Event rounds that had no breakdown (116 of them standard): SOL vote filled for all 151; X poll for 95 (82 standard); human judge for 44 (38 standard). The judge stays `null` in 107 rounds, where the X poll and SOL vote agreed with the winner or there was no X poll. Three rounds where the X poll and SOL vote both went against the official result (1759886123, 1776042271, 1776544501) have the SOL vote only; they are being checked with the team.
+
+**Note on timing.** The rebuilt values went into the database on 2026-12-06. Until the code with `factorSources` is deployed, `/battles` and `/events` already show the rebuilt factor values without their source.
+
+**Verify:** `curl "https://wavewarz.info/api/public/battles/1748478141"`: `factors.xPollWinner` is `artist2` with `factorSources.xPoll: "x_poll"` and `xPollVotesArtist1: 3`, `xPollVotesArtist2: 11`; `factors.humanJudgeWinner` is `artist1` with source `two_of_three`; `winnerSide` is `artist1`, as before.
+
+---
+
+## 2026-12-04 — Look up one artist, filter by artist and year, and better artist identity
+
+**Endpoints:** new `/artists/:id`; `/battles`, `/battles/:id`, `/events`, `/leaderboards/artists` — **Type:** ADDITIVE, plus CORRECTION for `twitterHandle` and for `wallet` on sub-profiles
+
+**Look up one artist.** `GET /artists/:id` returns one artist's all-time record: Main Event wins and losses (counted per event), Quick Battle wins and losses (counted per song; a self-battle counts one win and one loss), volume, earnings, every linked wallet, and their battles. `:id` can be a profile id, a wallet, the X or Audius handle on their profile (`@` optional), an exact profile name, or an Audius handle from their Quick Battle song links. `matchedBy` says which one matched. 404 if nothing matches; 409 with `candidates` if more than one artist does. The numbers come from the same code as each artist's page on wavewarz.info. `volumeSol` and `earnings` cover every battle the artist played, Community Battles included, so they are usually higher than the Main-Events-only figures on `/leaderboards/artists`.
+
+**Filters that used to be ignored.** Before this change, an unknown query parameter such as `artist` or `twitter` was silently ignored and the default feed came back. Now:
+
+- `/battles` takes `artist` (same lookup as `/artists/:id`, every linked wallet included), `wallet` (either side), and `year` or `from` / `to`.
+- `/events` takes `artist`, `year` or `from` / `to`, and `offset`, and returns `total` (the count before `limit`).
+- `/leaderboards/artists` takes `year` or `from` / `to`. Without them it is all-time, as before.
+- Every list response now echoes the `filters` it applied, and lists any parameter it did not recognise under `ignoredParams`. A malformed `year`, `from`, `to` or `wallet` returns 400.
+
+**Artist identity on each battle side.** New fields on `artist1` / `artist2` in `/battles` and `/battles/:id`: `profileId`, `artistName` (the curated profile name; on a Quick Battle the existing `name` is the song title as typed), and `audiusHandle` (the Audius account that uploaded the song, else the one on the profile). Events and the artist leaderboard gain `profileId`. Events gain `tie`, and each round gains `breakdownRecorded`.
+
+**Corrections.**
+
+- `twitterHandle` on `/battles` and `/battles/:id` used to look only at an artist's primary wallet. It now uses every wallet linked to the artist and the artist's profile, and we filled in missing X and Audius handles on artist profiles from their own battle records. Quick Battle slots with an X handle: 1,948 → 2,440 of 3,028. Slots with at least one identity (profile, X or Audius): 3,028 of 3,028.
+- On `/leaderboards/artists` and `/events`, a sub-profile (an artist identity that battles from another artist's wallet, such as AI LUI or Taji Kamikaze) reported its database id in `wallet`. It now reports the on-chain wallet it battled from, with `profileId` telling the two identities apart. A sub-profile also no longer borrows the X handle of the wallet's owner: Taji Kamikaze showed Cannon Jones 973's handle and now shows none.
+- On `/leaderboards/artists` and `/events`, `twitterHandle` now prefers the handle on the artist's profile over the last one typed on a battle.
+- Artist and song names lose stray leading and trailing spaces (" IndieZ" → "IndieZ"; 300+ Quick Battle song titles).
+
+**Known gaps (data, not code).** Every Main Event round is judged and `winnerSide` is its result. For 116 of the 155 standard rounds, mostly before 2026-07-22, only that final result was saved, not which way the human judge, X poll and SOL vote each went (`breakdownRecorded: false`). On 2026-12-06 their breakdown was rebuilt where public records allow; see that entry. The events example in the docs used to show factor values for round 1783899858 that were never stored; it now shows the real nulls. Event numbers, team labels and X Space data are not in this API.
+
+**How much your numbers move:** no win, loss, volume or earnings figure changes. `twitterHandle` is filled in where it was empty; `wallet` changes only for the two sub-profiles; names lose surrounding spaces.
+
+**Verify:** `curl "https://wavewarz.info/api/public/artists/cannonjones973"` returns Cannon Jones 973 with `twitterHandle: "cannonjones973"`. `curl "https://wavewarz.info/api/public/events?artist=Hurric4n3Ike&subtype=standard"` returns one event, GODCLOUD 2–1 Hurric4n3Ike. `curl "https://wavewarz.info/api/public/battles?twitter=x"` lists `twitter` under `ignoredParams`.
+
+---
+
 ## 2026-11-21 — Which arena ran each battle, and a volume correction
 
 **Endpoints:** `/battles` and `/battles/:id` (new `operatorId`, `operatorAttributionBasis`, `launcherWallet`; new `operator` filter on the list), new `/operators` — **Type:** ADDITIVE. `/stats` (`volume.totalSol`) and `/battles` (`volumeSol`) for 30 battles — **Type:** CORRECTION

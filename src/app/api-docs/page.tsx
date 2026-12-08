@@ -79,6 +79,7 @@ const TOC = [
   { id: 'battles-list', label: 'GET /api/public/battles' },
   { id: 'battles-detail', label: 'GET /api/public/battles/:id' },
   { id: 'events', label: 'GET /api/public/events' },
+  { id: 'artist-detail', label: 'GET /api/public/artists/:id' },
   { id: 'lb-artists', label: 'GET /api/public/leaderboards/artists' },
   { id: 'lb-traders', label: 'GET /api/public/leaderboards/traders' },
   { id: 'lb-songs', label: 'GET /api/public/leaderboards/songs' },
@@ -201,11 +202,15 @@ export default function ApiDocsPage() {
         id="battles-list"
         method="GET"
         path="/api/public/battles"
-        summary="Flat, paginated feed of every battle — Main Events, Quick Battles, and Community Battles. Filter by type or fetch the single currently-live battle."
+        summary="Flat, paginated feed of every battle — Main Events, Quick Battles, and Community Battles. Filter by type, artist, wallet or year, or fetch the single currently-live battle. On a Quick Battle, each side's name is the SONG TITLE as typed; who the artist is comes from profileId / artistName (curated profile), twitterHandle, and audiusHandle (the Audius account that uploaded the song). The response echoes the filters it applied, and lists any query parameter it did not recognise under ignoredParams instead of silently ignoring it."
         params={[
           { name: 'type', type: 'string', desc: `"main" | "quick" | "community" — omit for all types` },
           { name: 'live', type: 'boolean', desc: '"true" to return only the currently live battle (if any)' },
           { name: 'operator', type: 'string', desc: 'an operator id from /api/public/operators — only that arena\'s battles. Each battle also carries operatorId, operatorAttributionBasis and launcherWallet (null = unattributed).' },
+          { name: 'artist', type: 'string', desc: 'one artist\'s battles, all types: profile id, wallet, X or Audius handle, or exact profile name (same lookup as /api/public/artists/:id, every linked wallet included). 404 if no artist matches, 409 with candidates if several do.' },
+          { name: 'wallet', type: 'string', desc: 'battles where this exact wallet is on either side' },
+          { name: 'year', type: 'number', desc: 'e.g. 2026 — battles created that calendar year (UTC)' },
+          { name: 'from / to', type: 'ISO date', desc: 'battles created on or after from and before to' },
           { name: 'limit', type: 'number', desc: 'default 50, max 200' },
           { name: 'offset', type: 'number', desc: 'default 0, for pagination' },
         ]}
@@ -236,7 +241,7 @@ export default function ApiDocsPage() {
         id="battles-detail"
         method="GET"
         path="/api/public/battles/:id"
-        summary={`Full detail for a single battle by battle_id, including computed artist earnings once a winner is decided (1% trading fee + settlement bonus split, per the immutable fee schedule). "factors" holds the breakdown behind the winner: for Quick Battles, the Poll (with vote counts) + Charts (larger pool — see artist1/artist2 poolSol) + DJ Wavy (AI judge) picks, 2 of 3 wins; for Main/Community Events, the Human Judge + X Poll + SOL vote picks entered through the admin judging panel. Any factor can be null if it hasn't been recorded yet (or was a tie) — winnerSide is always the authoritative final result.`}
+        summary={`Full detail for a single battle by battle_id, including computed artist earnings once a winner is decided (1% trading fee + settlement bonus split, per the immutable fee schedule). "factors" holds the breakdown behind the winner: for Quick Battles, the Poll (with vote counts) + Charts (larger pool — see artist1/artist2 poolSol) + DJ Wavy (AI judge) picks, 2 of 3 wins; for Main/Community Events, the Human Judge + X Poll + SOL vote picks, with factorSources saying where each came from: judging_panel (entered by the judge), x_poll (the public X poll; xPollUrl and xPollVotesArtist1/2 hold the poll), final_pool (the side with the bigger final SOL pool, on chain) or two_of_three (not recorded; worked out from the 2-of-3 rule against the official winner). Before 2026-07-22 only the final winner was saved, so those rounds carry rebuilt factors or null. Any factor can be null if it hasn't been recorded yet (or was a tie) — winnerSide is always the authoritative final result.`}
         example={`curl https://wavewarz.info/api/public/battles/1784343368`}
         response={`{
   "battleId": 1784343368,
@@ -261,11 +266,14 @@ export default function ApiDocsPage() {
         id="events"
         method="GET"
         path="/api/public/events"
-        summary="Main Events grouped from individual rounds. A Main Event is typically 3 rounds (each its own battle_id from /api/public/battles) between the same two artists. Each round's winner is decided 2-of-3 (Human Judge + X Poll + SOL/Chart vote, entered by the WaveWarZ team through the admin judging panel). The EVENT winner is best-of-3: whoever wins the majority of rounds. Use this endpoint for the real event result — don't infer it from a single round's pool or volume."
+        summary="Main Events grouped from individual rounds. A Main Event is typically 3 rounds (each its own battle_id from /api/public/battles) between the same two artists. Each round's winner is decided 2-of-3 (Human Judge + X Poll + SOL/Chart vote, entered by the WaveWarZ team through the admin judging panel). The EVENT winner is best-of-3: whoever wins the majority of rounds. Use this endpoint for the real event result — don't infer it from a single round's pool or volume. tie is true when a finished event ended level on rounds. Every round is judged and winnerSide is its result. breakdownRecorded is true when the judging panel saved all three factors (most rounds from 2026-07-22 on). Earlier rounds saved only the final result; their factors were rebuilt from the X poll and the chain where possible, and factorSources says where each came from (judging_panel, x_poll, final_pool, or two_of_three: worked out from the 2-of-3 rule against the official winner). A factor that could not be rebuilt is null. For judge or poll agreement stats, use only factors whose source is judging_panel or x_poll: a two_of_three value agrees with the winner by construction."
         params={[
           { name: 'subtype', type: 'string', desc: `"standard" | "charity" | "spotlight" | "prediction" — omit for all` },
           { name: 'live', type: 'boolean', desc: '"true" to return only events with a round currently live' },
+          { name: 'artist', type: 'string', desc: 'one artist\'s events (same lookup as /api/public/artists/:id)' },
+          { name: 'year', type: 'number', desc: 'e.g. 2026 — events that started that calendar year (UTC); or from / to (ISO dates)' },
           { name: 'limit', type: 'number', desc: 'default 50, max 200' },
+          { name: 'offset', type: 'number', desc: 'default 0, for pagination (total gives the full count)' },
         ]}
         example={`curl "https://wavewarz.info/api/public/events?limit=1"`}
         response={`{
@@ -285,9 +293,38 @@ export default function ApiDocsPage() {
       "startedAt": "2026-07-12T23:44:53.15946+00:00",
       "endsAt": "2026-07-13T00:46:57.808Z",
       "rounds": [
-        { "battleId": 1783899858, "roundNumber": 1, "winnerSide": "artist2", "artist1PoolSol": 0.0712, "artist2PoolSol": 0.3546, "artist1VolumeSol": 0.3655, "artist2VolumeSol": 0.36, "live": false, "url": "https://wavewarz.info/battles/1783899858", "humanJudgeWinner": "artist2", "xPollWinner": "artist1", "solVoteWinner": "artist2", "judgedAt": "2026-07-13T00:50:12.000Z" }
+        { "battleId": 1783899858, "roundNumber": 1, "winnerSide": "artist2", "artist1PoolSol": 0.0712, "artist2PoolSol": 0.3546, "artist1VolumeSol": 0.3655, "artist2VolumeSol": 0.36, "live": false, "url": "https://wavewarz.info/battles/1783899858", "humanJudgeWinner": null, "xPollWinner": null, "solVoteWinner": "artist2", "judgedAt": null, "breakdownRecorded": false, "factorSources": { "humanJudge": null, "xPoll": null, "solVote": "final_pool" }, "xPollUrl": null, "xPollVotesArtist1": null, "xPollVotesArtist2": null }
       ]
     }
+  ]
+}`}
+      />
+
+      <Endpoint
+        id="artist-detail"
+        method="GET"
+        path="/api/public/artists/:id"
+        summary="One artist's career record. :id can be an artist profile id, a wallet they battled from, their X or Audius handle (@ optional), an exact profile name, or an Audius handle from their Quick Battle song links. matchedBy says which one hit. Same numbers as the artist's page on wavewarz.info: all linked wallets are combined, Main Event wins and losses are counted per event (not per round), Quick Battle wins and losses are counted per song (a self-battle counts one win and one loss). Volume and earnings cover every battle the artist played, Community Battles included. Returns 404 if nothing matches and 409 with a candidates list if more than one artist does."
+        params={[{ name: ':id', type: 'string', desc: 'profile id, wallet, X handle, Audius handle, or exact profile name' }]}
+        example={`curl "https://wavewarz.info/api/public/artists/GeEkMyTh_ETH"`}
+        response={`{
+  "updatedAt": "2026-12-04T17:20:00.000Z",
+  "matchedBy": "twitterHandle",
+  "artist": {
+    "profileId": "b2637018-...", "displayName": "Geek Myth",
+    "wallet": "23oq...GmG", "wallets": ["23oq...GmG"],
+    "twitterHandle": "GeEkMyTh_ETH", "audiusHandle": "geekmyth", "songAudiusHandles": ["geekmyth"],
+    "profilePictureUrl": "https://unavatar.io/twitter/GeEkMyTh_ETH", "url": "https://wavewarz.info/artist/b2637018-..."
+  },
+  "record": {
+    "wins": 45, "losses": 39,
+    "mainEvent": { "wins": 5, "losses": 0, "rounds": 16 },
+    "quickBattle": { "wins": 40, "losses": 39, "battles": 68 }
+  },
+  "volumeSol": 327.9751,
+  "earnings": { "totalSol": 3.6455, "tradingFeesSol": 3.2962, "settlementBonusSol": 0.3493 },
+  "battles": [
+    { "battleId": 1795232393, "type": "quick", "createdAt": "2026-11-21T03:40:09.962903+00:00", "url": "https://wavewarz.info/battles/1795232393" }
   ]
 }`}
       />
@@ -296,8 +333,11 @@ export default function ApiDocsPage() {
         id="lb-artists"
         method="GET"
         path="/api/public/leaderboards/artists"
-        summary="Main Event artist rankings — wins/losses/draws counted per event (not per round), plus volume and automatic on-chain earnings. Same source of truth as the Artists leaderboard page."
-        params={[{ name: 'limit', type: 'number', desc: 'default 100, max 500' }]}
+        summary="Main Event artist rankings — wins/losses/draws counted per event (not per round), plus volume and automatic on-chain earnings. Official Main Events only: Benefit, spotlight and prediction battles don't count, and Quick Battles are not included (use /api/public/artists/:id or /api/public/leaderboards/songs). Same source of truth as the Artists leaderboard page. wallet is always an on-chain wallet; profileId identifies the artist (a sub-profile such as AI LUI shares the wallet it battles from)."
+        params={[
+          { name: 'limit', type: 'number', desc: 'default 100, max 500' },
+          { name: 'year', type: 'number', desc: 'e.g. 2025 — only Main Events in that calendar year (UTC); or from / to (ISO dates). Default all-time.' },
+        ]}
         example={`curl "https://wavewarz.info/api/public/leaderboards/artists?limit=10"`}
         response={`{
   "updatedAt": "2026-07-18T11:32:05.023Z",

@@ -49,6 +49,8 @@ export type ArtistStats = {
   socialStats: Record<string, number>
   mainEventBattles: Battle[]
   quickBattles: Battle[]
+  /** Every battle attributed to this artist (all types, after overrides). */
+  allBattleIds: number[]
   opponentNameOverrides: Map<string, string>
   // Overall (all battle types combined)
   wins: number
@@ -329,6 +331,7 @@ export async function getArtistStats(id: string): Promise<ArtistStats | null> {
     socialStats: (profileData?.social_stats as Record<string, number>) ?? {},
     mainEventBattles,
     quickBattles,
+    allBattleIds: allBattles.map(b => b.battle_id),
     opponentNameOverrides,
     wins,
     losses,
