@@ -76,6 +76,10 @@ jobs:
       - name: Volume fix (detects the webhook fallback corruption pattern)
         run: npx tsx scripts/fix-volume-from-chain.ts
 
+      # Before the claims re-sync: its "settled" filter reads this column.
+      - name: Payout totals from chain (battles stored with 0)
+        run: npx tsx scripts/apply-settlement-from-chain.ts --from-chain
+
       - name: Claims re-sync (window plus unsettled-looking battles of any age)
         run: |
           SINCE="$SINCE_INPUT"
