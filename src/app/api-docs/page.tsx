@@ -83,6 +83,7 @@ const TOC = [
   { id: 'lb-artists', label: 'GET /api/public/leaderboards/artists' },
   { id: 'lb-traders', label: 'GET /api/public/leaderboards/traders' },
   { id: 'lb-songs', label: 'GET /api/public/leaderboards/songs' },
+  { id: 'lb-partners', label: 'GET /api/public/leaderboards/partners' },
   { id: 'calendar', label: 'GET /api/public/calendar' },
   { id: 'wavezstation', label: 'GET /api/public/wavezstation' },
 ]
@@ -352,6 +353,32 @@ export default function ApiDocsPage() {
       "winRate": 100, "battles": 3,
       "pfpUrl": null, "twitterHandle": "GeEkMyTh_ETH"
     }
+  ]
+}`}
+      />
+
+      <Endpoint
+        id="lb-partners"
+        method="GET"
+        path="/api/public/leaderboards/partners"
+        summary="Partner arenas: every registered arena other than WaveWarZ itself, ranked by battles, then SOL paid out. listingMode says where an arena's battles are kept: main (in the main index, so also in /battles and /stats), partner (read from chain into a separate list, never counted in WaveWarZ figures), off (nothing listed). paidOutSol is the settlement amount read from each battle account on chain. No volume is given for partner battles: a pool balance is not trading volume."
+        params={[{ name: 'limit', type: 'number', desc: 'battles returned, default 100, max 500' }]}
+        example={`curl "https://wavewarz.info/api/public/leaderboards/partners"`}
+        response={`{
+  "updatedAt": "2026-12-09T15:00:00.000Z",
+  "count": 2,
+  "arenas": [
+    { "id": "songchainn", "name": "$ongChainn / WaveWarZ Africa", "home": "songchainn.xyz",
+      "registered": "2026-10-10", "listingMode": "main",
+      "battles": 19, "paidOutSol": 2.595244, "lastBattleAt": "2026-09-26T02:53:13.000Z" },
+    { "id": "arena-demo", "name": "Arena demo", "home": "not public",
+      "registered": "2026-10-16", "listingMode": "partner",
+      "battles": 2, "paidOutSol": 0.035521, "lastBattleAt": "2026-11-01T16:25:49.000Z" }
+  ],
+  "battleCount": 21,
+  "battles": [
+    { "battleId": 1793550349, "operatorId": "arena-demo", "startedAt": "2026-11-01T16:25:49.000Z",
+      "paidOutSol": 0.03453199, "settled": true, "source": "partner" }
   ]
 }`}
       />
