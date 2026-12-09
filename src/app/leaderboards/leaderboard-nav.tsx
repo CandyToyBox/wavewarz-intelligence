@@ -9,6 +9,7 @@ const TABS = [
   { href: '/leaderboards/community', label: 'Community', sub: 'Community',     color: '#f59e0b' },
   { href: '/leaderboards/traders',   label: 'Traders',   sub: 'All Battles',   color: '#fbbf24' },
   { href: '/leaderboards/clippers',  label: 'Clippers',  sub: 'Clips',         color: '#f97316' },
+  { href: '/leaderboards/partners',  label: 'Partners',  sub: 'Partner Arenas', color: '#2dd4bf' },
 ]
 
 export function LeaderboardNav() {

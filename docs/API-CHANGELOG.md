@@ -18,6 +18,23 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-09 — New: partner arena leaderboard
+
+**Endpoints:** `/leaderboards/partners` (new). **Type:** ADDITIVE.
+
+**What changed.** A new endpoint and page (wavewarz.info/leaderboards/partners) list the arenas other than WaveWarZ itself that run battles on the WaveWarZ program. Arenas are ranked by battles, then by SOL paid out. `listingMode` tells you where an arena's battles are kept:
+- `main`: in the main index, so they are also in `/battles` and `/stats`. This is $ongChainn / WaveWarZ Africa today.
+- `partner`: read from chain into a separate list, and never counted in any WaveWarZ figure. The arena demo was granted this mode on 2026-12-09, and its 2 battles now show here.
+- `off`: nothing listed.
+
+`paidOutSol` is the settlement amount read from each battle account on chain. No volume is given for partner battles, because a pool balance is not trading volume.
+
+**How much your numbers move:** none. No existing endpoint changed. The 2 arena-demo battles do not appear in `/battles`, `/stats` or any other leaderboard. `/reconciliation` still counts them under `notIndexed`.
+
+**Verify:** `curl "https://wavewarz.info/api/public/leaderboards/partners"` should return 2 arenas, songchainn with 19 battles and arena-demo with 2.
+
+---
+
 ## 2026-12-08 — Trader P&L shown again for 10 traders; 22 missing trades added in 4 battles
 
 **Endpoints:** `/leaderboards/traders` (`dataComplete`, `netPnlSol`, `totalVolumeSol`, `tradeCount`, `battleCount`, `dataCompleteShare`) — **Type:** CORRECTION

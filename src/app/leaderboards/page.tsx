@@ -5,7 +5,7 @@ import { TrophyIcon, EqualizerIcon, PeopleIcon, TrendIcon, ClapperboardIcon } fr
 
 export const metadata: Metadata = {
   title: 'Leaderboards — WaveWarZ Intelligence',
-  description: 'Artist, Song, and Community leaderboards for WaveWarZ battles on Solana.',
+  description: 'Artist, Song, Community, Trader, Clipper and Partner Arena leaderboards for WaveWarZ battles on Solana.',
 }
 
 const BOARDS = [
@@ -69,6 +69,18 @@ const BOARDS = [
     desc: 'Community contributors ranked by clip submissions, approvals, and points. Many are also active battle artists.',
     stats: ['Clips submitted → approved → posted', 'Points earned', 'Battle record (if they compete)', 'SOL wallet for future rewards'],
   },
+  {
+    href: '/leaderboards/partners',
+    badge: 'PARTNERS',
+    badgeColor: 'bg-teal-400/20 text-teal-300 border-teal-400/40',
+    borderColor: 'border-teal-400/20 hover:border-teal-400/50',
+    accentColor: 'text-teal-300',
+    hex: '#2dd4bf',
+    Icon: TrophyIcon,
+    title: 'Partner Arenas',
+    desc: 'Arenas that run battles on the WaveWarZ program, ranked by battles and SOL paid out onchain.',
+    stats: ['Battles per arena', 'SOL paid out at settlement', 'How each arena is listed', 'Newest partner battles'],
+  },
 ]
 
 export default function LeaderboardsHub() {
@@ -80,7 +92,7 @@ export default function LeaderboardsHub() {
           <span className="text-[#95fe7c]">Leader</span>boards
         </h1>
         <p className="text-muted-foreground mt-2 max-w-lg">
-          Five ranking boards — choose one below. All stats derived from onchain data. Test battles and charity events excluded.
+          Six ranking boards — choose one below. All stats derived from onchain data. Test battles and charity events excluded.
         </p>
       </header>
 
