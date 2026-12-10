@@ -2900,7 +2900,7 @@ a.sp-logo:focus-visible{outline:2px solid var(--brand-green);outline-offset:4px;
     (function () {
       var A = [
         ["LUI", "lui", "l"], ["Geek Myth", "geek-myth", "r"], ["Cannon Jones 973", "cannon-jones-973", "l"],
-        ["Check", "check", "r"], ["DAVYD", "davyd", "l"], ["GodCloud", "godcloud", "a"], ["JANGO UU", "jango-uu", "r"],
+        ["DAVYD", "davyd", "l"], ["GodCloud", "godcloud", "a"], ["JANGO UU", "jango-uu", "r"],
         ["Mozay Calloway", "mozay-calloway", "a"], ["PKMN CTO", "pkmn-cto", "a"], ["Preshzino Songz", "preshzino-songz", "a"],
         ["StiloWorld", "stiloworld", "l"], ["Stormi", "stormi", "r"], ["Jay Streets", "jay-streets", "a"],
         ["Money Miller", "money-miller", "a"], ["Aporkalypse", "aporkalypse", "a"], ["Goose Parks", "goose-parks", "a"]
@@ -2914,7 +2914,7 @@ a.sp-logo:focus-visible{outline:2px solid var(--brand-green);outline-offset:4px;
       }
       var L, R;
       if (q) { var p = q.split(","); L = A.filter(function (x) { return x[1] === p[0]; })[0]; R = A.filter(function (x) { return x[1] === p[1]; })[0]; }
-      L = L || pick("l", ""); R = R || pick("r", L[1]);
+      L = L || A[0]; R = R || A[1]; /* this page always opens on LUI and Geek Myth; ?artists=a,b still picks another pair */
       try { localStorage.setItem("wwHeroPair", L[1] + "," + R[1]); } catch (e) {}
       function put(img, name, a) { img.src = "artists/" + a[1] + ".webp"; img.alt = a[0] + ", WaveWarz artist"; name.textContent = a[0]; }
       put(document.querySelector("#heroLuiAnchor img"), document.getElementById("heroNameL"), L);

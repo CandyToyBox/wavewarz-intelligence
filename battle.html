@@ -2899,13 +2899,13 @@ a.sp-logo:focus-visible{outline:2px solid var(--brand-green);outline-offset:4px;
 /* live stream above the chart on Featured and Community battles */
 .bs-panel { margin-bottom: 20px; } .bs { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #04070d; border: 1px solid rgba(216,235,252,.12); } .bs iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* DJ Wavy's call */
-.bj { margin: 4px 4px 8px; padding: 16px; border-radius: 16px; border: 1px solid rgba(188,241,207,.3); background: rgba(7,14,12,.4); }
-.bj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 600 .66rem 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-green); } .bj-h span + span { color: var(--brand-ice); }
+.bj { margin: 4px 4px 8px; padding: 16px; border-radius: 16px; border: 1px solid rgba(var(--wid-amber-rgb),.32); background: rgba(7,10,16,.5); }
+.bj-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 600 .66rem 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--wid-amber); } .bj-h span + span { color: var(--brand-ice); }
 .bj strong { display: block; margin-top: 8px; font: 700 1.25rem/1.2 'Space Grotesk', sans-serif; color: #fff; overflow-wrap: anywhere; } .bj strong i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 9px; vertical-align: 2px; }
 .bj p { margin: 8px 0 0; font: 400 .92rem/1.55 'Outfit', sans-serif; color: var(--brand-ice); } .bj.locked { border-style: dashed; border-color: rgba(216,235,252,.2); background: transparent; } .bj.locked p { margin: 6px 0 0; color: var(--text-muted); }
 /* your battle: what you put in and what came back */
 .bm-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 2px 0 12px; } .bm-big div { padding: 14px; border-radius: 14px; border: 1px solid rgba(216,235,252,.12); background: rgba(255,255,255,.02); min-width: 0; }
-.bm-big span { display: block; font: 500 .64rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); } .bm-big b { display: block; margin-top: 6px; font: 700 1.15rem 'Outfit', sans-serif; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .bm-big b.up { color: var(--brand-green); }
+.bm-big span { display: block; font: 500 .64rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); } .bm-big b { display: block; margin-top: 6px; font: 600 1.1rem 'JetBrains Mono', monospace; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .bm-big b.up { color: var(--brand-green); }
 .bm-act { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 6px; align-items: center; }
 /* ============ COCKPIT: timer, both songs, chart, vote and one-tap trading on one screen ============ */
 .ck { position: relative; z-index: 5; padding: 104px 20px 0; --chrome: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); --hair: rgba(216,235,252,.14); }
@@ -2915,17 +2915,17 @@ body[data-page="battle"] .mn { display: none; }   /* the Mainnet tag would sit o
 /* timer bar: always on screen */
 .ck-bar { position: sticky; top: 92px; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 10px 22px 12px; border-radius: 22px; border: 1px solid var(--hair); background: rgba(6,9,15,.82); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08); overflow: hidden; }
 .cb-l, .cb-r { display: flex; align-items: center; gap: 12px; min-width: 0; font: 500 .72rem 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
-.cb-r { justify-content: flex-end; } .cb-r b { color: #fff; font-weight: 500; letter-spacing: .04em; }
+.cb-r { justify-content: flex-end; } .cb-r b { color: #fff; font-weight: 500; letter-spacing: .04em; font-family: 'JetBrains Mono', monospace; }
 .cb-l .ld-live { color: var(--brand-green); } .cb-k { overflow: hidden; text-overflow: ellipsis; }
 .cb-c { display: flex; align-items: center; gap: 22px; min-width: 0; }
-.cb-n { font: 500 1rem 'Outfit', sans-serif; letter-spacing: -.005em; color: #fff; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cb-n.a { text-align: right; }
+.cb-n { font: 600 1rem 'Space Grotesk', sans-serif; letter-spacing: -.005em; color: #fff; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cb-n.a { text-align: right; }
 .cb-n i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 8px; vertical-align: 2px; }
 .cb-t { text-align: center; line-height: 1; } .cb-t span { display: block; font: 300 2.5rem/1 'Outfit', sans-serif; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; min-width: 3.2ch; }
 .cb-t small { display: block; margin-top: 4px; font: 500 .56rem 'JetBrains Mono', monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); }
 .cb-t.hot span { color: var(--brand-green); }
 .cb-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(216,235,252,.08); } .cb-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7ec1fb, #95fe7c); transition: width .5s linear; }
 /* three columns that fit the screen */
-.ck-grid { display: grid; grid-template-columns: minmax(270px, 320px) minmax(0, 1fr) minmax(270px, 320px); gap: 16px; margin-top: 14px; height: calc(100svh - 206px); min-height: 640px; max-height: 820px; }
+.ck-grid { display: grid; grid-template-columns: minmax(270px, 320px) minmax(0, 1fr) minmax(270px, 320px); gap: 16px; margin-top: 14px; height: calc(100svh - 236px); min-height: 640px; max-height: 820px; }
 .ck-side, .ck-stage { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; border-radius: 26px; border: 1px solid var(--hair); background: linear-gradient(180deg, rgba(14,21,34,.9), rgba(6,9,15,.94)); box-shadow: 0 24px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07); }
 .ck-side { padding: 14px; gap: 10px; }
 /* Side colours (Candy, 2026-11-25): side A / left = wave blue, side B / right = action green */
@@ -2971,10 +2971,10 @@ body[data-page="battle"] .mn { display: none; }   /* the Mainnet tag would sit o
 .cs-eq i { width: 3px; border-radius: 2px; background: var(--c); animation: csEq 1s ease-in-out infinite; } .cs-eq i:nth-child(2) { animation-delay: .15s; } .cs-eq i:nth-child(3) { animation-delay: .3s; } .cs-eq i:nth-child(4) { animation-delay: .45s; }
 @keyframes csEq { 0%, 100% { height: 5px; } 50% { height: 22px; } }
 .cs-np { font: 500 .58rem 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); } .is-playing .cs-np, .cs-np.win { color: var(--c); }
-.cs-nm { margin: 2px 0 0; font: 500 1.4rem/1.15 'Outfit', sans-serif; letter-spacing: -.015em; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.cs-nm { margin: 2px 0 0; font: 600 1.4rem/1.15 'Space Grotesk', sans-serif; letter-spacing: -.015em; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .cs-by { margin: 2px 0 0; font: 400 .82rem 'Outfit', sans-serif; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cs-pool { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--hair); }
-.cs-pool b { font: 400 1.25rem 'Outfit', sans-serif; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .cs-pool b small { font: 500 .62rem 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--text-muted); margin-left: 5px; }
+.cs-pool b { font: 500 1.2rem 'JetBrains Mono', monospace; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: -.01em; } .cs-pool b small { font: 500 .62rem 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--text-muted); margin-left: 5px; }
 .cs-pool span { font: 500 .78rem 'JetBrains Mono', monospace; color: var(--c); }
 /* the buttons: big, close together, same on both sides */
 .ck button.cx { min-height: 46px; border-radius: 14px; cursor: pointer; font: 600 .84rem 'Outfit', sans-serif; letter-spacing: .02em; transition: transform .12s cubic-bezier(.2,.8,.2,1), background .16s, border-color .16s, box-shadow .16s, opacity .16s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -3059,7 +3059,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
 .shr { width: min(720px, calc(100vw - 20px)); height: min(860px, calc(100dvh - 20px)); border: 0; border-radius: 20px; padding: 3px; background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: 0 30px 70px rgba(0,0,0,.65), inset 0 1px 1px rgba(255,255,255,.9); overflow: hidden; position: fixed; inset: 0; margin: auto; } .shr::backdrop { background: rgba(0,0,0,.78); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); } .shr iframe { width: 100%; height: 100%; border: 0; display: block; border-radius: 17px; background: #070A10; }
 /* donate bar: peer to peer, no fees */
 .bp-give { max-width: 1000px; margin: 16px auto 0; display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; padding: 14px 22px; border-radius: 22px; border: 1px solid rgba(216,235,252,.16); background: linear-gradient(180deg, rgba(14,21,34,.92), rgba(7,10,16,.95)); }
-.bp-give > span { flex: 1 1 200px; font: 500 .72rem 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); } .bp-give > span b { color: var(--brand-green); font-weight: 500; }
+.bp-give > span { flex: 1 1 200px; font: 500 .72rem 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); } .bp-give > span b { color: var(--wid-amber); font-weight: 500; }
 .bp-give .bp-btn i { width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; flex: none; }
 .bt-in { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 0 14px; min-height: 52px; border-radius: 14px; border: 1px solid rgba(216,235,252,.2); background: rgba(255,255,255,.03); }
 .bt-in:focus-within { border-color: var(--brand-green); }
@@ -3074,7 +3074,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
 .bs-poster { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: radial-gradient(60% 70% at 25% 40%, rgba(126,193,251,.10), transparent 70%), radial-gradient(60% 70% at 75% 60%, rgba(149,254,124,.08), transparent 70%), #000; }
 .bs-poster-k { margin: 0; font: 600 .7rem 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #8d9bb0; }
 .bs-poster-t { margin: 0 0 6px; max-width: 34ch; font: 700 clamp(1.05rem, 2.4vw, 1.4rem)/1.25 'Space Grotesk', sans-serif; color: #e8f1fb; text-wrap: balance; }
-.bs-err.over { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 4; margin: 0; text-align: center; font: 400 .85rem 'Outfit', sans-serif; color: #f2a74b; }
+.bs-err.over { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 4; margin: 0; text-align: center; font: 400 .85rem 'Outfit', sans-serif; color: var(--wid-amber); }
 .bs-result { position: absolute; z-index: 4; left: 50%; bottom: 18px; transform: translateX(-50%); width: max-content; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px; max-width: calc(100% - 32px); padding: 10px 18px; border-radius: 999px; background: rgba(7,10,16,.86); border: 1px solid rgba(216,235,252,.16); font: 500 .9rem 'Outfit', sans-serif; color: #b6c3d1; text-align: center; }
 .bs-result b { font: 700 1.1rem 'Space Grotesk', sans-serif; color: var(--side); }
 .bs-again { border: 0; background: none; padding: 4px 0; cursor: pointer; font: 600 .85rem 'Outfit', sans-serif; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
@@ -3110,6 +3110,54 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
   .interaction-hint { color: #dbe6ef; border-color: rgba(219,230,239,.28); }
 </style>
 <script src="icons/ww-icons.js"></script>
+
+<style id="bp-critique-css">
+/* TIMER: the clock is the first thing the eye finds, from across the room. Mono numerals, a framed plate, a thick drain bar.
+   Amber (platform) warns; side B green is never used for urgency. */
+.cb-t { padding: 8px 28px 10px; border-radius: 18px; border: 1px solid rgba(216,235,252,.34); background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); transition: border-color .3s ease, background .3s ease; }
+.cb-t span { font: 600 clamp(2.75rem, 4.4vw, 4rem)/1 'JetBrains Mono', monospace; letter-spacing: -.03em; min-width: 4.2ch; }
+.cb-t small { margin-top: 6px; font-size: .7rem; letter-spacing: .2em; color: var(--brand-ice); }
+.cb-prog { height: 6px; }
+.cb-t.warn { border-color: var(--wid-amber); } .cb-t.warn span, .cb-t.warn small { color: var(--wid-amber); }
+.cb-t.hot { border-color: var(--wid-amber); background: rgba(var(--wid-amber-rgb), .16); } .cb-t.hot span, .cb-t.hot small { color: var(--wid-amber); }
+.cb-t.hot span { animation: ckTick 1s ease-in-out infinite; }
+@keyframes ckTick { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .cb-t.hot span { animation: none; } }
+@media (max-width: 1000px) {
+  .cb-t { padding: 6px 16px 8px; } .cb-t span { font-size: 2.6rem; }
+  .cb-n { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.15; } .cb-n.a { text-align: right; }
+  .ck-side .cs-give { grid-column: 1 / -1; margin-top: 2px; }
+}
+/* TIP: a filled button in each side's own colour, right under Vote, so giving to the artist is as easy to find as backing them */
+.cs-give { width: 100%; margin-top: 8px; min-height: 46px; padding: 0 12px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(var(--cr), .16); border: 1px solid var(--c); color: #fff; font: 600 .84rem 'Outfit', sans-serif; }
+.cs-give .vn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-give small { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.1); font: 600 .6rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+@media (hover: hover) and (pointer: fine) { .cs-give:hover { background: rgba(var(--cr), .3); } }
+.cs-give:active { transform: scale(.98); }
+/* the footer row: same idea, each button in its side's colour, WaveWarZ in platform amber */
+.bp-give { border-color: rgba(var(--wid-amber-rgb), .4); }
+.bp-give > span { font-size: .82rem; color: var(--brand-ice); }
+.bp-give .bp-btn { min-height: 52px; padding: 0 22px; font-size: .8rem; color: #fff; }
+.bp-give .bp-btn[data-give="a"] { background: rgba(var(--brand-blue-rgb), .18); border-color: var(--brand-blue); }
+.bp-give .bp-btn[data-give="b"] { background: rgba(var(--brand-green-rgb), .16); border-color: var(--brand-green); }
+.bp-give .bp-btn[data-give="wavewarz"] { background: rgba(var(--wid-amber-rgb), .16); border-color: var(--wid-amber); }
+/* DJ WAVY'S VERDICT: poll, chart, then his call, one beat each */
+.wv .wf-in { padding: 28px 28px 24px; }
+.wv-hero { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; }
+.wv-face { width: 132px; height: 132px; object-fit: contain; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(216,235,252,.18); }
+.wv h2 { margin: 8px 0 4px; font: 700 1.55rem/1.15 'Space Grotesk', sans-serif; color: #fff; overflow-wrap: anywhere; } .wv h2 i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 10px; vertical-align: 2px; }
+.wv-conf { margin: 0; font: 500 .74rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-ice); }
+.wv-rows { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.wv-rows li { padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(216,235,252,.14); background: rgba(255,255,255,.03); opacity: 0; transform: translateY(8px); animation: wvIn .45s cubic-bezier(.23,1,.32,1) forwards; animation-delay: var(--d, 0s); }
+@keyframes wvIn { to { opacity: 1; transform: none; } }
+.wv-rows h4 { margin: 0 0 8px; font: 600 .68rem 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.wv-rows p { margin: 6px 0 0; font: 400 .92rem/1.5 'Outfit', sans-serif; color: var(--brand-ice); }
+.wv-conf-bar { height: 6px; border-radius: 999px; background: rgba(216,235,252,.1); overflow: hidden; margin-top: 8px; } .wv-conf-bar i { display: block; height: 100%; background: var(--wid-amber); }
+.wv-final { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(var(--wid-amber-rgb), .4); background: rgba(var(--wid-amber-rgb), .1); font: 600 .95rem 'Space Grotesk', sans-serif; color: #fff; opacity: 0; animation: wvIn .45s cubic-bezier(.23,1,.32,1) 1.5s forwards; }
+.wv-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .wv-act .bp-btn { text-decoration: none; display: inline-flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .wv-rows li, .wv-final { opacity: 1; transform: none; animation: none; } }
+@media (max-width: 560px) { .wv .wf-in { padding: 24px 18px 20px; } .wv-hero { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; } .wv-face { width: 84px; height: 84px; } .wv h2 { font-size: 1.25rem; } }
+</style>
 </head>
 
 <body data-page="battle">
@@ -3184,6 +3232,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
   </div>
   <div class="ck-dock" id="ckDock" hidden></div>
   <dialog class="shr" id="shr" aria-label="Share your battle"></dialog>
+  <dialog id="wwVerdict" class="wf wv" aria-labelledby="wvTitle"><div class="wf-in"><button class="wf-x" type="button" id="wvClose" aria-label="Close">&times;</button><div id="wvBody"></div></div></dialog>
 
   <div class="bp-top">
     <div class="bp-end" id="bpEnd"><p id="bpEndTx"></p><button class="btn-primary" type="button" id="bpSettle" hidden>Settle battle</button><button class="btn-primary" type="button" id="bpWithdraw">Withdraw</button></div>
@@ -3486,6 +3535,10 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
     if (B.myVote === k) return '<button type="button" class="cx cs-vote voted" disabled>Your vote</button>';
     return '<button type="button" class="cx cs-vote" data-vote="' + k + '"' + (B.myVote || (B.poll && B.poll.locked) ? ' disabled' : '') + ' title="Vote for ' + esc(a.name) + '">' + (short ? '<span class="vn">Vote ' + esc(a.name) + '</span>' : 'Vote') + '<small>Free</small></button>';
   }
+  function giveBtn(k) {
+    var a = k === 'a' ? B.a : B.b;
+    return '<button type="button" class="cx cs-give" data-give="' + k + '" title="Donate straight to ' + esc(a.name) + '"><span class="vn">Tip ' + esc(a.name) + '</span><small>No fees</small></button>';
+  }
   function amts(k, buy) {
     var none = pos && pos[k] && !(+pos[k].tokens > 0);
     return (buy ? BUYS : SELLS).map(function (v) {
@@ -3529,7 +3582,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
                          : '<a class="cs-play" href="' + esc(link) + '" target="_blank" rel="noopener" aria-label="Listen to ' + esc(a.name) + '">' + PLAY + '</a>') : '') + '</div></div>' +
       '<div><div class="cs-np' + (over && B.winner === k ? ' win' : '') + '">' + (on ? 'Now playing' : over ? (B.winner === k ? 'Winner' : 'Final') : (link ? 'Press play' : '&nbsp;')) + '</div><h2 class="cs-nm" title="' + esc(a.name) + '">' + esc(a.name) + '</h2><p class="cs-by">' + (by ? '@' + esc(by) : '&nbsp;') + '</p></div>' +
       '<div class="cs-pool"><b' + (bumpK === k && Date.now() - bumpT < 600 ? ' class="bump"' : '') + '>' + mine.toFixed(4) + '<small>SOL</small></b><span>' + pct + '%</span></div>' +
-      (over ? '' : voteBtn(k) + '<div class="cs-tr"><div class="cs-row"><span>Buy</span>' + amts(k, true) + '</div><div class="cs-row"><span>Sell</span>' + amts(k, false) + '</div>' + customRow(k) + '</div>' +
+      (over ? giveBtn(k) : voteBtn(k) + giveBtn(k) + '<div class="cs-tr"><div class="cs-row"><span>Buy</span>' + amts(k, true) + '</div><div class="cs-row"><span>Sell</span>' + amts(k, false) + '</div>' + customRow(k) + '</div>' +
         '<p class="cs-st' + (statOk[k] ? ' ok' : '') + '" role="status">' + esc(stat[k] || (opensIn() ? opensText() : holdText(k))) + '</p>'); });
     addTx(el.querySelector('.cs-st'), statSig[k]);
   }
@@ -3720,7 +3773,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
       var left = Math.max(0, B.end - Date.now()), s = Math.ceil(left / 1000), t = $('ldT'); if (!t) return;
       t.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
       var pr = $('ckProg'); if (pr) pr.style.width = (100 * (1 - left / Math.max(1, B.end - B.start))).toFixed(2) + '%';
-      var ct = $('ckT'); if (ct) ct.classList.toggle('hot', s <= 30);
+      var ct = $('ckT'); if (ct) { ct.classList.toggle('warn', s <= 60 && s > 30); ct.classList.toggle('hot', s <= 30); var sm = ct.querySelector('small'); if (sm && !ended()) sm.textContent = s <= 10 && left > 0 ? 'Last call' : 'Left to trade'; }
       var locked = opensIn() > 0;
       if (locked) { var tx = opensText(); ['a', 'b'].forEach(function (k) { var p = document.querySelector('#' + (k === 'a' ? 'sideA' : 'sideB') + ' .cs-st'); if (p && !stat[k]) p.textContent = tx; }); var dk = document.querySelector('#ckDock .dk-st'); if (dk && !stat.a && !stat.b) dk.textContent = tx; }
       if (wasLocked && !locked && left > 0) { wasLocked = false; renderSide('a'); renderSide('b'); renderDock(); } else wasLocked = locked;
@@ -4064,6 +4117,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
     $('waGo').addEventListener('click', function () { var sent = amt; run(this, live, function () { return W.donate(B, target, sent); }, 'Donation sent.', (+sent.toFixed(4)) + ' SOL went straight to ' + esc(nm) + '.'); });
     if (!dlg.open) dlg.showModal();
   }
+  ['sideA', 'sideB'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('click', function (e) { var b = e.target.closest('[data-give]'); if (b) openDonate(b.dataset.give, b); }); });
   $('bpGive').addEventListener('click', function (e) { var b = e.target.closest('[data-give]'); if (b) openDonate(b.dataset.give, b); });
   if (dlg) dlg.addEventListener('close', function () { if (opener && opener.focus && document.contains(opener)) opener.focus(); opener = null; });
   document.addEventListener('click', function (e) {
@@ -4112,9 +4166,51 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
     if (typeof W.getPoll !== 'function' || !B) return Promise.resolve();
     return Promise.resolve(W.getPoll(B)).then(function (p) { if (!p) return; B.poll = { a: +p.a || 0, b: +p.b || 0, locked: !!p.locked }; if (p.mine === 'a' || p.mine === 'b') B.myVote = p.mine; renderDeck(); runTimer(); renderDecided(); }).catch(function () {});
   }
+  /* DJ Wavy's verdict pops up once per visit when his call comes in on a Quick Battle: poll, chart, then his call, with his reaction.
+     It only shows what is stored (the winner is never worked out here). */
+  var verdictSeen = {};
+  function showVerdict() {
+    var d = $('wwVerdict'), body = $('wvBody'), j = B && B.judge;
+    if (!d || !d.showModal || !body || !B || B.type !== 'quick' || !j || j.status !== 'ready' || (j.winner !== 'a' && j.winner !== 'b') || verdictSeen[B.id]) return;
+    if ((dlg && dlg.open) || ($('shr') && $('shr').open)) return;
+    var key = 'wwVerdict:' + B.id;
+    try { if (!B.sample && sessionStorage.getItem(key)) { verdictSeen[B.id] = 1; return; } sessionStorage.setItem(key, '1'); } catch (e) {}
+    verdictSeen[B.id] = 1;
+    var f = B.factors || {}, pv = B.poll || { a: 0, b: 0 }, pa = B.a.poolSol || 0, pb = B.b.poolSol || 0, jk = j.winner;
+    var pollK = side(f.xPollWinner) || (pv.a !== pv.b ? (pv.a > pv.b ? 'a' : 'b') : ''), chartK = side(f.solVoteWinner) || (pa !== pb ? (pa > pb ? 'a' : 'b') : '');
+    var n = { a: 0, b: 0 }; [pollK, chartK, jk].forEach(function (k) { if (k) n[k]++; });
+    var win = B.winner || (n.a > n.b ? 'a' : n.b > n.a ? 'b' : jk), agree = [pollK, chartK].filter(function (k) { return k === jk; }).length;
+    var face = agree === 2 ? 'approved' : agree === 1 ? 'intrigued' : 'shocked';
+    var cf = +j.confidence; if (cf > 0 && cf <= 1) cf *= 100; cf = cf > 0 ? Math.min(100, Math.round(cf)) : 0;
+    body.innerHTML = '<div class="wv-hero"><img class="wv-face" src="djwavy/' + face + '.webp" alt="DJ Wavy" width="132" height="132"><div>' +
+      '<div class="wf-eb"><i></i><span>DJ Wavy\'s call</span></div><h2 id="wvTitle"><i class="k' + jk + '"></i>' + esc(name(jk)) + '</h2>' + (cf ? '<p class="wv-conf">' + cf + '% confident</p>' : '') + '</div></div>' +
+      '<ul class="wv-rows">' +
+      '<li style="--d:.2s"><h4>Poll</h4>' + (pv.a || pv.b ? split(pv.a, pv.b, 'Votes', true) : '<p>No votes recorded.</p>') + '</li>' +
+      '<li style="--d:.7s"><h4>Chart</h4>' + split(pa, pb, 'Pools') + '</li>' +
+      '<li style="--d:1.2s"><h4>DJ Wavy</h4>' + (j.notes ? '<p>' + esc(j.notes) + '</p>' : '<p>' + esc(name(jk)) + ' gets the nod.</p>') + (cf ? '<div class="wv-conf-bar" aria-hidden="true"><i style="width:' + cf + '%"></i></div>' : '') + '</li></ul>' +
+      '<p class="wv-final" role="status">' + (win ? esc(name(win)) + ' takes it' + (n.a !== n.b ? ', ' + Math.max(n.a, n.b) + ' of 3' : '') : 'Result pending') + '</p>' +
+      '<div class="wv-act"><button type="button" class="bp-btn" data-wv="share">Share</button>' + (win ? '<button type="button" class="bp-btn" data-wv="tip" data-k="' + win + '">Tip ' + esc(name(win)) + '</button>' : '') +
+      '<a class="bp-btn" href="dj-wavy.html?la=' + encodeURIComponent(B.a.musicLink || '') + '&lb=' + encodeURIComponent(B.b.musicLink || '') + '">Get your own DJ Wavy Breakdown</a><button type="button" class="bp-btn" data-wv="close">Close</button></div>';
+    d.showModal();
+  }
+  (function () {
+    var d = $('wwVerdict'); if (!d) return;
+    $('wvClose').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) {
+      if (e.target === d) return d.close();
+      var b = e.target.closest('[data-wv]'); if (!b) return;
+      var a = b.dataset.wv, k = b.dataset.k; d.close();
+      if (a === 'share') openShare(); else if (a === 'tip') openDonate(k, b);
+    });
+  })();
   function loadJudge() {
-    if (!B || B.type !== 'quick' || typeof W.getJudge !== 'function') return Promise.resolve();
-    return Promise.resolve(W.getJudge(B)).then(function (j) { if (j) { B.judge = j; renderDecided(); } }).catch(function () {});
+    if (!B || B.type !== 'quick') return Promise.resolve();
+    /* preview only: a sample battle already carries a sample verdict, so show the popup without a judge connected */
+    if (typeof W.getJudge !== 'function') {
+      if (B.sample && !window.WW_PRODUCTION && B.judge) showVerdict();
+      return Promise.resolve();
+    }
+    return Promise.resolve(W.getJudge(B)).then(function (j) { if (j) { B.judge = j; renderDecided(); showVerdict(); } }).catch(function () {});
   }
   /* your battle: plain numbers, four decimals, no red for a result that is not a loss */
   var mineData = null;
