@@ -3141,22 +3141,46 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
 .bp-give .bp-btn[data-give="a"] { background: rgba(var(--brand-blue-rgb), .18); border-color: var(--brand-blue); }
 .bp-give .bp-btn[data-give="b"] { background: rgba(var(--brand-green-rgb), .16); border-color: var(--brand-green); }
 .bp-give .bp-btn[data-give="wavewarz"] { background: rgba(var(--wid-amber-rgb), .16); border-color: var(--wid-amber); }
-/* DJ WAVY'S VERDICT: poll, chart, then his call, one beat each */
-.wv .wf-in { padding: 28px 28px 24px; }
-.wv-hero { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 18px; align-items: center; }
-.wv-face { width: 132px; height: 132px; object-fit: contain; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(216,235,252,.18); }
-.wv h2 { margin: 8px 0 4px; font: 700 1.55rem/1.15 'Space Grotesk', sans-serif; color: #fff; overflow-wrap: anywhere; } .wv h2 i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 10px; vertical-align: 2px; }
-.wv-conf { margin: 0; font: 500 .74rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-ice); }
-.wv-rows { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
-.wv-rows li { padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(216,235,252,.14); background: rgba(255,255,255,.03); opacity: 0; transform: translateY(8px); animation: wvIn .45s cubic-bezier(.23,1,.32,1) forwards; animation-delay: var(--d, 0s); }
+/* DJ WAVY'S VERDICT: a round-result screen inside the game stage. DJ Wavy walks in, the three judges light up one by one
+   (poll, chart, him), then the winner plate lands. It sits over the stage only, so Vote and Tip stay usable beside it. */
+.wv { position: absolute; inset: 0; z-index: 30; border-radius: inherit; display: grid; place-items: center; padding: 16px; overflow: auto;
+  background: radial-gradient(ellipse 80% 70% at 50% 25%, #141e30, #04070c 72%); animation: wvFade .35s ease both; }
+.wv[hidden] { display: none; }
+.wv-in { width: min(780px, 100%); display: grid; gap: 14px; }
+.wv-ann { margin: 0; text-align: center; font: 600 .72rem 'JetBrains Mono', monospace; letter-spacing: .26em; text-transform: uppercase; color: var(--wid-amber); }
+.wv-play { display: grid; grid-template-columns: minmax(130px, 220px) minmax(0, 1fr); gap: 16px; align-items: end; }
+.wv-dj { margin: 0; align-self: end; }
+.wv-face { display: block; width: 100%; max-height: 300px; object-fit: contain; object-position: bottom; animation: wvDrop .65s cubic-bezier(.34,1.4,.64,1) both; }
+.wv-board { display: grid; gap: 10px; min-width: 0; }
+.wv-say { position: relative; padding: 12px 14px 12px; border-radius: 16px; border: 1px solid rgba(216,235,252,.28); background: rgba(216,235,252,.06); animation: wvIn .45s cubic-bezier(.23,1,.32,1) .25s both; }
+.wv-say::before { content: ''; position: absolute; left: -7px; bottom: 22px; width: 12px; height: 12px; background: #0f1827; border-left: 1px solid rgba(216,235,252,.28); border-bottom: 1px solid rgba(216,235,252,.28); transform: rotate(45deg); }
+.wv-say b { display: block; margin-bottom: 4px; font: 600 .66rem 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--wid-amber); }
+.wv-say p { margin: 0; font: 400 .95rem/1.5 'Outfit', sans-serif; color: #fff; overflow-wrap: anywhere; }
+.wv-say .wv-conf { margin: 8px 0 0; font: 500 .68rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-ice); }
+.wv-conf-bar { height: 5px; border-radius: 999px; background: rgba(216,235,252,.12); overflow: hidden; margin-top: 5px; } .wv-conf-bar i { display: block; height: 100%; background: var(--wid-amber); transform-origin: left; animation: wvFill .8s cubic-bezier(.23,1,.32,1) .9s both; }
+.wv-judges { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.wv-judges li { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 14px; border: 1px solid rgba(216,235,252,.14); background: rgba(255,255,255,.03); opacity: 0; transform: translateY(8px); animation: wvIn .4s cubic-bezier(.23,1,.32,1) forwards; animation-delay: var(--d, 0s); }
+.wv-judges h4 { margin: 0; display: flex; align-items: center; gap: 8px; font: 600 .66rem 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.wv-judges h4::before { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: rgba(216,235,252,.2); animation: wvLamp .3s ease var(--d, 0s) both; }
+.wv-judges li.ka h4::before { --lamp: var(--brand-blue); } .wv-judges li.kb h4::before { --lamp: var(--brand-green); }
+.wv-judges .tag { font: 600 .66rem 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ice); white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.wv-judges .none { font: 400 .8rem 'Outfit', sans-serif; color: var(--text-muted); }
+.wv-win { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 12px 16px; border-radius: 18px; border: 2px solid var(--wc, var(--wid-amber)); background: rgba(var(--wcr, var(--wid-amber-rgb)), .14); opacity: 0; animation: wvStamp .5s cubic-bezier(.34,1.5,.64,1) 2.3s forwards; }
+.wv-win.ka { --wc: var(--brand-blue); --wcr: var(--brand-blue-rgb); } .wv-win.kb { --wc: var(--brand-green); --wcr: var(--brand-green-rgb); }
+.wv-win small { font: 600 .66rem 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--wid-amber); }
+.wv-win b { font: 700 clamp(1.3rem, 3vw, 1.9rem)/1.1 'Space Grotesk', sans-serif; color: #fff; overflow-wrap: anywhere; text-align: center; }
+.wv-win em { font: 600 .8rem 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: var(--brand-ice); }
+.wv-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; opacity: 0; animation: wvIn .4s ease 2.7s forwards; } .wv-act .bp-btn { text-decoration: none; display: inline-flex; align-items: center; }
+@keyframes wvFade { from { opacity: 0; } }
 @keyframes wvIn { to { opacity: 1; transform: none; } }
-.wv-rows h4 { margin: 0 0 8px; font: 600 .68rem 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
-.wv-rows p { margin: 6px 0 0; font: 400 .92rem/1.5 'Outfit', sans-serif; color: var(--brand-ice); }
-.wv-conf-bar { height: 6px; border-radius: 999px; background: rgba(216,235,252,.1); overflow: hidden; margin-top: 8px; } .wv-conf-bar i { display: block; height: 100%; background: var(--wid-amber); }
-.wv-final { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(var(--wid-amber-rgb), .4); background: rgba(var(--wid-amber-rgb), .1); font: 600 .95rem 'Space Grotesk', sans-serif; color: #fff; opacity: 0; animation: wvIn .45s cubic-bezier(.23,1,.32,1) 1.5s forwards; }
-.wv-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .wv-act .bp-btn { text-decoration: none; display: inline-flex; align-items: center; }
-@media (prefers-reduced-motion: reduce) { .wv-rows li, .wv-final { opacity: 1; transform: none; animation: none; } }
-@media (max-width: 560px) { .wv .wf-in { padding: 24px 18px 20px; } .wv-hero { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; } .wv-face { width: 84px; height: 84px; } .wv h2 { font-size: 1.25rem; } }
+@keyframes wvDrop { from { opacity: 0; transform: translateY(-28px) scale(.94); } }
+@keyframes wvFill { from { transform: scaleX(0); } }
+@keyframes wvStamp { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: none; } }
+@keyframes wvLamp { to { background: var(--lamp, var(--wid-amber)); } }
+.wv-judges h4::before { background-color: rgba(216,235,252,.2); }
+@media (prefers-reduced-motion: reduce) { .wv, .wv-face, .wv-say, .wv-judges li, .wv-conf-bar i, .wv-win, .wv-act { animation: none; opacity: 1; transform: none; } .wv-judges h4::before { background: var(--lamp, var(--wid-amber)); } }
+@media (max-width: 1000px) { .wv { position: fixed; inset: 10px; z-index: 90; border-radius: 20px; border: 1px solid var(--hair); } }
+@media (max-width: 560px) { .wv-play { grid-template-columns: 1fr; } .wv-face { max-height: 150px; } .wv-say::before { display: none; } .wv-judges li { grid-template-columns: 66px minmax(0, 1fr); } .wv-judges .tag { grid-column: 2; } }
 </style>
 </head>
 
@@ -3223,6 +3247,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
             </div>
           </div>
           <div class="ck-meters" id="ckMeters"></div>
+          <div class="wv" id="wwVerdict" role="region" aria-label="DJ Wavy's verdict" hidden></div>
         </section>
         <section class="ck-side b" id="sideB" aria-label="Side B"></section>
       </div>
@@ -3232,7 +3257,6 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
   </div>
   <div class="ck-dock" id="ckDock" hidden></div>
   <dialog class="shr" id="shr" aria-label="Share your battle"></dialog>
-  <dialog id="wwVerdict" class="wf wv" aria-labelledby="wvTitle"><div class="wf-in"><button class="wf-x" type="button" id="wvClose" aria-label="Close">&times;</button><div id="wvBody"></div></div></dialog>
 
   <div class="bp-top">
     <div class="bp-end" id="bpEnd"><p id="bpEndTx"></p><button class="btn-primary" type="button" id="bpSettle" hidden>Settle battle</button><button class="btn-primary" type="button" id="bpWithdraw">Withdraw</button></div>
@@ -3869,27 +3893,48 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
     for (i = 0; i <= nT; i++) { var v = stepV * i, y = Y(v); s += '<line class="gl" x1="' + L + '" x2="' + (L + pw) + '" y1="' + y + '" y2="' + y + '"/><text class="ax" x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + v.toFixed(dec) + '</text>'; }
     s += '<rect class="bx" x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '"/><text class="at" transform="translate(14 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle">Pool Size (SOL)</text><text class="at" x="' + (L + pw / 2) + '" y="' + (h - 4) + '" text-anchor="middle">Time</text>';
     var nX = pw < 320 ? 2 : 4; for (i = 0; i <= nX; i++) { var tt = t0 + (t1 - t0) * i / nX; s += (i > 0 && i < nX ? '<line class="gl" x1="' + X(tt) + '" x2="' + X(tt) + '" y1="' + T + '" y2="' + (T + ph) + '"/>' : '') + '<text class="ax" x="' + X(tt) + '" y="' + (T + ph + 16) + '" text-anchor="middle">' + wall(tt) + '</text>'; }
-    function path(k) { return pts.map(function (p, j) { return (j ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p[k]).toFixed(1); }).join(''); }
+    /* smooth line: monotone cubic (never overshoots a pool size, so no dips below a flat stretch and no false peaks) */
+    /* the line is drawn through a light moving average so single trades stop reading as steps; the first and last points stay exact */
+    function soft(k) {
+      var n = pts.length, R = Math.min(3, Math.floor(n / 6)), out = [], i, j, r, sum, wt, w;
+      for (i = 0; i < n; i++) { r = Math.min(R, i, n - 1 - i); sum = 0; wt = 0; for (j = -r; j <= r; j++) { w = r + 1 - Math.abs(j); sum += pts[i + j][k] * w; wt += w; } out.push(sum / wt); }
+      return out;
+    }
+    function tangents(k) {
+      var sv = soft(k), n = pts.length, xs = pts.map(function (p) { return X(p.t); }), ys = sv.map(Y), d = [], m = [], i;
+      for (i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / ((xs[i + 1] - xs[i]) || 1));
+      m[0] = d[0] || 0; m[n - 1] = d[n - 2] || 0;
+      for (i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+      for (i = 0; i < n - 1; i++) {
+        if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+        var a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b;
+        if (h > 9) { var tt = 3 / Math.sqrt(h); m[i] = tt * a * d[i]; m[i + 1] = tt * b * d[i]; }
+      }
+      return { xs: xs, ys: ys, m: m };
+    }
+    function seg(c, i) {   /* cubic piece from point i to i+1 */
+      var dx = (c.xs[i + 1] - c.xs[i]) / 3;
+      return 'C' + (c.xs[i] + dx).toFixed(1) + ' ' + (c.ys[i] + c.m[i] * dx).toFixed(1) + ' ' + (c.xs[i + 1] - dx).toFixed(1) + ' ' + (c.ys[i + 1] - c.m[i + 1] * dx).toFixed(1) + ' ' + c.xs[i + 1].toFixed(1) + ' ' + c.ys[i + 1].toFixed(1);
+    }
     var last = pts[pts.length - 1], ex = X(last.t), ya = Y(last.a), yb = Y(last.b), la = ya, lb = yb;
     if (Math.abs(la - lb) < 16) { var mid = (la + lb) / 2, up = ya <= yb; la = mid + (up ? -8 : 8); lb = mid + (up ? 8 : -8); }
-    function dots(k) { return pts.length > 60 ? '' : (pz ? pts.slice(0, -1) : pts).map(function (p) { return '<circle class="p' + k + '" cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p[k]).toFixed(1) + '" r="3"/>'; }).join(''); }
     var pz = pulse; pulse = null; if (pz && pts.length < 2) pz = null;
     var grow = '', flair = '';
     if (pz) {   /* draw every line up to the point before last, then the last stretch as its own path that draws in */
-      var pv = pts[pts.length - 2], segs = ['b', 'a'].map(function (k) { var x0 = X(pv.t), y0 = Y(pv[k]), x1 = X(last.t), y1 = Y(last[k]), len = Math.hypot(x1 - x0, y1 - y0) + 1;
-        return '<path class="l' + k + ' grow" style="--len:' + len.toFixed(1) + '" d="M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'L' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '"/>'; });
+      var n2 = pts.length - 2, segs = ['b', 'a'].map(function (k) { var c = tangents(k), cs = seg(c, n2), len = Math.hypot(c.xs[n2 + 1] - c.xs[n2], c.ys[n2 + 1] - c.ys[n2]) * 1.3 + 4;
+        return '<path class="l' + k + ' grow" style="--len:' + len.toFixed(1) + '" d="M' + c.xs[n2].toFixed(1) + ' ' + c.ys[n2].toFixed(1) + cs + '"/>'; });
       grow = segs.join('');
       var yk = pz.k === 'a' ? ya : yb, amt = (pz.d >= 0 ? '+' : '\u2212') + Math.abs(pz.d).toFixed(2);
       flair = '<circle class="ring ' + pz.k + '" cx="' + ex.toFixed(1) + '" cy="' + yk.toFixed(1) + '" r="5"/><text class="dl ' + pz.k + '" x="' + (ex - 8).toFixed(1) + '" y="' + (yk - 12).toFixed(1) + '" text-anchor="end">' + amt + '</text>';
     }
-    function pathTo(k, n) { return pts.slice(0, n).map(function (p, j) { return (j ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p[k]).toFixed(1); }).join(''); }
+    function pathTo(k, n) { var c = tangents(k), d = 'M' + c.xs[0].toFixed(1) + ' ' + c.ys[0].toFixed(1), i; for (i = 0; i < n - 1; i++) d += seg(c, i); return d; }
     var cut = pz ? pts.length - 1 : pts.length;
-    s += '<path class="lb" d="' + pathTo('b', cut) + '"/><path class="la" d="' + pathTo('a', cut) + '"/>' + grow + dots('b') + dots('a') + flair +
+    s += '<path class="lb" d="' + pathTo('b', cut) + '"/><path class="la" d="' + pathTo('a', cut) + '"/>' + grow + flair +
       '<line class="ch" id="bcCh" y1="' + T + '" y2="' + (T + ph) + '"/>' +
       
       '<text class="el" x="' + (ex + 10) + '" y="' + (la + 4) + '">' + fmtEnd(last.a) + ' SOL</text><text class="el" x="' + (ex + 10) + '" y="' + (lb + 4) + '">' + fmtEnd(last.b) + ' SOL</text>' +
       '<circle class="ea" id="bcDa" r="4.5" style="display:none"/><circle class="eb" id="bcDb" r="4.5" style="display:none"/></svg>';
-    el.innerHTML = s; G = { L: L, pw: pw, X: X, Y: Y, t0: t0, w: w };
+    el.innerHTML = s; G = { L: L, pw: pw, X: X, Y: Y, t0: t0, w: w, sa: soft('a'), sb: soft('b') };
     var leg = $('bcLeg'); leg.textContent = '';
     [['a', CA], ['b', CB]].forEach(function (q) { var sp = document.createElement('span'), ic = document.createElement('i'), nm = document.createElement('b'), em = document.createElement('em'); ic.className = 'box'; ic.style.borderColor = q[1]; nm.textContent = name(q[0]); em.textContent = 'Pool Size (SOL)'; sp.appendChild(ic); sp.appendChild(nm); sp.appendChild(em); leg.appendChild(sp); });
     $('bcTag').hidden = !sampleChart;
@@ -3902,7 +3947,7 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
   function tipAt(i) {
     if (!G || !pts[i]) return; var p = pts[i], x = G.X(p.t), tip = $('bcTip'), ch = $('bcCh'), da = $('bcDa'), db = $('bcDb');
     ch.setAttribute('x1', x); ch.setAttribute('x2', x); ch.style.display = 'block';
-    da.setAttribute('cx', x); da.setAttribute('cy', G.Y(p.a)); da.style.display = 'block'; db.setAttribute('cx', x); db.setAttribute('cy', G.Y(p.b)); db.style.display = 'block';
+    da.setAttribute('cx', x); da.setAttribute('cy', G.Y(G.sa[i])); da.style.display = 'block'; db.setAttribute('cx', x); db.setAttribute('cy', G.Y(G.sb[i])); db.style.display = 'block';
     tip.textContent = ''; var tt = document.createElement('div'); tt.className = 'tt'; tt.textContent = wall(p.t) + ' \u00b7 ' + clock(p.t - G.t0) + ' in'; tip.appendChild(tt);
     var order = p.a >= p.b ? ['a', 'b'] : ['b', 'a'];
     order.forEach(function (k) { var r = document.createElement('div'), ic = document.createElement('i'), v = document.createElement('b'), n = document.createElement('span'); r.className = 'tr'; ic.style.background = k === 'a' ? CA : CB; v.textContent = sol(p[k], 3); n.textContent = name(k); r.appendChild(ic); r.appendChild(v); r.appendChild(n); tip.appendChild(r); });
@@ -4170,8 +4215,8 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
      It only shows what is stored (the winner is never worked out here). */
   var verdictSeen = {};
   function showVerdict() {
-    var d = $('wwVerdict'), body = $('wvBody'), j = B && B.judge;
-    if (!d || !d.showModal || !body || !B || B.type !== 'quick' || !j || j.status !== 'ready' || (j.winner !== 'a' && j.winner !== 'b') || verdictSeen[B.id]) return;
+    var d = $('wwVerdict'), j = B && B.judge;
+    if (!d || !B || B.type !== 'quick' || !j || j.status !== 'ready' || (j.winner !== 'a' && j.winner !== 'b') || verdictSeen[B.id]) return;
     if ((dlg && dlg.open) || ($('shr') && $('shr').open)) return;
     var key = 'wwVerdict:' + B.id;
     try { if (!B.sample && sessionStorage.getItem(key)) { verdictSeen[B.id] = 1; return; } sessionStorage.setItem(key, '1'); } catch (e) {}
@@ -4182,26 +4227,29 @@ a.cs-vote { display: flex; align-items: center; justify-content: center; min-hei
     var win = B.winner || (n.a > n.b ? 'a' : n.b > n.a ? 'b' : jk), agree = [pollK, chartK].filter(function (k) { return k === jk; }).length;
     var face = agree === 2 ? 'approved' : agree === 1 ? 'intrigued' : 'shocked';
     var cf = +j.confidence; if (cf > 0 && cf <= 1) cf *= 100; cf = cf > 0 ? Math.min(100, Math.round(cf)) : 0;
-    body.innerHTML = '<div class="wv-hero"><img class="wv-face" src="djwavy/' + face + '.webp" alt="DJ Wavy" width="132" height="132"><div>' +
-      '<div class="wf-eb"><i></i><span>DJ Wavy\'s call</span></div><h2 id="wvTitle"><i class="k' + jk + '"></i>' + esc(name(jk)) + '</h2>' + (cf ? '<p class="wv-conf">' + cf + '% confident</p>' : '') + '</div></div>' +
-      '<ul class="wv-rows">' +
-      '<li style="--d:.2s"><h4>Poll</h4>' + (pv.a || pv.b ? split(pv.a, pv.b, 'Votes', true) : '<p>No votes recorded.</p>') + '</li>' +
-      '<li style="--d:.7s"><h4>Chart</h4>' + split(pa, pb, 'Pools') + '</li>' +
-      '<li style="--d:1.2s"><h4>DJ Wavy</h4>' + (j.notes ? '<p>' + esc(j.notes) + '</p>' : '<p>' + esc(name(jk)) + ' gets the nod.</p>') + (cf ? '<div class="wv-conf-bar" aria-hidden="true"><i style="width:' + cf + '%"></i></div>' : '') + '</li></ul>' +
-      '<p class="wv-final" role="status">' + (win ? esc(name(win)) + ' takes it' + (n.a !== n.b ? ', ' + Math.max(n.a, n.b) + ' of 3' : '') : 'Result pending') + '</p>' +
+    function row(label, k, inner, delay) { return '<li class="' + (k ? 'k' + k : '') + '" style="--d:' + delay + 's"><h4>' + label + '</h4><div>' + inner + '</div>' + (k ? '<span class="tag">' + esc(name(k)) + '</span>' : '') + '</li>'; }
+    d.innerHTML = '<div class="wv-in"><p class="wv-ann">DJ Wavy\'s verdict</p><div class="wv-play">' +
+      '<figure class="wv-dj"><img class="wv-face" src="djwavy/' + face + '.webp" alt="DJ Wavy looking ' + (face === 'approved' ? 'pleased' : face === 'intrigued' ? 'intrigued' : 'shocked') + '" width="220" height="264"></figure>' +
+      '<div class="wv-board"><div class="wv-say"><b>DJ Wavy</b><p>' + (j.notes ? esc(j.notes) : esc(name(jk)) + ' gets the nod.') + '</p>' + (cf ? '<p class="wv-conf">' + cf + '% confident</p><div class="wv-conf-bar" aria-hidden="true"><i style="width:' + cf + '%"></i></div>' : '') + '</div>' +
+      '<ul class="wv-judges">' +
+      row('Poll', pollK, pv.a || pv.b ? split(pv.a, pv.b, 'Votes', true) : '<span class="none">No votes recorded</span>', .7) +
+      row('Chart', chartK, split(pa, pb, 'Pools'), 1.2) +
+      row('DJ Wavy', jk, '<span class="none">' + (cf ? cf + '% confident' : 'His call') + '</span>', 1.7) + '</ul></div></div>' +
+      '<div class="wv-win k' + win + '" role="status"><small>' + (win ? 'Winner' : 'Pending') + '</small><b>' + (win ? esc(name(win)) : 'Result pending') + '</b>' + (win && n.a !== n.b ? '<em>' + Math.max(n.a, n.b) + ' of 3 judges</em>' : '') + '</div>' +
       '<div class="wv-act"><button type="button" class="bp-btn" data-wv="share">Share</button>' + (win ? '<button type="button" class="bp-btn" data-wv="tip" data-k="' + win + '">Tip ' + esc(name(win)) + '</button>' : '') +
-      '<a class="bp-btn" href="dj-wavy.html?la=' + encodeURIComponent(B.a.musicLink || '') + '&lb=' + encodeURIComponent(B.b.musicLink || '') + '">Get your own DJ Wavy Breakdown</a><button type="button" class="bp-btn" data-wv="close">Close</button></div>';
-    d.showModal();
+      '<a class="bp-btn" href="dj-wavy.html?la=' + encodeURIComponent(B.a.musicLink || '') + '&lb=' + encodeURIComponent(B.b.musicLink || '') + '">Get your own DJ Wavy Breakdown</a><button type="button" class="bp-btn" data-wv="close" id="wvGo">Continue</button></div></div>';
+    d.hidden = false;
+    var go = $('wvGo'); if (go) go.focus({ preventScroll: true });
   }
   (function () {
     var d = $('wwVerdict'); if (!d) return;
-    $('wvClose').addEventListener('click', function () { d.close(); });
+    function close() { d.hidden = true; d.innerHTML = ''; }
     d.addEventListener('click', function (e) {
-      if (e.target === d) return d.close();
       var b = e.target.closest('[data-wv]'); if (!b) return;
-      var a = b.dataset.wv, k = b.dataset.k; d.close();
+      var a = b.dataset.wv, k = b.dataset.k; close();
       if (a === 'share') openShare(); else if (a === 'tip') openDonate(k, b);
     });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !d.hidden) close(); });
   })();
   function loadJudge() {
     if (!B || B.type !== 'quick') return Promise.resolve();
