@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-25T06:08:37.487482+00:00",
+  "generatedAt": "2026-12-10T23:34:09.594234+00:00",
   "title": "Design System: WaveWarZ Statz",
   "extensions": {
     "colorMeta": {
@@ -276,6 +276,11 @@
         "name": "button-solid",
         "value": "inset 0 1px 0 rgba(255, 255, 255, .5), 0 8px 22px rgba(0, 0, 0, .45)",
         "purpose": "Solid green button."
+      },
+      {
+        "name": "ops-panel",
+        "value": "inset 0 1px 0 rgba(255, 255, 255, .07)",
+        "purpose": "Ops, admin and legal panels: no drop shadow, the chrome rim carries the edge."
       }
     ],
     "chrome": {
@@ -352,7 +357,7 @@
       "refersTo": "card",
       "description": "Smoked panel with the chrome rim.",
       "html": "<div class=\"ds-stage\"><article class=\"ds-card\"><p class=\"ds-k\">Artist earned</p><b class=\"ds-n\">◎0.0054</b><small class=\"ds-u\">$0.37</small></article></div>",
-      "css": ".ds-stage{padding:24px;background:#000} .ds-card{position:relative;display:grid;gap:2px;width:260px;padding:20px;border-radius:18px;border:1px solid rgba(216,235,252,.16);background:linear-gradient(180deg, rgba(14, 21, 34, .92), rgba(7, 10, 16, .95));box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)} .ds-card::before{content:'';position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:0 0 2px 2px;opacity:.7;background:linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%)} .ds-k{margin:0;font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8d9bb0} .ds-n{font:700 1.25rem 'JetBrains Mono',monospace;color:#95fe7c;font-variant-numeric:tabular-nums} .ds-u{font:400 .78rem 'JetBrains Mono',monospace;color:#8d9bb0}"
+      "css": ".ds-stage{padding:24px;background:#000} .ds-card{position:relative;display:grid;gap:2px;width:260px;padding:20px;border-radius:18px;border:1px solid rgba(216,235,252,.16);background:linear-gradient(180deg, rgba(14, 21, 34, .92), rgba(7, 10, 16, .95));box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)} .ds-card::before{content:'';position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:0 0 2px 2px;opacity:.7;background:linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%)} .ds-k{margin:0;font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8d9bb0} .ds-n{font:700 1.25rem 'JetBrains Mono',monospace;color:#95fe7c;font-variant-numeric:tabular-nums} .ds-u{font:400 .78rem 'JetBrains Mono',monospace;color:#8d9bb0}"
     },
     {
       "name": "Receipt",
@@ -369,6 +374,27 @@
       "description": "Result line and factor rows from the battle scoreboard.",
       "html": "<div class=\"ds-stage\"><p class=\"ds-v\"><b>circles</b><span>wins <em>2–1</em></span></p><ul class=\"ds-f\"><li style=\"--s:#95fe7c\"><span>Charts</span><i></i>Power to the People</li><li style=\"--s:#7ec1fb\"><span>Poll</span><i></i>circles</li><li style=\"--s:#7ec1fb\"><span>DJ Wavy</span><i></i>circles</li></ul></div>",
       "css": ".ds-stage{display:grid;gap:12px;width:260px;padding:20px;background:#070a10;text-align:center} .ds-v{margin:0;display:grid;font:400 .9rem Outfit,sans-serif;color:#b6c3d1} .ds-v b{font:700 1.3rem 'Space Grotesk',sans-serif;color:#7ec1fb} .ds-v em{font:700 1.05rem 'JetBrains Mono',monospace;font-style:normal;color:#fff} .ds-f{list-style:none;margin:0;padding:0;display:grid;gap:6px} .ds-f li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(216,235,252,.08);font:600 .85rem Outfit,sans-serif;color:var(--s)} .ds-f span{flex:1;text-align:left;font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8d9bb0} .ds-f i{width:8px;height:8px;border-radius:50%;background:var(--s)}"
+    },
+    {
+      "name": "Page Head",
+      "kind": "custom",
+      "description": "Header at the top of every plain page (legal, Playbook, ops): mono kicker with a status dot, display title with a coloured second word, one line under it.",
+      "html": "<header class=\"ds-bh\"><p class=\"ds-bhk\"><i></i>Legal</p><h1>Privacy <span>Policy</span></h1><p class=\"ds-bhd\">Last updated: December 2026</p></header>",
+      "css": ".ds-bh{--acc:#95fe7c;padding:24px;background:#000;max-width:520px} .ds-bhk{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)} .ds-bhk i{width:7px;height:7px;border-radius:50%;background:currentColor} .ds-bh h1{margin:0;font:700 clamp(2.4rem,5vw,3.6rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#fff} .ds-bh h1 span{color:var(--acc)} .ds-bhd{margin:12px 0 0;font:400 1rem/1.55 Outfit,sans-serif;color:#b6c3d1}"
+    },
+    {
+      "name": "Ops Panel",
+      "kind": "card",
+      "description": "Smoked panel for admin, Hub and legal content. Border colour carries state (green hero, blue link, amber attention); the chrome rim sits on top.",
+      "html": "<div class=\"ds-stage\"><section class=\"ds-op\"><p class=\"ds-opk\">Queue</p><h2 class=\"ds-oph\">Clips awaiting review</h2><b class=\"ds-opn\">12</b></section><section class=\"ds-op amber\"><p class=\"ds-opk\">Attention</p><h2 class=\"ds-oph\">Schedule gap on Sunday</h2></section></div>",
+      "css": ".ds-stage{display:grid;gap:12px;padding:24px;background:#000;width:300px} .ds-op{position:relative;display:grid;gap:4px;padding:16px;border-radius:18px;border:1px solid rgba(216,235,252,.14);background:linear-gradient(180deg,rgba(14,21,34,.9),rgba(8,12,19,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)} .ds-op.amber{border-color:rgba(242,167,75,.38)} .ds-op::before{content:'';position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:0 0 2px 2px;opacity:.7;background:linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%)} .ds-opk{margin:0;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8d9bb0} .ds-oph{margin:0;font:700 1.2rem/1.2 'Space Grotesk',sans-serif;color:#fff} .ds-opn{font:700 1.9rem/1.1 'Space Grotesk',sans-serif;color:#95fe7c;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "description": "Small status label on ops rows (Live, Draft, Needs review). Colour says state; it is never a button.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-tg\">Draft</span><span class=\"ds-tg green\">Live</span><span class=\"ds-tg blue\">Scheduled</span><span class=\"ds-tg amber\">Needs review</span></div>",
+      "css": ".ds-row{display:flex;flex-wrap:wrap;gap:8px;padding:16px;background:#070a10} .ds-tg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid rgba(216,235,252,.22);background:rgba(255,255,255,.04);font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#b6c3d1;white-space:nowrap} .ds-tg.green{color:#95fe7c;border-color:rgba(149,254,124,.45);background:rgba(149,254,124,.1)} .ds-tg.blue{color:#7ec1fb;border-color:rgba(126,193,251,.45);background:rgba(126,193,251,.1)} .ds-tg.amber{color:#f2a74b;border-color:rgba(242,167,75,.45);background:rgba(242,167,75,.1)}"
     }
   ],
   "narrative": {
