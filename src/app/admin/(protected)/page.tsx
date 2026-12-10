@@ -4,7 +4,7 @@ import { fetchAll } from '@/lib/supabase/fetch-all'
 import { platformMetrics, type MetricsBattle } from '@/lib/battle-metrics'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
 import { formatSol } from '@/lib/wavewarz-math'
-import { Badge } from '@/components/ui/badge'
+import { OpsHeader } from '@/components/ops-shell'
 import { JudgingPanel } from './judging-panel'
 import { ArtistPanel } from './artist-panel'
 import { MediaPanel } from './media-panel'
@@ -167,33 +167,24 @@ export default async function AdminPage() {
     <div className="space-y-8">
 
       {/* Header */}
-      <header className="flex items-center justify-between">
-        <div>
-          <div className="flex items-center gap-3 mb-1">
-            <h1 className="text-4xl font-display font-bold text-white tracking-tight">
-              Admin <span className="text-[#95fe7c]">Portal</span>
-            </h1>
-            <Badge className="bg-red-500/20 text-red-400 border border-red-500/40 text-[10px] font-bold tracking-widest">
-              INTERNAL ONLY
-            </Badge>
-          </div>
-          <p className="text-muted-foreground text-sm">
-            Revenue · Judging · Artists · Media &nbsp;·&nbsp; 1 SOL = {solToUsd(1, solPrice)}
-          </p>
-        </div>
-        <form action="/api/admin/logout" method="POST">
-          <button className="text-xs text-muted-foreground hover:text-white transition-colors px-3 py-2 rounded border border-border">
-            Sign Out
-          </button>
-        </form>
-      </header>
+      <OpsHeader
+        kicker="WaveWarZ"
+        lead="Admin"
+        accent="Portal"
+        desc={<>Revenue · Judging · Artists · Media &nbsp;·&nbsp; 1 SOL = {solToUsd(1, solPrice)}</>}
+        aside={
+          <form action="/api/admin/logout" method="POST">
+            <button className="ww-chip sm">Sign out</button>
+          </form>
+        }
+      />
 
       {/* ── REVENUE (always visible at top) ── */}
       <section>
-        <div className="rounded-2xl border border-[#95fe7c]/30 bg-card p-6 mb-4">
+        <div className="ww-op hero p-6 mb-4">
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2">Total Platform Revenue (All Time)</p>
+              <p className="ww-op-k mb-2">Total Platform Revenue (All Time)</p>
               <p className="text-5xl font-display font-bold text-[#95fe7c]">{formatSol(revenue.totalRevenue + queueFees.skipQueueRevenue)} SOL</p>
               <p className="text-lg text-muted-foreground mt-1">{solToUsd(revenue.totalRevenue + queueFees.skipQueueRevenue, solPrice)}</p>
             </div>
@@ -219,8 +210,8 @@ export default async function AdminPage() {
           <RevenueCard label="Skip Queue Fees" value={`${formatSol(queueFees.skipQueueRevenue)} SOL`} usd={solToUsd(queueFees.skipQueueRevenue, solPrice)} detail={`${queueFees.skipQueueCount} txs — tracked from chain, since 06/29`} color="green" />
           <RevenueCard label="Add to Queue Fees (tracked)" value={`${formatSol(queueFees.addToQueueRevenue)} SOL`} usd={solToUsd(queueFees.addToQueueRevenue, solPrice)} detail={`${queueFees.addToQueueCount} txs — real data, not yet reconciled with the estimate above`} color="blue" />
         </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3">Fee Rate Reference</p>
+        <div className="ww-op p-4">
+          <p className="ww-op-k mb-3">Fee Rate Reference</p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             <FeeRef label="Trading Fee (Platform)" value="0.5% per trade" />
             <FeeRef label="Settlement Bonus" value="3% of loser pool" />
@@ -262,7 +253,7 @@ function RevenueCard({ label, value, usd, detail, color }: {
   const border = color === 'green' ? 'border-[#95fe7c]/20' : 'border-[#7ec1fb]/20'
   return (
     <div className={`rounded-xl border bg-card p-4 ${border}`}>
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{label}</p>
+      <p className="ww-op-k mb-2">{label}</p>
       <p className={`text-xl font-display font-bold ${val}`}>{value}</p>
       <p className="text-xs text-muted-foreground mt-0.5">{usd}</p>
       <p className="text-[10px] text-muted-foreground/60 mt-2 border-t border-border pt-2">{detail}</p>

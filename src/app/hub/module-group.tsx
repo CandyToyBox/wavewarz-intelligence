@@ -168,12 +168,12 @@ function ModuleCard({ subject, spec, state, progress, defaultOpen, children }: {
         <div className="p-4 space-y-4 border-t border-border">
           <div className="grid gap-3 md:grid-cols-2">
             <div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-0.5">Why this module exists</p>
+              <p className="ww-op-k mb-0.5">Why this module exists</p>
               <p className="text-sm text-white/90">{spec.why}</p>
             </div>
             {spec.familyTie && (
               <div>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-0.5">Family tie-in (WavID, WaveZStation, The ZAO, ZAO Festivals)</p>
+                <p className="ww-op-k mb-0.5">Family tie-in (WavID, WaveZStation, The ZAO, ZAO Festivals)</p>
                 <p className="text-sm text-white/90">{spec.familyTie}</p>
               </div>
             )}

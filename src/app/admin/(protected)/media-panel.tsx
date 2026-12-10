@@ -175,7 +175,7 @@ export function MediaPanel({ battles }: { battles: BattleMedia[] }) {
         })}
 
         {filtered.length === 0 && (
-          <div className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground text-sm">
+          <div className="ww-op p-8 text-center text-muted-foreground text-sm">
             No battles match the current filters.
           </div>
         )}

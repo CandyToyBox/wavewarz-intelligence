@@ -75,7 +75,7 @@ export default async function HubEventPage({ params }: { params: Promise<{ slug:
       <Link href="/hub/events" className="text-xs text-muted-foreground hover:text-white">← All events</Link>
 
       {/* Header */}
-      <div className="rounded-2xl border border-[#95fe7c]/30 bg-[#0b111c] overflow-hidden">
+      <div className="ww-op hero overflow-hidden">
         <div className="p-6">
           <div className="flex items-center gap-4 flex-wrap">
             {event.imageUrl && (
@@ -105,7 +105,7 @@ export default async function HubEventPage({ params }: { params: Promise<{ slug:
       {/* The flywheel, one stage at a time */}
       <section className="space-y-3">
         <div>
-          <h2 className="text-lg font-display font-bold text-white tracking-wide">The Battle Flywheel</h2>
+          <h2 className="ww-op-h2">The Battle Flywheel</h2>
           <p className="text-xs text-muted-foreground">
             Announce, interview, Face-Off, battle, aftermath, then the next battle is announced. Finish a stage and it tucks away.
           </p>
@@ -138,7 +138,7 @@ function TaleOfTheTrack({
   ]
 
   return (
-    <div className="rounded-xl border border-border bg-[#111827] overflow-hidden">
+    <div className="ww-op flush">
       <div className="grid grid-cols-[1fr_auto_1fr] gap-4 px-4 py-3 border-b border-border items-center">
         <span className="flex items-center justify-end gap-2 font-display font-bold text-white text-right">
           {event.a.name}
@@ -153,7 +153,7 @@ function TaleOfTheTrack({
       {rows.map(r => (
         <div key={r.label} className="grid grid-cols-[1fr_auto_1fr] gap-4 px-4 py-2 border-b border-border/50 last:border-0 items-center text-sm">
           <span className="text-white text-right font-mono">{r.a}</span>
-          <span className="text-[10px] text-muted-foreground uppercase tracking-widest whitespace-nowrap">{r.label}</span>
+          <span className="ww-op-k whitespace-nowrap">{r.label}</span>
           <span className="text-white font-mono">{r.b}</span>
         </div>
       ))}
