@@ -3,6 +3,8 @@ import { createClient } from '@/lib/supabase/server'
 import { isBattleLive } from '@/lib/battle-metrics'
 import { calculateArtistEarnings, getWinnerLoserPools } from '@/lib/wavewarz-math'
 import { canonicalSongKey } from '@/lib/song-identity'
+import { mainEventFactorSources } from '@/lib/public-api/factor-sources'
+import { loadProfileIndex, sideIdentity } from '@/lib/public-api/artist-identity'
 
 /**
  * Public single-battle detail API.
@@ -50,7 +52,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const supabase = await createClient()
     const { data: b, error } = await supabase
       .from('battles')
-      .select('battle_id,is_quick_battle,is_community_battle,created_at,battle_duration,winner_decided,winner_artist_a,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_name,artist2_name,artist1_wallet,artist2_wallet,artist1_music_link,artist2_music_link,artist1_twitter,artist2_twitter,image_url,stream_link,poll_winner,poll_votes_a,poll_votes_b,dj_wavy_winner,dj_wavy_reasoning,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at')
+      .select('battle_id,is_quick_battle,is_community_battle,created_at,battle_duration,winner_decided,winner_artist_a,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_name,artist2_name,artist1_wallet,artist2_wallet,artist1_music_link,artist2_music_link,artist1_twitter,artist2_twitter,image_url,stream_link,poll_winner,poll_votes_a,poll_votes_b,dj_wavy_winner,dj_wavy_reasoning,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at,main_event_factor_sources,main_event_x_poll_url,main_event_x_poll_votes_a,main_event_x_poll_votes_b,operator_id,operator_basis,launcher_wallet')
       .eq('battle_id', battleId)
       .maybeSingle()
 
@@ -74,6 +76,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
           xPollWinner: normalizeFactorSide(b.main_event_x_poll_winner, b.artist1_name),
           solVoteWinner: normalizeFactorSide(b.main_event_sol_vote_winner, b.artist1_name),
           judgedAt: b.main_event_judged_at,
+          factorSources: mainEventFactorSources(b),
+          xPollUrl: b.main_event_x_poll_url,
+          xPollVotesArtist1: b.main_event_x_poll_votes_a,
+          xPollVotesArtist2: b.main_event_x_poll_votes_b,
         }
     const now = Date.now()
     const live = isBattleLive({ created_at: b.created_at, battle_duration: b.battle_duration }, now)
@@ -95,36 +101,28 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       }
     }
 
-    // Resolve artist profile pictures/Twitter + Quick Battle album art
-    const wallets = [b.artist1_wallet, b.artist2_wallet].filter((w): w is string => !!w)
+    // Resolve artist profiles (primary + linked wallets + overrides) + Quick Battle album art
     const songKeys = [
       b.artist1_music_link ? canonicalSongKey(b.artist1_music_link, b.artist1_name) : null,
       b.artist2_music_link ? canonicalSongKey(b.artist2_music_link, b.artist2_name) : null,
     ].filter((k): k is string => !!k)
 
-    const [profilesRes, registryRes] = await Promise.all([
-      wallets.length
-        ? supabase.from('artist_profiles').select('primary_wallet,profile_picture_url,twitter_handle').in('primary_wallet', wallets)
-        : Promise.resolve({ data: [] }),
+    const [profiles, registryRes] = await Promise.all([
+      loadProfileIndex([b.battle_id]),
       songKeys.length
         ? supabase.from('song_registry').select('permalink_key,artwork_url').in('permalink_key', songKeys)
         : Promise.resolve({ data: [] }),
     ])
 
-    const profileByWallet = new Map(
-      (profilesRes.data ?? []).map((p: { primary_wallet: string; profile_picture_url: string | null; twitter_handle: string | null }) =>
-        [p.primary_wallet, { profilePictureUrl: p.profile_picture_url, twitterHandle: p.twitter_handle }])
-    )
     const artByKey = new Map(
       (registryRes.data ?? []).map((r: { permalink_key: string; artwork_url: string | null }) => [r.permalink_key, r.artwork_url])
     )
 
+    const thisBattleId = b.battle_id
     function resolveArtist(wallet: string | null, name: string | null, twitter: string | null, musicLink: string | null) {
-      const profile = wallet ? profileByWallet.get(wallet) : undefined
       const songKey = musicLink ? canonicalSongKey(musicLink, name) : null
       return {
-        profilePictureUrl: profile?.profilePictureUrl ?? null,
-        twitterHandle: (profile?.twitterHandle ?? twitter)?.replace(/^@/, '') || null,
+        ...sideIdentity(profiles.forSide(thisBattleId, wallet), twitter, musicLink),
         albumArtUrl: songKey ? (artByKey.get(songKey) ?? null) : null,
       }
     }
@@ -137,7 +135,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       winnerSide: aWon === null ? null : (aWon ? 'artist1' : 'artist2'),
       factors,
       artist1: {
-        name: b.artist1_name,
+        name: b.artist1_name?.trim() || null,
         wallet: b.artist1_wallet,
         musicLink: b.artist1_music_link,
         poolSol: round(p1),
@@ -145,7 +143,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
         ...resolveArtist(b.artist1_wallet, b.artist1_name, b.artist1_twitter, b.artist1_music_link),
       },
       artist2: {
-        name: b.artist2_name,
+        name: b.artist2_name?.trim() || null,
         wallet: b.artist2_wallet,
         musicLink: b.artist2_music_link,
         poolSol: round(p2),
@@ -159,6 +157,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       battleDurationSeconds: b.battle_duration,
       streamLink: b.stream_link,
       url: `https://wavewarz.info/battles/${b.battle_id}`,
+      operatorId: b.operator_id ?? null,
+      operatorAttributionBasis: b.operator_basis ?? null,
+      launcherWallet: b.launcher_wallet ?? null,
     }
 
     return NextResponse.json(body, { headers: corsHeaders() })

@@ -500,7 +500,6 @@ body { background: transparent !important; }
 
 .ww-boards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
 .ww-board { --chrome: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); grid-column: span 2; position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 22px; border-radius: 28px; border: 1px solid rgba(216, 235, 252, .16); background: linear-gradient(180deg, rgba(14, 21, 34, .92), rgba(7, 10, 16, .95)); box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .1); color: inherit; text-decoration: none; transition: border-color .2s ease, transform 160ms cubic-bezier(.23, 1, .32, 1); }
-.ww-board:nth-child(n + 4) { grid-column: span 3; }
 .ww-board::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; background: var(--chrome); opacity: .7; border-radius: 0 0 2px 2px; }
 .ww-board:active { transform: scale(.99); }
 .ww-board-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -517,8 +516,8 @@ body { background: transparent !important; }
   .ww-board:hover h2 { color: var(--acc); }
   .ww-board:hover .ww-board-go span { transform: translateX(4px); }
 }
-@media (max-width: 1023px) { .ww-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ww-board, .ww-board:nth-child(n + 4) { grid-column: span 1; } .ww-board:last-child { grid-column: span 2; } }
-@media (max-width: 640px) { .ww-boards { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ww-board, .ww-board:nth-child(n + 4), .ww-board:last-child { grid-column: auto; border-radius: 22px; padding: 20px 18px; } }
+@media (max-width: 1023px) { .ww-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ww-board { grid-column: span 1; } }
+@media (max-width: 640px) { .ww-boards { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ww-board { grid-column: auto; border-radius: 22px; padding: 20px 18px; } }
 
 .ww-note { padding: 14px 18px; border-radius: 18px; border: 1px solid rgba(216, 235, 252, .14); border-left: 3px solid var(--acc); background: rgba(7, 10, 16, .9); }
 .ww-note .ww-bh-k { margin-bottom: 6px; }

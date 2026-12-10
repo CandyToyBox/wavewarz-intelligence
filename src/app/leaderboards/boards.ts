@@ -1,7 +1,7 @@
-// The five leaderboards, one source for the hub cards, the board tabs and each board's header.
+// The six leaderboards, one source for the hub cards, the board tabs and each board's header.
 // Accent colours are the redesign's: green and blue for the two battle sides, the rest from the
 // Wave ID palette (aqua, oxide-amber, sodium) in wavewarz-homepage-candy-work/index.html.
-export type BoardKey = 'artists' | 'songs' | 'community' | 'traders' | 'clippers'
+export type BoardKey = 'artists' | 'songs' | 'community' | 'traders' | 'clippers' | 'partners'
 
 export type Board = {
   key: BoardKey
@@ -64,6 +64,16 @@ export const BOARDS: Board[] = [
     accent: '#e5c25a',
     desc: 'Community contributors ranked by clip submissions, approvals, and points. Many are also active battle artists.',
     stats: ['Clips submitted → approved → posted', 'Points earned', 'Battle record (if they compete)', 'SOL wallet for future rewards'],
+  },
+  {
+    key: 'partners',
+    href: '/leaderboards/partners',
+    tab: 'Partners',
+    label: 'Partner Arenas',
+    title: ['Partner', 'Arenas'],
+    accent: '#2dd4bf',
+    desc: 'Arenas that run battles on the WaveWarZ program, ranked by battles and SOL paid out onchain.',
+    stats: ['Battles run on the program', 'SOL paid out, read from each battle account', 'Where the arena\'s battles are listed'],
   },
 ]
 

@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { fetchAll } from '@/lib/supabase/fetch-all'
 import { isBattleLive } from '@/lib/battle-metrics'
+import { mainEventFactorSources, type FactorSources } from '@/lib/public-api/factor-sources'
 
 /**
  * Main Event grouping — a Main Event is typically 3 rounds (battle_id each)
@@ -37,6 +38,10 @@ type RawBattle = {
   main_event_x_poll_winner: string | null
   main_event_sol_vote_winner: string | null
   main_event_judged_at: string | null
+  main_event_factor_sources: Record<string, unknown> | null
+  main_event_x_poll_url: string | null
+  main_event_x_poll_votes_a: number | null
+  main_event_x_poll_votes_b: number | null
 }
 
 export type EventRound = {
@@ -55,16 +60,32 @@ export type EventRound = {
   xPollWinner: 'artist1' | 'artist2' | null
   solVoteWinner: 'artist1' | 'artist2' | null
   judgedAt: string | null
+  /**
+   * Every round here is judged: winnerSide is the decided result. This is
+   * true only when the judging panel saved which way the human judge, X poll
+   * and SOL vote each went (most rounds from 2026-07-22 on). Earlier rounds
+   * saved just the final result; their factors were rebuilt where public
+   * records allow, and factorSources says where each one came from.
+   */
+  breakdownRecorded: boolean
+  factorSources: FactorSources
+  xPollUrl: string | null
+  xPollVotesArtist1: number | null
+  xPollVotesArtist2: number | null
 }
+
+type EventArtist = { name: string; wallet: string; profileId: string | null; profilePictureUrl: string | null; twitterHandle: string | null }
 
 export type MainEvent = {
   eventId: string
   eventSubtype: string
   live: boolean
-  artist1: { name: string; wallet: string; profilePictureUrl: string | null; twitterHandle: string | null }
-  artist2: { name: string; wallet: string; profilePictureUrl: string | null; twitterHandle: string | null }
+  artist1: EventArtist
+  artist2: EventArtist
   roundsWon: { artist1: number; artist2: number }
   winnerSide: 'artist1' | 'artist2' | null
+  /** true when the event is over and both artists won the same number of rounds. */
+  tie: boolean
   totalVolumeSol: number
   imageUrl: string | null
   startedAt: string
@@ -77,7 +98,7 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
   const [battlesRes, profilesRes, walletsRes, overridesRes] = await Promise.all([
     fetchAll<RawBattle>((from, to) => supabase
       .from('battles')
-      .select('battle_id,created_at,artist1_name,artist1_wallet,artist1_twitter,artist2_name,artist2_wallet,artist2_twitter,artist1_pool,artist2_pool,total_volume_a,total_volume_b,winner_artist_a,event_subtype,battle_duration,image_url,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at')
+      .select('battle_id,created_at,artist1_name,artist1_wallet,artist1_twitter,artist2_name,artist2_wallet,artist2_twitter,artist1_pool,artist2_pool,total_volume_a,total_volume_b,winner_artist_a,event_subtype,battle_duration,image_url,main_event_human_judge,main_event_x_poll_winner,main_event_sol_vote_winner,main_event_judged_at,main_event_factor_sources,main_event_x_poll_url,main_event_x_poll_votes_a,main_event_x_poll_votes_b')
       .eq('is_main_battle', true)
       .eq('is_community_battle', false)
       .eq('is_quick_battle', false)
@@ -107,18 +128,23 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
 
   function resolveWallet(battleId: number, wallet: string, fallbackName: string, twitter: string | null) {
     const overrideId = overrideMap.get(`${battleId}|${wallet}`)
-    const profileId = overrideId ?? walletToProfileId.get(wallet)
+    const ownerId = walletToProfileId.get(wallet)
+    const profileId = overrideId ?? ownerId
     if (profileId) {
       const p = profileById.get(profileId)
+      // A sub-profile reassigned by override (e.g. "AI LUI") has no wallet of
+      // its own and doesn't own the battle row's X handle.
+      const viaOverride = !!overrideId && overrideId !== ownerId
       if (p) return {
         key: profileId,
-        wallet: p.primaryWallet ?? profileId,
-        name: p.displayName ?? fallbackName,
+        profileId,
+        wallet: p.primaryWallet ?? wallet,
+        name: (p.displayName ?? fallbackName).trim(),
         pfpUrl: p.pfpUrl,
-        twitterHandle: (p.twitter ?? twitter)?.replace(/^@/, '') || null,
+        twitterHandle: (p.twitter ?? (viaOverride ? null : twitter))?.replace(/^@/, '').trim() || null,
       }
     }
-    return { key: wallet, wallet, name: fallbackName, pfpUrl: null, twitterHandle: twitter?.replace(/^@/, '') || null }
+    return { key: wallet, profileId: null, wallet, name: fallbackName.trim(), pfpUrl: null, twitterHandle: twitter?.replace(/^@/, '').trim() || null }
   }
 
   function resolvedPairKey(b: RawBattle): string {
@@ -195,6 +221,12 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
         xPollWinner: resolveFactorSide(b.main_event_x_poll_winner, r1IsArtist1),
         solVoteWinner: resolveFactorSide(b.main_event_sol_vote_winner, r1IsArtist1),
         judgedAt: b.main_event_judged_at,
+        breakdownRecorded: !b.main_event_factor_sources
+          && !!(b.main_event_human_judge || b.main_event_x_poll_winner || b.main_event_sol_vote_winner),
+        factorSources: mainEventFactorSources(b),
+        xPollUrl: b.main_event_x_poll_url,
+        xPollVotesArtist1: r1IsArtist1 ? b.main_event_x_poll_votes_a : b.main_event_x_poll_votes_b,
+        xPollVotesArtist2: r1IsArtist1 ? b.main_event_x_poll_votes_b : b.main_event_x_poll_votes_a,
       })
     })
 
@@ -204,10 +236,11 @@ export async function getMainEvents(): Promise<{ events: MainEvent[] }> {
       eventId: `event-${firstBattle.battle_id}`,
       eventSubtype: firstBattle.event_subtype ?? 'standard',
       live: rounds.some(r => r.live),
-      artist1: { name: r1.name, wallet: r1.wallet, profilePictureUrl: r1.pfpUrl, twitterHandle: r1.twitterHandle },
-      artist2: { name: r2.name, wallet: r2.wallet, profilePictureUrl: r2.pfpUrl, twitterHandle: r2.twitterHandle },
+      artist1: { name: r1.name, wallet: r1.wallet, profileId: r1.profileId, profilePictureUrl: r1.pfpUrl, twitterHandle: r1.twitterHandle },
+      artist2: { name: r2.name, wallet: r2.wallet, profileId: r2.profileId, profilePictureUrl: r2.pfpUrl, twitterHandle: r2.twitterHandle },
       roundsWon: { artist1: r1RoundWins, artist2: r2RoundWins },
       winnerSide: (r1RoundWins === r2RoundWins ? null : (r1RoundWins > r2RoundWins ? 'artist1' : 'artist2')) as 'artist1' | 'artist2' | null,
+      tie: r1RoundWins === r2RoundWins && !rounds.some(r => r.live),
       totalVolumeSol: round(totalVolume),
       imageUrl: firstBattle.image_url,
       startedAt: firstBattle.created_at,

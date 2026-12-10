@@ -6,10 +6,10 @@ import { BOARDS } from './boards'
 
 export const metadata: Metadata = {
   title: 'Leaderboards',
-  description: 'Artist, Song, and Community leaderboards for WaveWarZ battles on Solana.',
+  description: 'Artist, Song, Community, Trader, Clipper and Partner Arena leaderboards for WaveWarZ battles on Solana.',
 }
 
-// Hub: five boards as the homepage's chrome-edged panels (.ww-hl-panel look), 3 across then 2 wide
+// Hub: six boards as the homepage's chrome-edged panels (.ww-hl-panel look), 3 across, 2 rows
 export default function LeaderboardsHub() {
   return (
     <div className="space-y-8">
@@ -17,7 +17,7 @@ export default function LeaderboardsHub() {
         <div className="ww-bh-main">
           <p className="ww-bh-k"><i aria-hidden="true" />WaveWarZ Statz</p>
           <h1><span>Leader</span>boards</h1>
-          <p className="ww-bh-d">Five ranking boards. Pick one below. All stats derived from onchain data. Test battles and charity events excluded.</p>
+          <p className="ww-bh-d">Six ranking boards. Pick one below. All stats derived from onchain data. Test battles and charity events excluded.</p>
         </div>
       </header>
 

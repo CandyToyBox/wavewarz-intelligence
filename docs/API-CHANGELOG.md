@@ -18,6 +18,90 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-09 — New: partner arena leaderboard
+
+**Endpoints:** `/leaderboards/partners` (new). **Type:** ADDITIVE.
+
+**What changed.** A new endpoint and page (wavewarz.info/leaderboards/partners) list the arenas other than WaveWarZ itself that run battles on the WaveWarZ program. Arenas are ranked by battles, then by SOL paid out. `listingMode` tells you where an arena's battles are kept:
+- `main`: in the main index, so they are also in `/battles` and `/stats`. This is $ongChainn / WaveWarZ Africa today.
+- `partner`: read from chain into a separate list, and never counted in any WaveWarZ figure. The arena demo was granted this mode on 2026-12-09, and its 2 battles now show here.
+- `off`: nothing listed.
+
+`paidOutSol` is the settlement amount read from each battle account on chain. No volume is given for partner battles, because a pool balance is not trading volume.
+
+**How much your numbers move:** none. No existing endpoint changed. The 2 arena-demo battles do not appear in `/battles`, `/stats` or any other leaderboard. `/reconciliation` still counts them under `notIndexed`.
+
+**Verify:** `curl "https://wavewarz.info/api/public/leaderboards/partners"` should return 2 arenas, songchainn with 19 battles and arena-demo with 2.
+
+---
+
+## 2026-12-08 — Trader P&L shown again for 10 traders; 22 missing trades added in 4 battles
+
+**Endpoints:** `/leaderboards/traders` (`dataComplete`, `netPnlSol`, `totalVolumeSol`, `tradeCount`, `battleCount`, `dataCompleteShare`) — **Type:** CORRECTION
+
+**What changed.** A trader's P&L is only shown when every battle they traded in has had its full buy and sell history checked against the chain. Battles saved since 2026-11-24 were never marked as checked, so from then on any wallet that traded in one of them showed `dataComplete: false` and no P&L. On 2026-12-08 that was 10 of 170 traders. All 36 battles from 2026-11-24 to 2026-12-08 have now been checked against the chain: 34 had trades, 2 had none. New battles are now marked when they end, and a nightly check marks any the first pass missed.
+
+The check also found 22 trades that were missing from 4 battles, because the battle never reached an ended state in our feed: `1796004004` (7 trades), `1796001945` (4), `1795999985` (10) and `1796099035` (1 more, 5 in all). They are now in the trade history.
+
+**How much your numbers move:** `dataComplete` is `true` for all 170 traders (it was `false` for 10). `dataCompleteShare` is 0.963 (it counts the 66 battles with no trades as not checked). The 5 wallets that traded in those 4 battles gain their missing trades in `totalVolumeSol`, `tradeCount`, `battleCount` and P&L. No winner, withdrawal, artist earnings or `/stats` figure changed.
+
+**Not changed:** battle `1796099035` stores 0.17 SOL of volume, while its 5 trades on chain add up to 0.22 SOL. Its volume is left as stored, pending review.
+
+**Verify:** `curl "https://wavewarz.info/api/public/leaderboards/traders?limit=500"`: every row has `dataComplete: true`. `curl "https://wavewarz.info/api/public/battles/1795999985"` and compare with the buy and sell instructions on that battle's vault.
+
+---
+
+## 2026-12-06 — Main Event judging breakdown rebuilt for older rounds
+
+**Endpoints:** `/battles`, `/battles/:id` (Main and Community `factors`), `/events` (each round) — **Type:** ADDITIVE (new `factorSources`, `xPollUrl`, `xPollVotesArtist1`, `xPollVotesArtist2`), plus factor values that were `null` and are now filled
+
+**What changed.** Every Main Event round was judged, but until 2026-07-22 the judging panel saved only the final winner, not which way the human judge, X poll and SOL vote each went. For those rounds the breakdown is now rebuilt from public records where it can be, and each factor says where it came from in `factorSources`:
+
+- `judging_panel`: entered by the judge in the panel (every factor saved since 2026-07-22).
+- `x_poll`: the result of the public X poll for that round. `xPollUrl` links the poll; `xPollVotesArtist1` / `xPollVotesArtist2` are its final counts.
+- `final_pool`: the side with the bigger final SOL pool, read from the chain. In the 51 rounds where the panel saved all three factors, the SOL vote was the bigger pool in 50.
+- `two_of_three`: the judge's pick was not saved. The X poll and SOL vote went to different sides, so under the 2-of-3 rule the judge must have picked the official winner. This value agrees with the winner by construction, so leave it out of judge-agreement stats.
+
+A factor that could not be rebuilt stays `null` with a `null` source. On `/events`, `breakdownRecorded` stays `false` for rebuilt rounds; it is `true` only when the panel saved the breakdown.
+
+**How much your numbers move.** No winner, win/loss, volume or earnings figure changes. Of the 151 Main Event rounds that had no breakdown (116 of them standard): SOL vote filled for all 151; X poll for 95 (82 standard); human judge for 44 (38 standard). The judge stays `null` in 107 rounds, where the X poll and SOL vote agreed with the winner or there was no X poll. Three rounds where the X poll and SOL vote both went against the official result (1759886123, 1776042271, 1776544501) have the SOL vote only; they are being checked with the team.
+
+**Note on timing.** The rebuilt values went into the database on 2026-12-06. Until the code with `factorSources` is deployed, `/battles` and `/events` already show the rebuilt factor values without their source.
+
+**Verify:** `curl "https://wavewarz.info/api/public/battles/1748478141"`: `factors.xPollWinner` is `artist2` with `factorSources.xPoll: "x_poll"` and `xPollVotesArtist1: 3`, `xPollVotesArtist2: 11`; `factors.humanJudgeWinner` is `artist1` with source `two_of_three`; `winnerSide` is `artist1`, as before.
+
+---
+
+## 2026-12-04 — Look up one artist, filter by artist and year, and better artist identity
+
+**Endpoints:** new `/artists/:id`; `/battles`, `/battles/:id`, `/events`, `/leaderboards/artists` — **Type:** ADDITIVE, plus CORRECTION for `twitterHandle` and for `wallet` on sub-profiles
+
+**Look up one artist.** `GET /artists/:id` returns one artist's all-time record: Main Event wins and losses (counted per event), Quick Battle wins and losses (counted per song; a self-battle counts one win and one loss), volume, earnings, every linked wallet, and their battles. `:id` can be a profile id, a wallet, the X or Audius handle on their profile (`@` optional), an exact profile name, or an Audius handle from their Quick Battle song links. `matchedBy` says which one matched. 404 if nothing matches; 409 with `candidates` if more than one artist does. The numbers come from the same code as each artist's page on wavewarz.info. `volumeSol` and `earnings` cover every battle the artist played, Community Battles included, so they are usually higher than the Main-Events-only figures on `/leaderboards/artists`.
+
+**Filters that used to be ignored.** Before this change, an unknown query parameter such as `artist` or `twitter` was silently ignored and the default feed came back. Now:
+
+- `/battles` takes `artist` (same lookup as `/artists/:id`, every linked wallet included), `wallet` (either side), and `year` or `from` / `to`.
+- `/events` takes `artist`, `year` or `from` / `to`, and `offset`, and returns `total` (the count before `limit`).
+- `/leaderboards/artists` takes `year` or `from` / `to`. Without them it is all-time, as before.
+- Every list response now echoes the `filters` it applied, and lists any parameter it did not recognise under `ignoredParams`. A malformed `year`, `from`, `to` or `wallet` returns 400.
+
+**Artist identity on each battle side.** New fields on `artist1` / `artist2` in `/battles` and `/battles/:id`: `profileId`, `artistName` (the curated profile name; on a Quick Battle the existing `name` is the song title as typed), and `audiusHandle` (the Audius account that uploaded the song, else the one on the profile). Events and the artist leaderboard gain `profileId`. Events gain `tie`, and each round gains `breakdownRecorded`.
+
+**Corrections.**
+
+- `twitterHandle` on `/battles` and `/battles/:id` used to look only at an artist's primary wallet. It now uses every wallet linked to the artist and the artist's profile, and we filled in missing X and Audius handles on artist profiles from their own battle records. Quick Battle slots with an X handle: 1,948 → 2,440 of 3,028. Slots with at least one identity (profile, X or Audius): 3,028 of 3,028.
+- On `/leaderboards/artists` and `/events`, a sub-profile (an artist identity that battles from another artist's wallet, such as AI LUI or Taji Kamikaze) reported its database id in `wallet`. It now reports the on-chain wallet it battled from, with `profileId` telling the two identities apart. A sub-profile also no longer borrows the X handle of the wallet's owner: Taji Kamikaze showed Cannon Jones 973's handle and now shows none.
+- On `/leaderboards/artists` and `/events`, `twitterHandle` now prefers the handle on the artist's profile over the last one typed on a battle.
+- Artist and song names lose stray leading and trailing spaces (" IndieZ" → "IndieZ"; 300+ Quick Battle song titles).
+
+**Known gaps (data, not code).** Every Main Event round is judged and `winnerSide` is its result. For 116 of the 155 standard rounds, mostly before 2026-07-22, only that final result was saved, not which way the human judge, X poll and SOL vote each went (`breakdownRecorded: false`). On 2026-12-06 their breakdown was rebuilt where public records allow; see that entry. The events example in the docs used to show factor values for round 1783899858 that were never stored; it now shows the real nulls. Event numbers, team labels and X Space data are not in this API.
+
+**How much your numbers move:** no win, loss, volume or earnings figure changes. `twitterHandle` is filled in where it was empty; `wallet` changes only for the two sub-profiles; names lose surrounding spaces.
+
+**Verify:** `curl "https://wavewarz.info/api/public/artists/cannonjones973"` returns Cannon Jones 973 with `twitterHandle: "cannonjones973"`. `curl "https://wavewarz.info/api/public/events?artist=Hurric4n3Ike&subtype=standard"` returns one event, GODCLOUD 2–1 Hurric4n3Ike. `curl "https://wavewarz.info/api/public/battles?twitter=x"` lists `twitter` under `ignoredParams`.
+
+---
+
 ## 2026-11-25 — Games API and Games MCP server
 
 **Endpoints:** `GET /games/battles/:id` (new), `GET /games/battles/:id/events` (new), `GET /games/themes` (new), `POST /api/mcp/games` (new MCP server) — **Type:** ADDITIVE
@@ -28,6 +112,82 @@ wavewarz.info/api-docs/games. Battle state carries the stored result only
 vault's onchain history while live and from the trades table for history, each
 with a game cue for the chosen theme. `netA` / `netB` are running buys minus
 sells for animation, not settled pools. No existing endpoint or value changed.
+
+---
+
+## 2026-11-21 — Which arena ran each battle, and a volume correction
+
+**Endpoints:** `/battles` and `/battles/:id` (new `operatorId`, `operatorAttributionBasis`, `launcherWallet`; new `operator` filter on the list), new `/operators` — **Type:** ADDITIVE. `/stats` (`volume.totalSol`) and `/battles` (`volumeSol`) for 30 battles — **Type:** CORRECTION
+
+**Which arena ran each battle.** Every battle now says which arena ran it, so an arena can show only its own battles: `GET /battles?operator=<id>`, with the ids listed at `/operators`. The arena is worked out from two facts the chain records on every battle, the fee wallet and the wallet that launched it, set against the shared operator registry. Rules, in order: an operator explicitly claims the battle; the fee wallet is one the operator collects at; the fee wallet is a destination the operator declares it routes its cut to and the launcher is one of its own. Otherwise `operatorId` is `null`. Nothing is guessed. On the first run, 1,710 listed battles are WaveWarZ and 19 are $ongChainn / WaveWarZ Africa; none of the listed battles is unattributed. The attribution matches the protocol repository's own resolver on all 1,593 battles the two hold in common.
+
+**A volume correction.** Thirty Quick Battles launched between 2025-12-02 and 2026-03-03 showed 0.00424 SOL of volume and one trade. Nothing traded: 0.00423864 SOL is exactly the rent every battle account and its vault must hold to exist on Solana. Their volume and trade count are now 0.
+
+| | Before | After |
+|---|---|---|
+| `volume.totalSol` | 1017.0121 | 1016.8849 |
+| Each of the 30 battles: `volumeSol`, trades, traders | 0.0042 SOL, 1, 1 | 0, 0, 0 |
+
+**How much your numbers move:** platform volume falls by 0.1272 SOL (about 0.012%). Battle results, winners, pools and every other field are unchanged. The new operator fields add information and change nothing that existed.
+
+**Verify:** `curl "https://wavewarz.info/api/public/battles?operator=songchainn"` returns 19 battles. `SELECT count(*) FROM battles WHERE is_test_battle = false AND trades_status = 'no_onchain_trades' AND total_volume_a + total_volume_b = 0.00423864` returns 0.
+
+---
+
+## 2026-11-21 — Two named battle counts, and a reconciliation endpoint
+
+**Endpoints:** `/stats` (new `battles.listed`, `battles.onChainAccounts`, `battles.onChainAsOf`, and a new `reconciliation` block), new `/reconciliation` — **Type:** ADDITIVE
+
+The chain and this index count different things, and pages that mixed the two numbers without saying which was which ended up disagreeing with themselves. Both numbers now have names.
+
+- `battles.onChainAccounts` is every battle account the WaveWarZ program holds on Solana, test battles and launches that never traded included.
+- `battles.listed` is the real battles this index lists. It is the same number as `battles.total`, which is unchanged.
+- `/reconciliation` accounts for every battle between the two: `onChainAccounts = listed + testBattlesExcluded + notIndexed`. Test battles are left out of every public number on purpose. The rest, battles on chain that never reached this index, are almost all abandoned launches that hold no SOL; any that still hold SOL are named, with the amount.
+
+Read once a day from the chain. On the first reading: 1,871 on chain, 1,729 listed, 86 test battles left out, and 56 not indexed, of which 7 still hold SOL (0.1775 SOL in total).
+
+**How much your numbers move:** nothing existing changes. No value, field or filter is altered; these are new fields only.
+
+**Verify:** `curl https://wavewarz.info/api/public/reconciliation` and check that `onChainAccounts` equals `listed + testBattlesExcluded + notIndexed.count`.
+
+---
+
+## 2026-11-21 — Three trader withdrawals added to two more battles
+
+**Endpoints:** `/stats` (`traderClaims.totalSol`, `traderClaims.withdrawalCount`), `/leaderboards/traders` where a trader's withdrawals are counted — **Type:** CORRECTION
+
+The follow-up to the 2026-11-19 entry below. A sweep of battles that never received a final status found two more with withdrawals on chain that we had not recorded. They were read from the chain and added.
+
+| Battle | Withdrawals added | SOL |
+|---|---|---|
+| `1793069326` | 1 | 0.1428 |
+| `1794889708` | 2 | 0.0527 |
+
+**How much your numbers move:** `traderClaims.totalSol` rises by 0.1955 SOL, from 530.5925 to 530.7880 SOL, and `withdrawalCount` rises by 3, from 3,663 to 3,666 (before any withdrawals made by traders since). Battle results, winners and volume are not changed. The other 16 battles of that kind hold no withdrawals on chain.
+
+**Verify:** `SELECT count(*), sum(amount_sol) FROM trades WHERE trade_type = 'claim' AND battle_id IN (1793069326, 1794889708)` returns 3 and 0.1955.
+
+---
+
+## 2026-11-19 — Eight trader withdrawals added to five battles
+
+**Endpoints:** `/stats` (`traderClaims.totalSol`, `traderClaims.withdrawalCount`), `/leaderboards/traders` where a trader's withdrawals are counted — **Type:** CORRECTION
+
+Five battles were missing trader withdrawals that happened on chain. They were read again from the chain and added. Each of these battles was one whose final status never reached our record, so the nightly check skipped it.
+
+| Battle | Withdrawals added | SOL |
+|---|---|---|
+| `1787568630` | 1 | 0.0493 |
+| `1788019189` | 2 | 0.1034 |
+| `1789007976` | 2 | 0.2364 |
+| `1792030153` | 1 | 0.1428 |
+| `1792635467` | 2 | 0.3841 |
+
+**How much your numbers move:** `traderClaims.totalSol` rises by 0.9160 SOL, from 529.6765 to 530.5925 SOL, and `withdrawalCount` rises by 8, from 3,655 to 3,663. The traders' profit and loss on those battles move by the same amounts. Battle results, winners and volume are not changed.
+
+**Not changed in this entry:** two more battles carried withdrawals on chain; they are in the 2026-11-21 entry above. The nightly check is being widened to include battles whose final status never arrived, so this class of gap is caught automatically from then on.
+
+**Verify:** `SELECT count(*), sum(amount_sol) FROM trades WHERE trade_type = 'claim' AND battle_id IN (1787568630, 1788019189, 1789007976, 1792030153, 1792635467)` returns 8 and 0.9160.
 
 ---
 

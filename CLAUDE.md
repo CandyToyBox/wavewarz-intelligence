@@ -735,3 +735,34 @@ merch/ops duties. Kept below for historical/config reference only.
 - Agent brain dirs: `~/claw/{candy_cookz,lil_lob,merch}/brain/` (historical, not maintained)
 - Daily memory logs per agent
 - `.env.openclaw`: 0600 perms, not committed
+
+---
+
+## 17. MERGE RULES FOR THE PROTOCOL REPO (added 2026-11-23)
+
+Source: Zaal's `RULES-FOR-CANDY-CLAUDE.md` in github.com/bettercallzaal/zaal-candy, accepted by Candy 2026-11-23. They apply to `bettercallzaal/wavewarz-protocol`, not to this repo.
+
+**Candy and Claude open pull requests there. Only Zaal merges. Claude never runs `gh pr merge` on that repo and never pushes to its `main`.**
+
+Never, in the protocol repo:
+- Edit `.github/workflows/`, add an Actions secret, or touch `payouts/` or any signing.
+- Change `spec/operators.json` (who an arena is, its wallets, its claimed battles). Zaal owns it. This repo only reads it, and `scripts/sync-operators.ts` is run by hand.
+- Put the IDL, or names that appear only in it, in a file that could go public; add a path to `spec/public-paths.txt`; put the SDK trading half in anything public.
+- Map a wallet address to a person.
+- Force-push, delete a branch, or push onto a PR after it has a CLEAN review. Open a follow-up PR instead, stacked on the first if it depends on it. Check `gh pr view` first, because Zaal also pushes to our PRs.
+- Paste a key, token or private RPC address anywhere, or message holders of unclaimed winnings.
+
+Before asking for a merge:
+- Checks are green at the exact commit.
+- Every number is labeled MEASURED, DERIVED or INHERITED, with a source anyone can check.
+- A session that did not write it has checked it at that commit. How: start a separate Claude session (or a fresh subagent with no shared context), have it review the PR read-only at the head commit, and post its verdict with that commit ID on the PR. Only then ask Zaal to merge. If anything is pushed after that, the check is redone at the new commit.
+- Line 1 of the PR body says who wrote it. The body lists only files the PR changes; everything else goes under "Not in this PR".
+- No em dashes, no emojis in protocol repo files.
+
+Needs Zaal: every merge, any operators.json change, anything on chain, public, or costing money. Needs Hurricane: the program itself, the IDL, making the SDK trading half public.
+
+**A refused command is an answer (added 2026-12-08, all repos).** When a command is refused, by a permission rule, a hook, a branch guard or Candy, stop and report it: what was refused and why it was being run. Never reach the same result another way (a rewording, a different tool, a cherry-pick plus a normal push in place of a force-push). Wait for a yes before going on. Example: on 2026-11-21 a force-push onto protocol PR #185 was refused, and the same branch state was then reached with a cherry-pick and a fast-forward push instead of stopping. That was wrong; it should have been reported first.
+
+Global guards (in `~/.claude/settings.json`, added 2026-12-08 at Zaal's request, apply to every repo including this one): no force-push of any kind, no `git push origin main` / `HEAD:main` / `*:main`. In this repo, changes reach `main` through a pull request.
+
+In this repo: docs-only pull requests may be merged by Claude after checks pass. Anything that writes to the database, changes the public API's shape, or touches a workflow needs Candy's explicit yes first.
