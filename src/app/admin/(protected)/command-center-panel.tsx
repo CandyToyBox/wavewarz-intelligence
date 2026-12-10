@@ -38,7 +38,7 @@ export function CommandCenterPanel({
 
       {/* ── KPI ROW (live from DB) ── */}
       <section>
-        <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-3">Platform KPIs — Live from DB</p>
+        <p className="ww-op-k mb-3">Platform KPIs — Live from DB</p>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           <Kpi label="Total SOL Volume" value={`${formatSol(revenue.totalVolume)} SOL`} sub={solToUsd(revenue.totalVolume, solPrice)} />
           <Kpi label="Real Battles" value={revenue.totalNonTest.toLocaleString()} sub="non-test battles" />
@@ -138,7 +138,7 @@ export function CommandCenterPanel({
 function Kpi({ label, value, sub, dim }: { label: string; value: string; sub: string; dim?: boolean }) {
   return (
     <div className={`rounded-xl border p-4 text-center ${dim ? 'border-border bg-card' : 'border-[#95fe7c]/20 bg-card'}`}>
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{label}</p>
+      <p className="ww-op-k mb-2">{label}</p>
       <p className={`font-display font-bold text-2xl ${dim ? 'text-white' : 'text-[#95fe7c]'}`}>{value}</p>
       <p className="text-[10px] text-muted-foreground mt-1">{sub}</p>
     </div>
@@ -147,8 +147,8 @@ function Kpi({ label, value, sub, dim }: { label: string; value: string; sub: st
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-4 pb-3 border-b border-border font-display font-bold text-[#95fe7c]">
+    <div className="ww-op p-5">
+      <p className="ww-op-k mb-4 pb-3 border-b border-border font-display font-bold text-[#95fe7c]">
         {title}
       </p>
       {children}

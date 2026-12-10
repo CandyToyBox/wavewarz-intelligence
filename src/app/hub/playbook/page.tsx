@@ -86,7 +86,7 @@ export default async function PlaybookInboxPage() {
         </div>
 
         {rows.length === 0 ? (
-          <p className="text-sm text-muted-foreground rounded-lg border border-border bg-[#111827] p-4">
+          <p className="text-sm text-muted-foreground ww-op sm p-4">
             No one has a link yet. Open an artist from <Link href="/hub/artists" className="text-[#7ec1fb] hover:underline">Artists</Link>,
             then Playbook, then Create link.
           </p>
@@ -161,7 +161,7 @@ function HelpItem({ h, name, label }: {
   label: string
 }) {
   return (
-    <li className="rounded-lg border border-border bg-[#111827] p-3 flex items-start justify-between gap-3">
+    <li className="ww-op sm p-3 flex items-start justify-between gap-3">
       <div className="min-w-0 space-y-0.5">
         <p className="text-sm text-white">
           <Link href={`/hub/artists/${h.artist_id}/playbook${h.field_key ? `#f-${h.field_key}` : ''}`} className="font-medium hover:text-[#7ec1fb]">{name}</Link>

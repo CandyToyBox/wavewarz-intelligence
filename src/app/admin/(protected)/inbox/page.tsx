@@ -72,7 +72,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
 
       <ul className="space-y-3">
         {rows.map(r => (
-          <li key={r.id} className="rounded-xl border border-border bg-white/[0.03] p-4">
+          <li key={r.id} className="ww-op p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full border border-[#7ec1fb]/40 bg-[#7ec1fb]/10 px-2 py-0.5 text-[11px] uppercase tracking-wider text-[#7ec1fb]">
                 {KINDS.find(k => k.id === r.kind)?.label ?? r.kind}

@@ -110,7 +110,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
       </div>
 
       {displayed.length === 0 && (
-        <div className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground text-sm">
+        <div className="ww-op p-8 text-center text-muted-foreground text-sm">
           {filter === 'pending' ? 'No battles pending judging.' : 'No main events found.'}
         </div>
       )}
@@ -164,7 +164,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                 </div>
                 {/* SOL Vote (automatic) */}
                 <div className="shrink-0 text-right">
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest">SOL Vote (auto)</p>
+                  <p className="ww-op-k">SOL Vote (auto)</p>
                   <p className="text-sm font-display font-bold text-[#7ec1fb]">
                     {solVote === 'a' ? battle.artist1_name : battle.artist2_name}
                   </p>
@@ -272,7 +272,7 @@ function JudgeInput({ label, battleId, field, current, nameA, nameB, onChange }:
 }) {
   return (
     <div>
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{label}</p>
+      <p className="ww-op-k mb-2">{label}</p>
       <div className="flex gap-2">
         {(['a', 'b'] as const).map(side => (
           <button
