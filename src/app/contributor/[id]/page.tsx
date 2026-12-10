@@ -154,18 +154,18 @@ export default async function ContributorProfilePage({ params }: { params: Promi
         {/* Top accent bar */}
         <div className="h-1 w-full bg-[#f2a74b]/70" />
 
-        <div className="p-8">
-          <div className="flex items-start justify-between gap-6">
+        <div className="p-5 sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-5 sm:gap-6">
 
             {/* Avatar + identity */}
-            <div className="flex items-center gap-5">
+            <div className="flex min-w-0 items-center gap-4 sm:gap-5">
               <div className="relative shrink-0">
                 {profile.pfpUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={profile.pfpUrl} alt={profile.displayName}
                     className="w-20 h-20 rounded-full border-2 border-[#f2a74b]/40 object-cover" />
                 ) : (
-                  <div className="w-20 h-20 rounded-full border-2 border-[#f2a74b]/40 bg-[#1f2937] flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-full border-2 border-[#f2a74b]/40 bg-[#0c121c] flex items-center justify-center">
                     <span className="text-3xl font-display font-bold text-[#f2a74b]">
                       {profile.displayName.charAt(0).toUpperCase()}
                     </span>
@@ -176,15 +176,15 @@ export default async function ContributorProfilePage({ params }: { params: Promi
 
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-4xl font-display font-bold text-white tracking-wide leading-none">
+                  <h1 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-wide leading-none break-words">
                     {profile.displayName}
                   </h1>
                   {profile.isArtist && (
-                    <Badge className="bg-[#95fe7c]/20 text-[#95fe7c] border border-[#95fe7c]/40 text-[10px] font-bold tracking-wider">
+                    <Badge className="bg-[#95fe7c]/20 text-[#95fe7c] border border-[#95fe7c]/40 text-[11px] font-bold tracking-wider">
                       ARTIST
                     </Badge>
                   )}
-                  <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/40 text-[10px] font-bold tracking-wider">
+                  <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/40 text-[11px] font-bold tracking-wider">
                     CLIPPER
                   </Badge>
                 </div>
@@ -201,13 +201,13 @@ export default async function ContributorProfilePage({ params }: { params: Promi
                       href={`https://solscan.io/account/${profile.solWallet}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-mono text-[10px] text-[#7ec1fb] hover:underline"
+                      className="font-mono text-[11px] text-[#7ec1fb] hover:underline"
                     >
                       {profile.solWallet.slice(0, 6)}…{profile.solWallet.slice(-4)} ↗
                     </a>
                   )}
                   {!profile.solWallet && (
-                    <span className="text-[10px] text-muted-foreground italic">
+                    <span className="text-[11px] text-muted-foreground italic">
                       No wallet linked — use /setwallet in Telegram to add for future rewards
                     </span>
                   )}
@@ -221,7 +221,7 @@ export default async function ContributorProfilePage({ params }: { params: Promi
                 <p className="text-4xl font-display font-bold text-[#f2a74b]">
                   {profile.points.toLocaleString()}
                 </p>
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">Points</p>
+                <p className="text-[11px] text-muted-foreground uppercase tracking-widest mt-0.5">Points</p>
               </div>
             </div>
           </div>
@@ -239,7 +239,7 @@ export default async function ContributorProfilePage({ params }: { params: Promi
             <div className="mt-6 rounded-xl border border-[#95fe7c]/20 bg-[#0c121c] p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">
+                  <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-1">
                     Also battles in WaveWarZ
                   </p>
                   <p className="text-xl font-display font-bold text-white">
@@ -264,19 +264,19 @@ export default async function ContributorProfilePage({ params }: { params: Promi
                     <span className="text-muted-foreground text-lg">–</span>
                     <span className="text-2xl font-display font-bold text-red-400">{profile.totalBattles - profile.battlesWon}</span>
                   </div>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">All Battles</p>
+                  <p className="text-[11px] text-muted-foreground uppercase tracking-widest mt-0.5">All Battles</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-display font-bold text-white">
                     {battleWinRate}%
                   </p>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">Win Rate</p>
+                  <p className="text-[11px] text-muted-foreground uppercase tracking-widest mt-0.5">Win Rate</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-display font-bold text-white">
                     {profile.mainWins}W–{profile.mainBattles - profile.mainWins}L
                   </p>
-                  <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-0.5">Main Events</p>
+                  <p className="text-[11px] text-muted-foreground uppercase tracking-widest mt-0.5">Main Events</p>
                 </div>
               </div>
             </div>
@@ -285,10 +285,10 @@ export default async function ContributorProfilePage({ params }: { params: Promi
 
         {/* Bottom bar */}
         <div className="px-8 py-3 bg-[#0c121c]/60 border-t border-border flex items-center justify-between">
-          <span className="text-[10px] text-muted-foreground font-mono tracking-widest uppercase">
+          <span className="text-[11px] text-muted-foreground font-mono tracking-widest uppercase">
             WaveWarZ Statz · Community Clips HQ
           </span>
-          <span className="text-[10px] text-[#f2a74b]/60 font-mono">
+          <span className="text-[11px] text-[#f2a74b]/60 font-mono">
             Member since {new Date(profile.recentClips[profile.recentClips.length - 1]?.created_at ?? Date.now()).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
           </span>
         </div>
@@ -326,11 +326,11 @@ export default async function ContributorProfilePage({ params }: { params: Promi
                   </p>
                   {/* Show generated captions preview if posted */}
                   {clip.status === 'posted' && clip.captions && (
-                    <p className="text-[10px] text-[#95fe7c]/60 mt-1 truncate">
+                    <p className="text-[11px] text-[#95fe7c]/60 mt-1 truncate">
                       AI captions generated for {Object.keys(clip.captions).join(', ')}
                     </p>
                   )}
-                  <p className="text-[10px] text-muted-foreground mt-1">
+                  <p className="text-[11px] text-muted-foreground mt-1">
                     {new Date(clip.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     {clip.scheduled_at && clip.status === 'approved' && (
                       <span className="text-[#f2a74b] ml-2">
@@ -347,7 +347,7 @@ export default async function ContributorProfilePage({ params }: { params: Promi
                     <span className="text-muted-foreground mx-0.5">/</span>
                     <span className="text-red-400">-{clip.downvotes}</span>
                   </span>
-                  <span className="text-[10px] text-muted-foreground sm:text-right">
+                  <span className="text-[11px] text-muted-foreground sm:text-right">
                     net {clip.net_votes > 0 ? `+${clip.net_votes}` : clip.net_votes}
                   </span>
                 </div>
@@ -357,7 +357,7 @@ export default async function ContributorProfilePage({ params }: { params: Promi
                   {(clip.pending_platforms ?? []).map(p => (
                     <span
                       key={p}
-                      className="text-[9px] font-bold font-mono bg-[#0c121c] border border-border rounded px-1.5 py-0.5 text-muted-foreground"
+                      className="text-[11px] font-bold font-mono bg-[#0c121c] border border-border rounded px-1.5 py-0.5 text-muted-foreground"
                     >
                       {PLATFORM_ICONS[p] ?? p.toUpperCase()}
                     </span>
@@ -366,7 +366,7 @@ export default async function ContributorProfilePage({ params }: { params: Promi
 
                 {/* Status */}
                 <div className="sm:text-right">
-                  <Badge className={`${STATUS_STYLES[clip.status] ?? 'bg-border/20 text-muted-foreground'} border text-[9px] font-bold tracking-wider`}>
+                  <Badge className={`${STATUS_STYLES[clip.status] ?? 'bg-border/20 text-muted-foreground'} border text-[11px] font-bold tracking-wider`}>
                     {STATUS_LABEL[clip.status] ?? clip.status}
                   </Badge>
                 </div>
@@ -393,7 +393,7 @@ function StatBox({ label, value, sub, highlight = false }: {
 }) {
   return (
     <div className="rounded-xl border border-border bg-[#0c121c] p-4">
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
+      <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
       <p className={`text-xl font-display font-bold ${highlight ? 'text-[#f2a74b]' : 'text-white'}`}>
         {value}
       </p>

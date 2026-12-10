@@ -20,7 +20,7 @@ export function SolscanLink({
       target="_blank"
       rel="noreferrer"
       onClick={e => e.stopPropagation()}
-      className={`inline-flex items-center gap-1 text-[10px] text-[#7ec1fb] border border-[#7ec1fb]/20 px-1.5 py-0.5 rounded hover:bg-[#7ec1fb]/10 transition-colors ${className}`}
+      className={`inline-flex items-center gap-1 text-[11px] text-[#7ec1fb] border border-[#7ec1fb]/20 px-1.5 py-0.5 rounded hover:bg-[#7ec1fb]/10 transition-colors ${className}`}
     >
       {label} <ExternalLink size={9} />
     </a>

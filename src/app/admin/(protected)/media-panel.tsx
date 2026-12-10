@@ -119,8 +119,8 @@ export function MediaPanel({ battles }: { battles: BattleMedia[] }) {
                 {/* Battle info */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <span className={`text-[10px] font-bold uppercase tracking-widest ${typeColor}`}>{type}</span>
-                    <span className="text-[10px] text-muted-foreground">#{b.battle_id} · {date}</span>
+                    <span className={`text-[11px] font-bold uppercase tracking-widest ${typeColor}`}>{type}</span>
+                    <span className="text-[11px] text-muted-foreground">#{b.battle_id} · {date}</span>
                   </div>
                   <p className="font-display font-bold text-white text-sm truncate">
                     {b.artist1_name} <span className="text-muted-foreground font-normal">vs</span> {b.artist2_name}
@@ -155,7 +155,7 @@ export function MediaPanel({ battles }: { battles: BattleMedia[] }) {
                 {/* Save */}
                 <div className="shrink-0 w-24 text-right">
                   {saved[b.battle_id] ? (
-                    <span className="text-[10px] text-[#95fe7c] font-bold">Saved <WwIcon name="ui-check" size={10} className="inline-block align-[-2px]" /></span>
+                    <span className="text-[11px] text-[#95fe7c] font-bold">Saved <WwIcon name="ui-check" size={10} className="inline-block align-[-2px]" /></span>
                   ) : (
                     <button
                       onClick={() => handleSave(b)}
@@ -166,7 +166,7 @@ export function MediaPanel({ battles }: { battles: BattleMedia[] }) {
                     </button>
                   )}
                   {errors[b.battle_id] && (
-                    <p className="text-[10px] text-red-400 mt-1">{errors[b.battle_id]}</p>
+                    <p className="text-[11px] text-red-400 mt-1">{errors[b.battle_id]}</p>
                   )}
                 </div>
               </div>
@@ -189,7 +189,7 @@ function MediaInput({ label, value, onChange, placeholder, hasValue }: {
 }) {
   return (
     <div className="flex-1 min-w-0">
-      <label className="block text-[9px] text-muted-foreground uppercase tracking-widest mb-1 flex items-center gap-1">
+      <label className="block text-[11px] text-muted-foreground uppercase tracking-widest mb-1 flex items-center gap-1">
         {label}
         <span className={`w-1.5 h-1.5 rounded-full ${hasValue ? 'bg-[#95fe7c]' : 'bg-muted-foreground/30'}`} />
       </label>
@@ -198,7 +198,7 @@ function MediaInput({ label, value, onChange, placeholder, hasValue }: {
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-[#0c121c] border border-border rounded px-2 py-1.5 text-xs text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#95fe7c]/40 transition-colors font-mono"
+        className="w-full bg-[#0c121c] border border-border rounded px-2 py-1.5 text-xs text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/40 transition-colors font-mono"
       />
     </div>
   )

@@ -28,7 +28,7 @@ export function SiteNav() {
         <nav className="ww-navbar" aria-label="Main">
           <a href={main('/')} aria-label="WaveWarZ home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/wavewarz-logo.svg" alt="WaveWarZ" className="ww-logo" width={114} height={50} />
+            <img src="/wavewarz-logo.svg?v=4" alt="WaveWarZ" className="ww-logo" width={114} height={50} />
           </a>
           <ul className="ww-links">
             <li>

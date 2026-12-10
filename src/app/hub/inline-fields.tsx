@@ -82,11 +82,11 @@ export function InlineFields({
           const val = editing ? (draft[f.name] ?? '') : (values[f.name] ?? '')
           return (
             <div key={f.name} className={f.full || f.type === 'textarea' ? 'md:col-span-2' : ''}>
-              <label className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-1">
+              <label className="block text-[11px] uppercase tracking-widest text-muted-foreground mb-1">
                 {f.label}
               </label>
               {!editing ? (
-                <p className={`text-sm ${val ? 'text-white' : 'text-muted-foreground/50 italic'} whitespace-pre-wrap`}>
+                <p className={`text-sm ${val ? 'text-white' : 'text-muted-foreground italic'} whitespace-pre-wrap`}>
                   {val || 'not set'}
                 </p>
               ) : f.type === 'textarea' ? (
@@ -114,7 +114,7 @@ export function InlineFields({
                   className="w-full ww-field focus:outline-none focus:border-[#7ec1fb]"
                 />
               )}
-              {f.hint && editing && <p className="text-[10px] text-muted-foreground/60 mt-1">{f.hint}</p>}
+              {f.hint && editing && <p className="text-[11px] text-muted-foreground mt-1">{f.hint}</p>}
             </div>
           )
         })}

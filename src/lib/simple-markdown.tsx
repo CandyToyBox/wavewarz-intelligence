@@ -30,7 +30,7 @@ function renderInline(text: string): ReactNode[] {
     if (token.startsWith('**')) {
       tokens.push(<strong key={nextKey()} className="font-semibold text-white">{token.slice(2, -2)}</strong>)
     } else if (token.startsWith('`')) {
-      tokens.push(<code key={nextKey()} className="rounded bg-white/10 px-1.5 py-0.5 text-[0.85em] text-actiongreen font-mono">{token.slice(1, -1)}</code>)
+      tokens.push(<code key={nextKey()} className="rounded bg-white/10 px-1.5 py-0.5 text-[0.85em] text-actiongreen font-mono break-words [overflow-wrap:anywhere]">{token.slice(1, -1)}</code>)
     } else if (token.startsWith('[')) {
       const linkMatch = token.match(/^\[(.+?)\]\((.+?)\)$/)
       if (linkMatch) {
@@ -79,7 +79,7 @@ function renderTable(lines: string[]): ReactNode {
           {body.map((row) => (
             <tr key={nextKey()} className="border-t border-border">
               {row.map((cell) => (
-                <td key={nextKey()} className="px-3 py-2 align-top text-gray-300">{renderInline(cell)}</td>
+                <td key={nextKey()} className="px-3 py-2 align-top text-[#b6c3d1]">{renderInline(cell)}</td>
               ))}
             </tr>
           ))}
@@ -111,7 +111,7 @@ export function renderMarkdown(markdown: string): ReactNode[] {
       }
       i += 1
       nodes.push(
-        <pre key={nextKey()} className="my-4 overflow-x-auto rounded-lg border border-border bg-black/40 p-4 text-xs text-gray-300 font-mono">
+        <pre key={nextKey()} className="my-4 overflow-x-auto rounded-lg border border-border bg-black/40 p-4 text-xs text-[#b6c3d1] font-mono">
           <code>{codeLines.join('\n')}</code>
         </pre>
       )
@@ -172,7 +172,7 @@ export function renderMarkdown(markdown: string): ReactNode[] {
         i += 1
       }
       nodes.push(
-        <blockquote key={nextKey()} className="my-4 border-l-2 border-actiongreen/50 pl-4 italic text-gray-400">
+        <blockquote key={nextKey()} className="my-4 border-l-2 border-actiongreen/50 pl-4 italic text-[#8d9bb0]">
           {quoteLines.map((l) => <p key={nextKey()}>{renderInline(l)}</p>)}
         </blockquote>
       )
@@ -186,7 +186,7 @@ export function renderMarkdown(markdown: string): ReactNode[] {
         i += 1
       }
       nodes.push(
-        <ul key={nextKey()} className="my-3 list-disc space-y-1.5 pl-6 text-gray-300">
+        <ul key={nextKey()} className="my-3 list-disc space-y-1.5 pl-6 text-[#b6c3d1]">
           {items.map((item) => <li key={nextKey()}>{renderInline(item)}</li>)}
         </ul>
       )
@@ -200,7 +200,7 @@ export function renderMarkdown(markdown: string): ReactNode[] {
         i += 1
       }
       nodes.push(
-        <ol key={nextKey()} className="my-3 list-decimal space-y-1.5 pl-6 text-gray-300">
+        <ol key={nextKey()} className="my-3 list-decimal space-y-1.5 pl-6 text-[#b6c3d1]">
           {items.map((item) => <li key={nextKey()}>{renderInline(item)}</li>)}
         </ol>
       )
@@ -226,7 +226,7 @@ export function renderMarkdown(markdown: string): ReactNode[] {
       }
       paraContent.push(...renderInline(paraLine.trimEnd()))
     })
-    nodes.push(<p key={nextKey()} className="my-3 leading-relaxed text-gray-300">{paraContent}</p>)
+    nodes.push(<p key={nextKey()} className="my-3 leading-relaxed text-[#b6c3d1]">{paraContent}</p>)
   }
 
   return nodes

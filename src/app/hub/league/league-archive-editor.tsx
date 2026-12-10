@@ -140,10 +140,10 @@ export function LeagueArchiveEditor({ bible, only }: { bible: LeagueBible; only:
               placeholder="THE WALK — a short personalized entrance moment before an artist's first song"
               className="w-full ww-field focus:outline-none focus:border-[#7ec1fb]"
             />
-            <p className="text-[10px] text-muted-foreground/60 mt-1">One term per line: <code>term — definition</code></p>
+            <p className="text-[11px] text-muted-foreground mt-1">One term per line: <code>term — definition</code></p>
           </div>
         ) : (bible.glossary ?? []).length === 0 ? (
-          <p className="text-sm text-muted-foreground/40 italic md:col-span-2">not set</p>
+          <p className="text-sm text-muted-foreground italic md:col-span-2">not set</p>
         ) : (
           <dl className="md:col-span-2 space-y-1.5">
             {bible.glossary.map((g, i) => (
@@ -168,7 +168,7 @@ function Group({ title, blurb, editing, pending, err, onEdit, onCancel, onSave, 
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <div>
           <h3 className="font-display font-bold text-white tracking-wide text-sm">{title}</h3>
-          <p className="text-[10px] text-muted-foreground/70">{blurb}</p>
+          <p className="text-[11px] text-muted-foreground">{blurb}</p>
         </div>
         {editing ? (
           <div className="flex items-center gap-2 shrink-0">
@@ -192,9 +192,9 @@ function FieldRow({ label, value, editing, ta, hint, onChange }: {
 }) {
   return (
     <div className={ta ? 'md:col-span-2' : ''}>
-      <label className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-1">{label}</label>
+      <label className="block text-[11px] uppercase tracking-widest text-muted-foreground mb-1">{label}</label>
       {!editing ? (
-        <p className={`text-sm whitespace-pre-wrap ${value ? 'text-white' : 'text-muted-foreground/40 italic'}`}>{value || 'not set'}</p>
+        <p className={`text-sm whitespace-pre-wrap ${value ? 'text-white' : 'text-muted-foreground italic'}`}>{value || 'not set'}</p>
       ) : ta ? (
         <textarea value={value} onChange={e => onChange(e.target.value)} rows={3}
           className="w-full ww-field focus:outline-none focus:border-[#7ec1fb]" />
@@ -202,7 +202,7 @@ function FieldRow({ label, value, editing, ta, hint, onChange }: {
         <input value={value} onChange={e => onChange(e.target.value)}
           className="w-full ww-field focus:outline-none focus:border-[#7ec1fb]" />
       )}
-      {hint && editing && <p className="text-[10px] text-muted-foreground/60 mt-1">{hint}</p>}
+      {hint && editing && <p className="text-[11px] text-muted-foreground mt-1">{hint}</p>}
     </div>
   )
 }

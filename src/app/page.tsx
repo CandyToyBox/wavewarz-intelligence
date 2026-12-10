@@ -272,7 +272,7 @@ export default async function HomePage() {
           <span className="text-sm text-muted-foreground font-mono">
             1 SOL = {solToUsd(1, solPrice)}
           </span>
-          <Badge className="bg-[#95fe7c]/20 text-[#95fe7c] border border-[#95fe7c]/40 px-4 py-1 text-[10px] font-bold tracking-widest">
+          <Badge className="bg-[#95fe7c]/20 text-[#95fe7c] border border-[#95fe7c]/40 px-4 py-1 text-[11px] font-bold tracking-widest">
             LIVE
           </Badge>
           <ShareStatz kind="platform" id="all" />
@@ -285,7 +285,7 @@ export default async function HomePage() {
         <div className="flex items-center gap-2">
           <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{activePinnedEvent.sectionLabel}</h2>
           <div className="flex-1 h-px bg-border" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#95fe7c] border border-[#95fe7c]/30 px-2 py-0.5 rounded">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c] border border-[#95fe7c]/30 px-2 py-0.5 rounded">
             {activePinnedEvent.badge}
           </span>
         </div>
@@ -317,11 +317,11 @@ export default async function HomePage() {
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#95fe7c]">{activePinnedEvent.matchup.side1.role}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c]">{activePinnedEvent.matchup.side1.role}</p>
                     <p className="text-lg font-display font-bold text-white leading-tight">{activePinnedEvent.matchup.side1.name}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-[#7ec1fb]">{activePinnedEvent.matchup.side2.role}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-[#7ec1fb]">{activePinnedEvent.matchup.side2.role}</p>
                     <p className="text-lg font-display font-bold text-white leading-tight">{activePinnedEvent.matchup.side2.name}</p>
                   </div>
                 </div>
@@ -336,15 +336,15 @@ export default async function HomePage() {
           <div className="rounded-2xl border border-[#7ec1fb]/30 bg-[#7ec1fb]/5 p-6 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#7ec1fb] mb-1">{activePinnedEvent.eyebrow}</p>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#7ec1fb] mb-1">{activePinnedEvent.eyebrow}</p>
                 <h3 className="text-2xl font-display font-bold text-white">{activePinnedEvent.title}</h3>
               </div>
               <span className="text-3xl">{activePinnedEvent.icon}</span>
             </div>
-            <p className="text-sm text-gray-300 leading-relaxed">
+            <p className="text-sm text-[#b6c3d1] leading-relaxed">
               {activePinnedEvent.subtitle}
             </p>
-            <ul className="text-xs text-gray-400 space-y-1">
+            <ul className="text-xs text-[#8d9bb0] space-y-1">
               {activePinnedEvent.bullets.map(b => <li key={b}>• {b}</li>)}
             </ul>
             <a href={activePinnedEvent.href} target="_blank" rel="noreferrer"
@@ -362,10 +362,10 @@ export default async function HomePage() {
       {/* What Is WaveWarZ */}
       <section className="rounded-2xl border border-[#7ec1fb]/20 bg-[#7ec1fb]/5 p-6 md:p-8 space-y-4">
         <h2 className="text-3xl font-display font-bold text-white">What Is WaveWarZ?</h2>
-        <p className="text-gray-300 leading-relaxed max-w-3xl">
+        <p className="text-[#b6c3d1] leading-relaxed max-w-3xl">
           WaveWarZ is a decentralized music battle platform built on Solana. Artists go head-to-head in timed battles while fans trade each side&apos;s battle tokens as the songs play. Every trade is denominated in SOL — no platform token, no middleman. Artists earn automatically from trading volume the moment a battle settles. It&apos;s part trading arena, part concert, part community — and it&apos;s all onchain.
         </p>
-        <p className="text-gray-400 leading-relaxed max-w-3xl text-sm">
+        <p className="text-[#8d9bb0] leading-relaxed max-w-3xl text-sm">
           We built WaveWarZ because music deserves a real economy. Streams pay fractions of a cent. WaveWarZ lets fans trade on the artists they believe in, and the artists earn from every trade, instantly.
         </p>
         <div className="pt-2 flex flex-wrap gap-3">
@@ -442,7 +442,7 @@ export default async function HomePage() {
             <a
               href={spotify.spotify_profile_url ?? 'https://open.spotify.com'}
               target="_blank" rel="noreferrer"
-              className="text-[10px] text-[#1DB954] border border-[#1DB954]/30 px-2 py-0.5 rounded hover:bg-[#1DB954]/10 transition-colors"
+              className="text-[11px] text-[#1DB954] border border-[#1DB954]/30 px-2 py-0.5 rounded hover:bg-[#1DB954]/10 transition-colors"
             >
               Open Spotify ↗
             </a>
@@ -452,7 +452,7 @@ export default async function HomePage() {
               <div className="rounded-xl border border-[#1DB954]/20 bg-[#1DB954]/5 p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <SpotifyIcon />
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#1DB954]">Monthly Listeners</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#1DB954]">Monthly Listeners</p>
                 </div>
                 <p className="font-display font-bold text-3xl text-white">
                   {spotify.spotify_monthly_streams.toLocaleString()}
@@ -464,7 +464,7 @@ export default async function HomePage() {
               <div className="rounded-xl border border-[#1DB954]/20 bg-[#1DB954]/5 p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <SpotifyIcon />
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#1DB954]">Total Streams</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#1DB954]">Total Streams</p>
                 </div>
                 <p className="font-display font-bold text-3xl text-white">
                   {spotify.spotify_total_streams.toLocaleString()}
@@ -560,16 +560,16 @@ export default async function HomePage() {
                   )}
                   <div className="p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
+                      <span className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
                         style={{ color: cfg.color, borderColor: `${cfg.color}30`, backgroundColor: `${cfg.color}10` }}>
                         {cfg.label}
                       </span>
                       {evt.is_featured && (
-                        <span className="text-[9px] font-bold uppercase tracking-widest text-[#95fe7c]">Featured</span>
+                        <span className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c]">Featured</span>
                       )}
                     </div>
                     <p className="font-display font-bold text-white text-base leading-tight mb-1">{evt.title}</p>
-                    <p className="text-[10px] font-mono text-muted-foreground mb-2">
+                    <p className="text-[11px] font-mono text-muted-foreground mb-2">
                       {dateFmt}{evt.event_time ? ` · ${evt.event_time}` : ''}
                     </p>
                     {evt.description && (
@@ -578,11 +578,11 @@ export default async function HomePage() {
                     {evt.location_or_link && (
                       evt.location_or_link.startsWith('http') ? (
                         <a href={evt.location_or_link} target="_blank" rel="noreferrer"
-                          className="text-[10px] text-[#7ec1fb] hover:underline">
+                          className="text-[11px] text-[#7ec1fb] hover:underline">
                           Join / Details ↗
                         </a>
                       ) : (
-                        <p className="text-[10px] text-muted-foreground">{evt.location_or_link}</p>
+                        <p className="text-[11px] text-muted-foreground">{evt.location_or_link}</p>
                       )
                     )}
                   </div>
@@ -614,7 +614,7 @@ function ScheduleCard({
     >
       <h3 className={`text-lg font-bold font-display mb-1 ${titleColor}`}>{title}</h3>
       <p className="text-xs text-muted-foreground mb-3">{time}</p>
-      <p className="text-sm text-gray-300 mb-4">{desc}</p>
+      <p className="text-sm text-[#b6c3d1] mb-4">{desc}</p>
       <span className="text-sm font-bold text-[#7ec1fb] group-hover:underline">
         Join on X →
       </span>
@@ -631,7 +631,7 @@ function FeatureCard({
     <div className="h-full p-5 rounded-2xl border border-border bg-card hover:border-[#7ec1fb]/40 transition-colors group space-y-2">
       <div>{icon}</div>
       <h3 className="font-display font-bold text-white text-base group-hover:text-[#7ec1fb] transition-colors">{title}</h3>
-      <p className="text-xs text-gray-400 leading-relaxed">{desc}</p>
+      <p className="text-xs text-[#8d9bb0] leading-relaxed">{desc}</p>
     </div>
   )
   if (external && trackConversion) {

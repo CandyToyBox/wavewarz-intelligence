@@ -13,13 +13,13 @@ export function DjWavyCard() {
         </div>
         <div className="space-y-4">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#95fe7c] mb-1">Your AI Judge</p>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c] mb-1">Your AI Judge</p>
             <h2 className="text-3xl font-display font-bold text-white">Meet DJ Wavy</h2>
           </div>
-          <p className="text-gray-300 leading-relaxed max-w-2xl">
+          <p className="text-[#b6c3d1] leading-relaxed max-w-2xl">
             DJ Wavy is the third factor in every Quick Battle verdict — Poll + Charts (SOL) + DJ Wavy, 2 of 3 wins. He listens to every track that steps into the arena and calls it like he hears it.
           </p>
-          <p className="text-gray-400 leading-relaxed max-w-2xl text-sm">
+          <p className="text-[#8d9bb0] leading-relaxed max-w-2xl text-sm">
             Want his take on your own track before you battle? Get a 1 on 1 with DJ Wavy on wavewarz.com: pick two songs, and he scores both, picks one and says what to fix. Both artists get paid. Or pull him up in AR and take a photo with him, right from your phone.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">

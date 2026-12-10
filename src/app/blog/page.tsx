@@ -86,12 +86,12 @@ export default async function BlogPage() {
                 <img src={post.imageUrl} alt="" className="w-full aspect-video object-cover" loading="lazy" />
               )}
               <div className="p-5 flex flex-col gap-2 flex-1">
-                <span className="text-[10px] font-mono text-muted-foreground">{formatDate(post.publishedAt)}</span>
+                <span className="text-[11px] font-mono text-muted-foreground">{formatDate(post.publishedAt)}</span>
                 <h2 className="text-lg font-display font-bold text-white leading-tight group-hover:text-[#7ec1fb] transition-colors">
                   {post.title}
                 </h2>
                 {post.subtitle && (
-                  <p className="text-sm text-gray-400 leading-relaxed">{post.subtitle}</p>
+                  <p className="text-sm text-[#8d9bb0] leading-relaxed">{post.subtitle}</p>
                 )}
                 <span className="mt-auto pt-2 text-xs text-[#7ec1fb]">Read on Paragraph ↗</span>
               </div>

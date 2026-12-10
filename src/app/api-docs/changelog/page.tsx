@@ -19,12 +19,12 @@ export default function ApiChangelogPage() {
   const markdown = getChangelog()
 
   return (
-    <div className="max-w-4xl mx-auto py-12 font-inter">
+    <div className="max-w-4xl mx-auto py-12">
       <div className="mb-8 flex flex-wrap items-center gap-3">
         <Link href="/api-docs" className="text-xs text-[#7ec1fb] hover:text-white transition-colors">
           ← API docs
         </Link>
-        <span className="px-2 py-0.5 rounded bg-actiongreen/20 text-actiongreen text-[10px] font-bold tracking-widest border border-actiongreen/40">
+        <span className="px-2 py-0.5 rounded bg-actiongreen/20 text-actiongreen text-[11px] font-bold tracking-widest border border-actiongreen/40">
           NEWEST FIRST
         </span>
       </div>

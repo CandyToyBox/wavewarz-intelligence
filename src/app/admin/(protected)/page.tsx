@@ -194,7 +194,7 @@ export default async function AdminPage() {
               {revenue.pendingJudging.length > 0 && (
                 <p className="text-[#f2a74b] font-bold text-xs">{revenue.pendingJudging.length} main events pending judging</p>
               )}
-              <p className="text-[#95fe7c]/70 text-[10px] font-mono pt-1">
+              <p className="text-[#95fe7c]/70 text-[11px] font-mono pt-1">
                 <WwIcon name="ui-check" size={10} className="inline-block align-[-2px]" /> Skip Queue now tracked from chain ({queueFees.skipQueueCount} txs since 2026-06-29)
               </p>
             </div>
@@ -256,7 +256,7 @@ function RevenueCard({ label, value, usd, detail, color }: {
       <p className="ww-op-k mb-2">{label}</p>
       <p className={`text-xl font-display font-bold ${val}`}>{value}</p>
       <p className="text-xs text-muted-foreground mt-0.5">{usd}</p>
-      <p className="text-[10px] text-muted-foreground/60 mt-2 border-t border-border pt-2">{detail}</p>
+      <p className="text-[11px] text-muted-foreground mt-2 border-t border-border pt-2">{detail}</p>
     </div>
   )
 }
@@ -264,9 +264,9 @@ function RevenueCard({ label, value, usd, detail, color }: {
 function FeeRef({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div className="bg-[#0c121c] rounded-lg p-3">
-      <p className="text-[10px] text-muted-foreground mb-1">{label}</p>
+      <p className="text-[11px] text-muted-foreground mb-1">{label}</p>
       <p className="font-mono text-white font-bold text-xs">{value}</p>
-      {note && <p className="text-[9px] text-muted-foreground/60 mt-0.5">{note}</p>}
+      {note && <p className="text-[11px] text-muted-foreground mt-0.5">{note}</p>}
     </div>
   )
 }

@@ -70,7 +70,7 @@ function EventForm({
             name="title"
             defaultValue={initial?.title ?? ''}
             required
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
             placeholder="e.g. Main Event — IKE vs Rival"
           />
         </div>
@@ -99,7 +99,7 @@ function EventForm({
           <input
             name="event_time"
             defaultValue={initial?.event_time ?? ''}
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
             placeholder="8:00 PM EST"
           />
         </div>
@@ -108,7 +108,7 @@ function EventForm({
           <input
             name="location_or_link"
             defaultValue={initial?.location_or_link ?? ''}
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
             placeholder="https://x.com/wavewarz or IRL address"
           />
         </div>
@@ -118,7 +118,7 @@ function EventForm({
             name="description"
             defaultValue={initial?.description ?? ''}
             rows={2}
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb] resize-none"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb] resize-none"
             placeholder="Optional event description"
           />
         </div>
@@ -126,7 +126,7 @@ function EventForm({
         {/* Flyer upload */}
         <div className="sm:col-span-2">
           <label className="block ww-op-k mb-1">
-            Battle Flyer <span className="text-muted-foreground/50 normal-case">(JPG/PNG · max 5MB · 1280×720 recommended)</span>
+            Battle Flyer <span className="text-muted-foreground normal-case">(JPG/PNG · max 5MB · 1280×720 recommended)</span>
           </label>
           <input
             ref={fileInputRef}
@@ -169,7 +169,7 @@ function EventForm({
               )}
             </button>
           )}
-          {uploadError && <p className="text-[10px] text-red-400 mt-1">{uploadError}</p>}
+          {uploadError && <p className="text-[11px] text-red-400 mt-1">{uploadError}</p>}
         </div>
 
         <div className="flex items-center gap-4">
@@ -308,21 +308,21 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
                   <span
-                    className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
+                    className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
                     style={{ color, borderColor: `${color}30`, backgroundColor: `${color}10` }}
                   >
                     {evt.event_type}
                   </span>
-                  {evt.is_featured && <span className="text-[9px] font-bold uppercase tracking-widest text-[#95fe7c]">Featured</span>}
-                  {!evt.is_active && <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Hidden</span>}
+                  {evt.is_featured && <span className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c]">Featured</span>}
+                  {!evt.is_active && <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Hidden</span>}
                 </div>
                 <p className="font-display font-bold text-white text-sm">{evt.title}</p>
-                <p className="text-[10px] font-mono text-muted-foreground">
+                <p className="text-[11px] font-mono text-muted-foreground">
                   {dateFmt}{evt.event_time ? ` · ${evt.event_time}` : ''}
                 </p>
                 {evt.description && <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{evt.description}</p>}
                 {evt.location_or_link && (
-                  <p className="text-[10px] text-[#7ec1fb] mt-1 truncate">{evt.location_or_link}</p>
+                  <p className="text-[11px] text-[#7ec1fb] mt-1 truncate">{evt.location_or_link}</p>
                 )}
               </div>
               {evt.flyer_url && (
@@ -336,14 +336,14 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => setEditId(evt.id)}
-                  className="text-[10px] px-2.5 py-1 rounded border border-border text-muted-foreground hover:text-white hover:border-[#7ec1fb] transition-colors"
+                  className="text-[11px] px-2.5 py-1 rounded border border-border text-muted-foreground hover:text-white hover:border-[#7ec1fb] transition-colors"
                 >
                   Edit
                 </button>
                 <button
                   onClick={() => handleDelete(evt.id)}
                   disabled={isPending}
-                  className="text-[10px] px-2.5 py-1 rounded border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50"
+                  className="text-[11px] px-2.5 py-1 rounded border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50"
                 >
                   Delete
                 </button>
