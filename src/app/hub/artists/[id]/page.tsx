@@ -50,7 +50,7 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
       <Link href="/hub/artists" className="text-xs text-muted-foreground hover:text-white">← All artists</Link>
 
       {/* ── BOOKER CARD (Phase 36) ── */}
-      <div className="rounded-2xl border border-[#95fe7c]/30 bg-[#0b111c] overflow-hidden">
+      <div className="ww-op hero overflow-hidden">
         <div className="p-6">
           <div className="flex items-start justify-between gap-6 flex-wrap">
             <div className="flex items-center gap-4">
@@ -123,7 +123,7 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
       </div>
 
       {/* ── PLAYBOOK ── */}
-      <section className="rounded-xl border border-[#7ec1fb]/30 bg-[#111827] p-4 flex items-center justify-between gap-3 flex-wrap">
+      <section className="ww-op blue p-4 flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h2 className="text-sm font-display font-bold text-white tracking-wide">Founding Artists Playbook</h2>
           <p className="text-xs text-muted-foreground">
@@ -137,11 +137,11 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
 
       {extras.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-lg font-display font-bold text-white tracking-wide">Playbook extras</h2>
+          <h2 className="ww-op-h2">Playbook extras</h2>
           <p className="text-xs text-muted-foreground">Accepted playbook answers that have no Artist Archive field of their own.</p>
           <dl className="grid gap-2 sm:grid-cols-2">
             {extras.map(([k, val]) => (
-              <div key={k} className="rounded-lg border border-border bg-[#0c121c]/40 p-3">
+              <div key={k} className="ww-op sm p-3">
                 <dt className="text-[10px] uppercase tracking-widest text-muted-foreground">{EXTRA_LABELS[k] ?? k}</dt>
                 <dd className="text-sm text-white whitespace-pre-wrap break-words mt-0.5">{val}</dd>
               </div>
@@ -153,10 +153,10 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
       {/* ── OPEN STORYLINES ── */}
       {storylines.length > 0 && (
         <section>
-          <h2 className="text-lg font-display font-bold text-white tracking-wide mb-3">Storylines</h2>
+          <h2 className="ww-op-h2 mb-3">Storylines</h2>
           <div className="grid gap-2 sm:grid-cols-2">
             {storylines.map(s => (
-              <Link key={s.id} href="/hub/storylines" className="rounded-lg border border-border bg-[#111827] hover:border-[#7ec1fb]/40 p-3 transition-colors">
+              <Link key={s.id} href="/hub/storylines" className="ww-op sm hover:border-[#7ec1fb]/40 p-3 transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-white">{s.title}</span>
                   <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${s.status === 'open' ? 'text-[#95fe7c] bg-[#95fe7c]/10' : 'text-muted-foreground bg-white/5'}`}>
@@ -173,13 +173,13 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
       {/* ── QUICK-BATTLE SONGS (album art from the Song Leaderboard source) ── */}
       {card.songs.length > 0 && (
         <section>
-          <h2 className="text-lg font-display font-bold text-white tracking-wide mb-1">Quick-Battle Songs</h2>
+          <h2 className="ww-op-h2 mb-1">Quick-Battle Songs</h2>
           <p className="text-xs text-muted-foreground mb-3">
             {card.quickWins}W–{card.quickLosses}L across {card.songs.length} track{card.songs.length === 1 ? '' : 's'}. Artwork from <code className="text-[#7ec1fb]">song_registry</code> — same source as the Song Leaderboard.
           </p>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {card.songs.map(s => (
-              <div key={s.key} className="flex items-center gap-3 rounded-lg border border-border bg-[#111827] p-2.5">
+              <div key={s.key} className="flex items-center gap-3 ww-op sm p-2.5">
                 <div className="w-11 h-11 rounded-md overflow-hidden bg-[#1a2235] border border-border shrink-0 flex items-center justify-center">
                   {s.artUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -206,7 +206,7 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div>
-            <h2 className="text-lg font-display font-bold text-white tracking-wide">Artist Archive</h2>
+            <h2 className="ww-op-h2">Artist Archive</h2>
             <p className="text-xs text-muted-foreground">Nine modules. Finish one, save it, and it moves out of the way.</p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -234,7 +234,7 @@ function Metric({ label, value, sub, highlight, danger }: {
 function MiniField({ label, value }: { label: string; value: string | null }) {
   return (
     <div>
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-0.5">{label}</p>
+      <p className="ww-op-k mb-0.5">{label}</p>
       <p className={`text-sm ${value ? 'text-white' : 'text-muted-foreground/40 italic'}`}>{value || 'not set'}</p>
     </div>
   )

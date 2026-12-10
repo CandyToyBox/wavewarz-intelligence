@@ -30,9 +30,9 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center">
       <div className="w-full max-w-sm">
-        <div className="rounded-2xl border border-border bg-card p-8">
+        <div className="ww-op p-8">
           <div className="mb-6 text-center">
-            <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2">WaveWarZ</p>
+            <p className="ww-op-k mb-2">WaveWarZ</p>
             <h1 className="text-3xl font-display font-bold text-white tracking-wide">
               Admin <span className="text-[#95fe7c]">Portal</span>
             </h1>

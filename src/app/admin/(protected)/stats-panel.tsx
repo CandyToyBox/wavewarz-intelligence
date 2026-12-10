@@ -40,13 +40,13 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
         {/* Current values */}
         <div className="grid grid-cols-2 gap-4 mb-5">
           <div className="bg-[#0c121c] rounded-lg p-3">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Monthly Listeners (current)</p>
+            <p className="ww-op-k mb-1">Monthly Listeners (current)</p>
             <p className="font-display font-bold text-xl text-[#1DB954]">
               {stats.spotify_monthly_streams > 0 ? stats.spotify_monthly_streams.toLocaleString() : '—'}
             </p>
           </div>
           <div className="bg-[#0c121c] rounded-lg p-3">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Total Streams (current)</p>
+            <p className="ww-op-k mb-1">Total Streams (current)</p>
             <p className="font-display font-bold text-xl text-[#1DB954]">
               {stats.spotify_total_streams > 0 ? stats.spotify_total_streams.toLocaleString() : '—'}
             </p>
@@ -56,7 +56,7 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">
+              <label className="block ww-op-k mb-1">
                 Monthly Listeners
               </label>
               <input
@@ -69,7 +69,7 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
               />
             </div>
             <div>
-              <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">
+              <label className="block ww-op-k mb-1">
                 Total Streams (all-time)
               </label>
               <input
@@ -82,7 +82,7 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">
+              <label className="block ww-op-k mb-1">
                 Spotify Profile URL
               </label>
               <input
@@ -110,8 +110,8 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
         </form>
       </div>
 
-      <div className="rounded-xl border border-border bg-card p-4">
-        <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">Homepage Display Logic</p>
+      <div className="ww-op p-4">
+        <p className="ww-op-k mb-2">Homepage Display Logic</p>
         <p className="text-xs text-muted-foreground leading-relaxed">
           The Spotify section on the homepage only shows when at least one stream count is &gt; 0.
           Setting both to 0 hides the section completely. Update these manually whenever you have fresh data from Spotify for Artists.

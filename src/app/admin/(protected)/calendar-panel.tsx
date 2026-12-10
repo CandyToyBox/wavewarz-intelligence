@@ -65,7 +65,7 @@ function EventForm({
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Title *</label>
+          <label className="block ww-op-k mb-1">Title *</label>
           <input
             name="title"
             defaultValue={initial?.title ?? ''}
@@ -75,7 +75,7 @@ function EventForm({
           />
         </div>
         <div>
-          <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Event Type</label>
+          <label className="block ww-op-k mb-1">Event Type</label>
           <select
             name="event_type"
             defaultValue={initial?.event_type ?? 'BATTLE'}
@@ -85,7 +85,7 @@ function EventForm({
           </select>
         </div>
         <div>
-          <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Date *</label>
+          <label className="block ww-op-k mb-1">Date *</label>
           <input
             type="date"
             name="event_date"
@@ -95,7 +95,7 @@ function EventForm({
           />
         </div>
         <div>
-          <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Time (e.g. 8:00 PM EST)</label>
+          <label className="block ww-op-k mb-1">Time (e.g. 8:00 PM EST)</label>
           <input
             name="event_time"
             defaultValue={initial?.event_time ?? ''}
@@ -104,7 +104,7 @@ function EventForm({
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Link or Location</label>
+          <label className="block ww-op-k mb-1">Link or Location</label>
           <input
             name="location_or_link"
             defaultValue={initial?.location_or_link ?? ''}
@@ -113,7 +113,7 @@ function EventForm({
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Description</label>
+          <label className="block ww-op-k mb-1">Description</label>
           <textarea
             name="description"
             defaultValue={initial?.description ?? ''}
@@ -125,7 +125,7 @@ function EventForm({
 
         {/* Flyer upload */}
         <div className="sm:col-span-2">
-          <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">
+          <label className="block ww-op-k mb-1">
             Battle Flyer <span className="text-muted-foreground/50 normal-case">(JPG/PNG · max 5MB · 1280×720 recommended)</span>
           </label>
           <input

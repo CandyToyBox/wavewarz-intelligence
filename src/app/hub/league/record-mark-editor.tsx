@@ -45,13 +45,13 @@ export function RecordMarkEditor({
   }
 
   return (
-    <div className="rounded-xl border border-border bg-[#111827] divide-y divide-border">
+    <div className="ww-op divide-y divide-border">
       {marks.map(m => {
         const isEditing = editing === m.mark_key
         return (
           <div key={m.mark_key} className="p-4">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{m.label}</p>
+              <p className="ww-op-k">{m.label}</p>
               {isEditing ? (
                 <div className="flex items-center gap-2">
                   <button onClick={() => setEditing(null)} className="text-xs text-muted-foreground hover:text-white">Cancel</button>
@@ -77,7 +77,7 @@ export function RecordMarkEditor({
                 <select
                   value={draft.artistId}
                   onChange={e => setDraft(d => ({ ...d, artistId: e.target.value }))}
-                  className="rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+                  className="ww-field"
                 >
                   <option value="">— no artist —</option>
                   {artists.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
@@ -86,19 +86,19 @@ export function RecordMarkEditor({
                   value={draft.value}
                   onChange={e => setDraft(d => ({ ...d, value: e.target.value }))}
                   placeholder="value (e.g. 'came back from 0–2')"
-                  className="rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+                  className="ww-field"
                 />
                 <input
                   value={draft.battleId}
                   onChange={e => setDraft(d => ({ ...d, battleId: e.target.value.replace(/\D/g, '') }))}
                   placeholder="battle id (optional)"
-                  className="rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+                  className="ww-field"
                 />
                 <input
                   value={draft.note}
                   onChange={e => setDraft(d => ({ ...d, note: e.target.value }))}
                   placeholder="note (optional)"
-                  className="rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+                  className="ww-field"
                 />
               </div>
             )}

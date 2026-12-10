@@ -90,7 +90,7 @@ function InvitePanel({ artistId, artistName, invite }: { artistId: string; artis
   }
 
   return (
-    <div className="rounded-xl border border-[#7ec1fb]/30 bg-[#111827] p-4 space-y-3">
+    <div className="ww-op blue p-4 space-y-3">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h3 className="text-sm font-display font-bold text-white tracking-wide">Artist link</h3>
@@ -155,7 +155,7 @@ function ModuleBlock({ artistId, m, fields, help }: { artistId: string; m: Modul
     m.status === 'submitted' ? 'text-[#95fe7c]' : m.status === 'edited' ? 'text-[#f2a74b]' : m.status === 'none' ? 'text-muted-foreground' : 'text-[#7ec1fb]'
 
   return (
-    <details className="rounded-lg border border-border bg-[#0c121c]/40" style={{ borderLeft: `4px solid ${m.color}` }} open={m.toReview > 0 && fields.length > 0 && m.status !== 'none'}>
+    <details className="ww-op sm" style={{ borderLeft: `4px solid ${m.color}` }} open={m.toReview > 0 && fields.length > 0 && m.status !== 'none'}>
       <summary className="cursor-pointer list-none flex items-center gap-3 flex-wrap px-4 py-3">
         <span className="inline-flex items-center justify-center w-7 h-7 rounded-md font-display font-bold text-[#0d1321]" style={{ background: m.color }}>{m.order}</span>
         <span className="font-display font-bold text-white tracking-wide uppercase text-lg">{m.title}</span>
@@ -242,7 +242,7 @@ function FieldCard({ artistId, f, help }: { artistId: string; f: ReviewField; he
     run(() => acceptPlaybookField(artistId, f.fieldKey, { edited, replace: f.conflict && confirmReplace }))
 
   return (
-    <article className="rounded-lg border border-border bg-[#111827] p-3 space-y-2" id={`f-${f.fieldKey}`}>
+    <article className="ww-op sm p-3 space-y-2" id={`f-${f.fieldKey}`}>
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="min-w-0">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Q{f.qNum}{f.caption ? ` · ${f.caption}` : ''}</p>
