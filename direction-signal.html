@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WaveWarz direction: Signal</title>
+<meta name="theme-color" content="#020202">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--stage:#020202;--ink:#daecfd;--muted:#8d99a8;--line:rgba(218,236,253,.14);--green:#95fe7c;--blue:#7ec1fb;--on:#0d1321;
+--c1:#f6fbff;--c2:#dbe6ef;--c3:#aebccb;--c4:#5a6b7e;--c5:#2c3746;--ease:cubic-bezier(.22,1,.36,1);
+--display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--sans:"Outfit",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{background:var(--stage);color-scheme:dark;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-x:clip;background:var(--stage);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;font-synthesis-weight:none}
+::selection{background:var(--green);color:var(--on)}
+a{color:inherit}:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(2,2,2,.82);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:68px}
+.nav img{height:38px;width:auto;display:block}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 auto 0 12px;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font:500 15px var(--sans);transition:color .2s}
+.nav ul a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .14s var(--ease),background .2s,border-color .2s;touch-action:manipulation;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--green);color:var(--on)}
+.btn.ghost{color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+@media (hover:hover) and (pointer:fine){.nav ul a:hover{color:var(--ink)}.btn.go:hover{background:#a9ff95}.btn.ghost:hover{border-color:var(--c3)}}
+.menu{display:none}
+/* hero: the battle is two Wave IDs */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero h1{font:700 clamp(42px,6.4vw,88px)/.98 var(--display);letter-spacing:-.03em;margin:0;max-width:11ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .sub{max-width:46ch;color:var(--muted);font-size:19px;margin:22px 0 30px}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .free{font:400 14px var(--sans);color:var(--muted);margin:14px 0 0}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.arena{position:relative;aspect-ratio:1.18;min-height:420px}
+.orb{position:absolute;top:50%;width:66%;aspect-ratio:1;translate:0 -50%;mix-blend-mode:screen;border-radius:50%;overflow:hidden}
+.orb img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent 100%);mask:radial-gradient(closest-side,#000 70%,transparent 100%);animation:spin 90s linear infinite}
+.orb.g{left:0}.orb.b{right:0}.orb img{filter:brightness(1.55) contrast(1.15)}
+.orb.b img{animation-direction:reverse;animation-duration:110s;filter:hue-rotate(28deg) saturate(1.25) brightness(1.6) contrast(1.15)}
+@keyframes spin{to{rotate:360deg}}
+.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.lines path{fill:none;stroke-width:1.2;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s var(--ease) .4s forwards}
+.lines circle{opacity:0;animation:fade .4s .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+.call{position:absolute;font:500 13px/1.45 var(--mono);letter-spacing:.02em;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(2,2,2,.72);white-space:nowrap;opacity:0;animation:fade .5s 1.2s forwards}
+.call b{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.call .g{color:var(--green)}.call .b{color:var(--blue)}
+.c1{left:-2%;top:6%}.c2{right:-2%;top:4%;text-align:right}.c3{left:50%;bottom:2%;translate:-50% 0;text-align:center}
+.live{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:22px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.samp{color:var(--muted);margin-left:10px;letter-spacing:.08em}
+/* split bar */
+.split{margin-top:28px;max-width:520px}
+.split .bar{display:flex;gap:2px;height:6px}.split .bar i{display:block;border-radius:3px}
+.split .row{display:flex;justify-content:space-between;font:500 13px var(--mono);margin-top:10px;color:var(--muted)}
+/* sections */
+section.s{padding:112px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(32px,4vw,56px)/1.02 var(--display);letter-spacing:-.025em;margin:0 0 20px;max-width:20ch;text-wrap:balance}
+.lede{color:var(--muted);max-width:56ch;margin:0 0 56px;font-size:19px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
+.step svg{display:block;margin-bottom:22px}
+.step h3{font:600 22px/1.2 var(--display);margin:0 0 10px;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);max-width:34ch}
+.step p strong{color:var(--ink);font-weight:500}
+/* numbers live on an orb, like a Wave ID readout */
+.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.readorb{position:relative;overflow:hidden;border-radius:50%;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.readorb img{width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;filter:brightness(1.5) contrast(1.15);-webkit-mask:radial-gradient(closest-side,#000 68%,transparent 100%);mask:radial-gradient(closest-side,#000 68%,transparent 100%);animation:spin 120s linear infinite}
+.figs{display:grid;gap:30px;margin:0;padding:0;list-style:none}
+.figs li{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.figs .n{font:600 clamp(34px,4vw,52px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs .l{font:500 14px var(--sans);color:var(--muted)}
+.figs .f{grid-column:2;font:400 13px var(--mono);color:var(--muted)}
+.note{font:400 13px var(--mono);color:var(--muted);margin:22px 0 0}
+/* chrome: the one physical object, the next show plate */
+.plate{position:relative;border-radius:28px;padding:44px 48px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;
+background:linear-gradient(#07090d,#040507) padding-box,linear-gradient(155deg,var(--c1),var(--c3) 18%,var(--c4) 42%,var(--c2) 58%,var(--c5) 100%) border-box;border:2px solid transparent;
+box-shadow:0 30px 60px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.plate .when{font:600 clamp(28px,3.2vw,40px)/1.05 var(--display);letter-spacing:-.02em}
+.plate .when small{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:8px;letter-spacing:0}
+.plate .k{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plate img.mark{height:64px;width:auto}
+/* rules panel */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 56px;margin:0;padding:0;list-style:none}
+.rules li{padding:18px 0;border-top:1px solid var(--line)}
+.rules b{display:block;font:600 18px var(--display);margin-bottom:4px}
+.rules span{color:var(--muted)}
+footer{padding:48px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:1100px){.nav ul{display:none}.menu{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink)}.nav .btn{display:none}}
+@media (max-width:900px){.hgrid,.read{grid-template-columns:1fr}.arena{min-height:0;margin-top:8px}.steps{grid-template-columns:1fr;gap:44px}.plate{grid-template-columns:1fr;gap:22px;padding:32px 28px}.rules{grid-template-columns:1fr}section.s{padding:80px 0}}
+@media (max-width:640px){.call{font-size:10.5px;padding:7px 9px}.c1{left:0;top:0}.c2{right:0;top:0}.hero .acts{flex-direction:column;align-items:stretch}.split .row{font-size:12px;flex-wrap:wrap;gap:4px 12px}.split .row span:nth-child(2){order:3;width:100%}.arena{aspect-ratio:1;margin-top:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.lines path{stroke-dashoffset:0}.lines circle,.call{opacity:1}}
+</style></head>
+<body>
+<header class="nav"><div class="wrap">
+<a href="#" aria-label="WaveWarz home"><img src="wavewarz-logo.svg?v=4" alt="WaveWarz" width="87" height="38"></a>
+<ul><li><a href="#" aria-current="page">Watch live</a></li><li><a href="#how">How it works</a></li><li><a href="#">Schedule</a></li><li><a href="#">For artists</a></li><li><a href="#">Queue</a></li><li><a href="#">Statz</a></li></ul>
+<a class="btn ghost sm" href="#">Connect wallet</a>
+<button class="menu" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap hgrid">
+ <div>
+  <div class="live"><i></i>Live now<span class="samp">Sample battle</span></div>
+  <h1>Two songs. <em>One stage.</em> The artist gets paid.</h1>
+  <p class="sub">Hear both songs live, then trade the one you believe in. Every trade pays the artist, even when they lose.</p>
+  <div class="acts"><a class="btn go" href="#">Watch the battle</a><a class="btn ghost" href="#how">How it works</a></div>
+  <p class="free">Free to listen. No wallet needed to watch.</p>
+  <div class="split" aria-label="Pool balance 56 to 44">
+   <div class="bar"><i style="width:56%;background:var(--green)"></i><i style="width:44%;background:var(--blue)"></i></div>
+   <div class="row"><span style="color:var(--green)">56% Apex Cyber</span><span>02:49 left</span><span style="color:var(--blue)">Emerald Glitch 44%</span></div>
+  </div>
+ </div>
+ <div class="arena" aria-hidden="true">
+  <div class="orb g"><img src="wave-id/wave-id-green.jpeg" alt=""></div>
+  <div class="orb b"><img src="wave-id/wave-id-aqua.jpeg" alt=""></div>
+  <svg class="lines" viewBox="0 0 100 85" preserveAspectRatio="none"><path d="M20 30 L14 14 L6 14" stroke="#95fe7c" vector-effect="non-scaling-stroke"/><circle cx="20" cy="30" r=".9" fill="#95fe7c"/><path d="M80 32 L86 12 L94 12" stroke="#7ec1fb" vector-effect="non-scaling-stroke"/><circle cx="80" cy="32" r=".9" fill="#7ec1fb"/><path d="M50 52 L50 74" stroke="#daecfd" stroke-opacity=".6" vector-effect="non-scaling-stroke"/><circle cx="50" cy="52" r=".9" fill="#daecfd"/></svg>
+  <div class="call c1"><b>Green side</b><span class="g">Apex Cyber</span> by LUI</div>
+  <div class="call c2"><b>Blue side</b><span class="b">Emerald Glitch</span> by Geek Myth</div>
+  <div class="call c3"><b>Both pools</b>42.85 SOL &middot; $4,343</div>
+ </div>
+</div></div>
+
+<section class="s" id="how"><div class="wrap">
+ <h2>Hear it. Trade it.<br>Settle it.</h2>
+ <p class="lede">A battle takes a few minutes. Here is everything that happens, in order.</p>
+ <div class="steps">
+  <div class="step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><defs><clipPath id="live-pulse-t"><rect x="-4" y="-4" width="32" height="16.5"/></clipPath><clipPath id="live-pulse-b"><rect x="-4" y="12.5" width="32" height="16"/></clipPath></defs><g transform="translate(1.6 0) skewX(-8)"><g transform="translate(.9 .9)" color="#3a4656" stroke="#3a4656"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M2.5 13H7l2.4-6.5 3.6 11 2.6-7.5 1.6 3H21.5" stroke="#3a4656"/></g></g><g clip-path="url(#live-pulse-t)" color="#7ec1fb"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M2.5 13H7l2.4-6.5 3.6 11 2.6-7.5 1.6 3H21.5" stroke="#7ec1fb"/></g></g><g clip-path="url(#live-pulse-b)" color="#95fe7c"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M2.5 13H7l2.4-6.5 3.6 11 2.6-7.5 1.6 3H21.5" stroke="#95fe7c"/></g></g><path d="M20 4.56L20.405 5.595L21.44 6L20.405 6.405L20 7.44L19.595 6.405L18.56 6L19.595 5.595Z" fill="#f6fbff"/></g></svg><h3>Hear both songs</h3><p>Two songs play live on stage. Listening is free, and you can vote in the poll.</p></div>
+  <div class="step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><defs><clipPath id="trade-t"><rect x="-4" y="-4" width="32" height="16.5"/></clipPath><clipPath id="trade-b"><rect x="-4" y="12.5" width="32" height="16"/></clipPath></defs><g transform="translate(1.6 0) skewX(-8)"><g transform="translate(.9 .9)" color="#3a4656" stroke="#3a4656"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M4 8.5h12.5" stroke="#3a4656"/><path d="M13.3 4.6l4 3.9-4 3.9" stroke="#3a4656"/><path d="M20 16H7.5" stroke="#3a4656"/><path d="M10.7 12.1l-4 3.9 4 3.9" stroke="#3a4656"/></g></g><g clip-path="url(#trade-t)" color="#7ec1fb"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M4 8.5h12.5" stroke="#7ec1fb"/><path d="M13.3 4.6l4 3.9-4 3.9" stroke="#7ec1fb"/><path d="M20 16H7.5" stroke="#7ec1fb"/><path d="M10.7 12.1l-4 3.9 4 3.9" stroke="#7ec1fb"/></g></g><g clip-path="url(#trade-b)" color="#95fe7c"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M4 8.5h12.5" stroke="#95fe7c"/><path d="M13.3 4.6l4 3.9-4 3.9" stroke="#95fe7c"/><path d="M20 16H7.5" stroke="#95fe7c"/><path d="M10.7 12.1l-4 3.9 4 3.9" stroke="#95fe7c"/></g></g></g></svg><h3>Trade the one you believe in</h3><p>Buy into a side while the timer runs. <strong>The artist earns 1% of every trade</strong> on their side.</p></div>
+  <div class="step"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><defs><clipPath id="trophy-t"><rect x="-4" y="-4" width="32" height="16.5"/></clipPath><clipPath id="trophy-b"><rect x="-4" y="12.5" width="32" height="16"/></clipPath></defs><g transform="translate(1.6 0) skewX(-8)"><g transform="translate(.9 .9)" color="#3a4656" stroke="#3a4656"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M7 3.6h10v5.6l-2.6 4.4H9.6L7 9.2z" stroke="#3a4656"/><path d="M7 5.6H3.6v2.6l3 2.4M17 5.6h3.4v2.6l-3 2.4" stroke="#3a4656" stroke-width="2"/><path d="M12 13.8v3.4" stroke="#3a4656"/><path d="M7.8 20.4h8.4" stroke="#3a4656"/></g></g><g clip-path="url(#trophy-t)" color="#e5c25a"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M7 3.6h10v5.6l-2.6 4.4H9.6L7 9.2z" stroke="#e5c25a"/><path d="M7 5.6H3.6v2.6l3 2.4M17 5.6h3.4v2.6l-3 2.4" stroke="#e5c25a" stroke-width="2"/><path d="M12 13.8v3.4" stroke="#e5c25a"/><path d="M7.8 20.4h8.4" stroke="#e5c25a"/></g></g><g clip-path="url(#trophy-b)" color="#e5c25a"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M7 3.6h10v5.6l-2.6 4.4H9.6L7 9.2z" stroke="#e5c25a"/><path d="M7 5.6H3.6v2.6l3 2.4M17 5.6h3.4v2.6l-3 2.4" stroke="#e5c25a" stroke-width="2"/><path d="M12 13.8v3.4" stroke="#e5c25a"/><path d="M7.8 20.4h8.4" stroke="#e5c25a"/></g></g><path d="M19.6 1.16L20.005000000000003 2.1950000000000003L21.040000000000003 2.6L20.005000000000003 3.005L19.6 4.04L19.195 3.005L18.16 2.6L19.195 2.1950000000000003Z" fill="#f6fbff"/></g></svg><h3>The battle settles</h3><p>The poll, the charts and DJ Wavy decide the winner. Then you tap <strong>Withdraw</strong> to collect.</p></div>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap read">
+ <div class="readorb" aria-hidden="true"><img src="wave-id/wave-id-green.jpeg" alt=""></div>
+ <div>
+  <h2>Every battle is on the record.</h2>
+  <ul class="figs">
+   <li><span class="n">$71,782</span><span class="l">Traded in battles</span><span class="f">709.4 SOL</span></li>
+   <li><span class="n">$1,138</span><span class="l">Paid to artists</span><span class="f">11.24 SOL</span></li>
+   <li><span class="n">1,729</span><span class="l">Battles settled ONCHAIN</span></li>
+  </ul>
+  <p class="note">Example figures. The live page reads them from wavewarz.info.</p>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="plate">
+  <img class="mark" src="wavewarz-logo.svg?v=4" alt="" width="146" height="64">
+  <div><div class="k">Next show</div><div class="when">Sunday Main Event<small>7 PM Eastern on X, Kick and Twitch. Sample date.</small></div></div>
+  <a class="btn go" href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" style="filter:brightness(0) saturate(100%)" height="22" aria-hidden="true"><defs><clipPath id="remind-t"><rect x="-4" y="-4" width="32" height="16.5"/></clipPath><clipPath id="remind-b"><rect x="-4" y="12.5" width="32" height="16"/></clipPath></defs><g transform="translate(1.6 0) skewX(-8)"><g transform="translate(.9 .9)" color="#3a4656" stroke="#3a4656"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M6.2 17V10.4L9.4 5.6h5.2l3.2 4.8V17l2 2.2H4.2z" stroke="#3a4656"/><path d="M10 21.6h4" stroke="#3a4656"/></g></g><g clip-path="url(#remind-t)" color="#7ec1fb"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M6.2 17V10.4L9.4 5.6h5.2l3.2 4.8V17l2 2.2H4.2z" stroke="#7ec1fb"/><path d="M10 21.6h4" stroke="#7ec1fb"/></g></g><g clip-path="url(#remind-b)" color="#95fe7c"><g fill="none" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="square"><path d="M6.2 17V10.4L9.4 5.6h5.2l3.2 4.8V17l2 2.2H4.2z" stroke="#95fe7c"/><path d="M10 21.6h4" stroke="#95fe7c"/></g></g><path d="M20.6 2.6399999999999997L20.9825 3.6175L21.96 4L20.9825 4.3825L20.6 5.36L20.2175 4.3825L19.240000000000002 4L20.2175 3.6175Z" fill="#f6fbff"/></g></svg>Remind me</a>
+ </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <h2>The rules behind this look.</h2>
+ <p class="lede">So every page can follow them without guessing.</p>
+ <ul class="rules">
+  <li><b>Light comes from the Wave ID</b><span>Quan's orbs are the only things that glow. Buttons, cards and text never glow.</span></li>
+  <li><b>Metal is for the brand</b><span>Chrome only on the logo and one physical object per page, like the next-show plate.</span></li>
+  <li><b>Data hangs off the art</b><span>Numbers and names sit in small callouts with a thin line to the orb, the way the WavID page does it.</span></li>
+  <li><b>Black stage, no texture</b><span>No grid lines, color blobs or frosted glass. Space and thin lines do the organizing.</span></li>
+  <li><b>One action per screen</b><span>One green button. Everything else is a quiet outline or a link.</span></li>
+  <li><b>One moving thing</b><span>The orbs turn slowly, the callout lines draw once and the live dot pulses. Nothing else moves on its own.</span></li>
+ </ul>
+</div></section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 WaveWarz. Direction prototype, not the live site.</span><span>Wave IDs by Quan.</span></div></footer>
+</body></html>

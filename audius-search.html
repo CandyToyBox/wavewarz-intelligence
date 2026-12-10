@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000"><title>Build your battle | WaveWarZ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html><head><meta charset="utf-8"><script src="ww-shell.js"></script><meta name="description" content="Pick two songs from the Audius catalog and reserve a Quick BattleZ on WaveWarz."><link rel="icon" type="image/svg+xml" href="wavewarz-logo.svg?v=4"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>Build your battle | WaveWarz</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 :root{--bg:#0d1321;--bg-raised:#111a2e;--stage:#020202;--line:#daecfd24;--ink:#daecfd;--ink-muted:#989898;--green:#95fe7c;--green-ink:#95fe7c;--on-green:#0d1321;--blue:#7ec1fb;--blue-ink:#7ec1fb;--on-blue:#0d1321;--wave-white:#eef6f2;--wave-aqua:#5fd3c1;--wave-lime:#c4d457;--wave-sodium:#e5c25a;--wave-oxide:#842f22;--danger:#ff8a7a;--focus:#95fe7c;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:72px;--space-9:120px;--radius-sm:4px;--radius-md:10px;--radius-lg:18px;--radius-xl:32px;--radius-pill:999px;--glow-green:0 0 24px #95fe7c40;--glow-blue:0 0 24px #7ec1fb40;--lift:0 12px 32px #00000066;--dur-fast:140ms;--dur-base:240ms;--dur-slow:480ms;--dur-wave:4000ms;--ease-out:cubic-bezier(0.22, 1, 0.36, 1);--ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);--font-display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;--font-sans:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;--font-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;}
 
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -285,9 +285,9 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
 .cs.g .sd,.rv .g .sd,.lm-s.g .sd{color:var(--blue-ink)}.cs.b .sd,.rv .b .sd,.lm-s.b .sd{color:var(--green-ink)}
 .cs.g.emptyc .pl{color:var(--blue-ink);border-color:var(--blue-ink)}.cs.b.emptyc .pl{color:var(--green-ink);border-color:var(--green-ink)}
 </style><script src="ww-celebrate.js" defer></script>
-<link rel="stylesheet" href="ww-base.css"><link rel="stylesheet" href="ww-v2.css?v=3"><script src="ww-v2.js?v=3" defer></script>
+<link rel="stylesheet" href="ww-base.css"><link rel="stylesheet" href="ww-v2.css?v=4"><script src="ww-v2.js?v=3" defer></script>
 </head><body class="ww-flow">
-<div class="nav-wrapper"><nav class="navbar" aria-label="Main"><a href="index.html" aria-label="WaveWarZ home"><img src="wavewarz-logo.svg?v=4" alt="WaveWarZ" class="nav-logo" width="114" height="50"></a><ul class="nav-links"><li><details class="cp-watch"><summary class="">Watch live<span class="cp-chev" aria-hidden="true"></span></summary><div class="cp-watch-menu"><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch on X</a><a href="https://kick.com/wavewarz" target="_blank" rel="noopener">Watch on Kick</a><a href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Watch on Twitch</a><p>No wallet needed to watch. YouTube is replays only; current livestreams are on X, Kick, and Twitch.</p></div></details></li><li><a href="index.html#tonight">Schedule</a></li><li><a href="index.html#how-it-works">How it works</a></li><li><a href="index.html#for-artists">For Artists</a></li><li><a href="quick-battles.html">Queue</a></li><li><a href="https://wavewarz.info">Statz</a></li><li><a href="https://merch.wavewarz.info" target="_blank" rel="noopener">Merch</a></li></ul><div class="nav-actions"><button class="ww-btn ghost" id="how" type="button" aria-label="How it works"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5v-2.7a8 8 0 0 1 16 0v2.7" stroke="#95fe7c"/><rect x="3.4" y="13.6" width="4.2" height="7" rx="1.8" fill="#7ec1fb" stroke="none"/><rect x="16.4" y="13.6" width="4.2" height="7" rx="1.8" fill="#7ec1fb" stroke="none"/><path d="M20.6 20.6c-1.8 1.3-4 1.3-5.8 0" stroke="#daecfd" stroke-width="1.3"/></svg><span class="lbl">How it works</span></button><button class="ww-btn solid" id="wallet" type="button">Connect wallet</button></div></nav></div>
+<div class="nav-wrapper"><nav class="navbar" aria-label="Main"><a href="index.html" aria-label="WaveWarz home"><img src="wavewarz-logo.svg?v=4" alt="WaveWarz" class="nav-logo" width="114" height="50"></a><ul class="nav-links"><li><details class="cp-watch"><summary class="">Watch live<span class="cp-chev" aria-hidden="true"></span></summary><div class="cp-watch-menu"><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch on X</a><a href="https://kick.com/wavewarz" target="_blank" rel="noopener">Watch on Kick</a><a href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Watch on Twitch</a><p>No wallet needed to watch. YouTube is replays only; current livestreams are on X, Kick, and Twitch.</p></div></details></li><li><a href="index.html#tonight">Schedule</a></li><li><a href="index.html#how-it-works">How it works</a></li><li><a href="index.html#for-artists">For Artists</a></li><li><a href="quick-battles.html">Queue</a></li><li><a href="https://wavewarz.info/leaderboards">Statz</a></li><li><a href="https://merch.wavewarz.info" target="_blank" rel="noopener">Merch</a></li></ul><div class="nav-actions"><button class="ww-btn ghost" id="how" type="button" aria-label="How it works"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5v-2.7a8 8 0 0 1 16 0v2.7" stroke="#95fe7c"/><rect x="3.4" y="13.6" width="4.2" height="7" rx="1.8" fill="#7ec1fb" stroke="none"/><rect x="16.4" y="13.6" width="4.2" height="7" rx="1.8" fill="#7ec1fb" stroke="none"/><path d="M20.6 20.6c-1.8 1.3-4 1.3-5.8 0" stroke="#daecfd" stroke-width="1.3"/></svg><span class="lbl">How it works</span></button><button class="ww-btn solid" id="wallet" type="button">Connect wallet</button></div></nav></div>
 <div class="wid-page" aria-hidden="true"><video class="wv" autoplay muted loop playsinline preload="metadata" poster="wave-id/wave-id-ice.jpeg"><source src="wave-id/wave-id-loop-ice.mp4" type="video/mp4"></video><video class="wv w2" autoplay muted loop playsinline preload="metadata"><source src="wave-id/wave-id-loop-ice.mp4" type="video/mp4"></video><img class="st ic" src="wave-id/wave-id-ice.jpeg" alt=""><img class="st gl" src="wave-id/wave-id-green.jpeg" alt=""><img class="st ar" src="wave-id/wave-id-aqua.jpeg" alt=""><img class="wv still" src="wave-id/wave-id-ice.jpeg" alt=""><div class="gl2"></div><i class="bn n1"></i><i class="bn hot n2"></i><i class="bn n3"></i><i class="bn n4"></i></div>
 <div class="scroller" id="scroller"><div class="page ww-under-nav">
 
@@ -314,7 +314,7 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
 <div class="pager"><button id="prev">Prev</button><span id="pg"></span><button id="next">Next</button></div>
 <p class="label" id="count2" style="margin-top:var(--space-4)"></p>
 </section>
-<footer class="ww-foot"><span>&copy; 2026 WaveWarZ. Live music battles on Solana.</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="quick-battles.html">Queue</a><a href="https://wavewarz.info">Statz</a><a href="https://claim.wavewarz.info" target="_blank" rel="noopener">Claim</a><a href="https://www.wavewarz.com/terms">Terms</a></nav></footer>
+<footer class="ww-foot"><span>&copy; 2026 WaveWarZ. Live music battles on Solana.</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="quick-battles.html">Queue</a><a href="https://wavewarz.info/leaderboards">Statz</a><a href="https://claim.wavewarz.info" target="_blank" rel="noopener">Claim</a><a href="https://www.wavewarz.com/terms">Terms</a><a href="https://www.wavewarz.com/docs">Docs</a></nav></footer>
 </div></div>
 
 <aside class="dock" id="dock" aria-label="Your battle matchup, docked"><div class="dk">
@@ -355,15 +355,29 @@ window.WWLaunched=(function(){
 })();
 window.WWReserved=(function(){
  function ahead(pos){return pos>1?(pos-1)+' '+(pos-1===1?'battle is':'battles are')+' ahead of yours.':'You are next in line.'}
- function html(g,b,pos,price,qurl){return '<div class="lm"><div class="label lk"><span class="dot"></span>Battle reserved</div><h2 id="dh">You are in the queue.</h2>'+
+ function html(g,b,pos,price,qurl){if(!pos)return '<div class="lm"><div class="label lk"><span class="dot"></span>Battle reserved</div><h2 id="dh">You are in the queue.</h2>'+
+  '<div class="lm-vs">'+WWLaunched.side('g',g)+'<span class="lm-x">VS</span>'+WWLaunched.side('b',b)+'</div><div id="roffer"></div><a class="lm-go" id="rq" href="'+qurl+'"><span>See your place in the queue</span><span class="t" aria-hidden="true">&rarr;</span></a><div class="lm-note" id="rnote">Your payment was received.</div></div>';
+  return '<div class="lm"><div class="label lk"><span class="dot"></span>Battle reserved</div><h2 id="dh">You are in the queue.</h2>'+
   '<div class="lm-pos"><div class="fig" id="rpos">#'+pos+'</div><div class="tx"><b>Your place in the Quick Battlez queue</b><span id="rahead">'+ahead(pos)+'</span></div></div>'+
   '<div class="lm-vs">'+WWLaunched.side('g',g)+'<span class="lm-x">VS</span>'+WWLaunched.side('b',b)+'</div>'+
-  '<div class="lm-offer" id="roffer"><b>Want to play sooner?</b><small>Skip to the front for the current price. It rises 0.01 SOL with each skip and goes back to 0.02 SOL once the latest skipped battle plays. You see the price before your wallet opens.</small><button class="lm-skip" id="rskip" type="button">Skip to the front &middot; '+price+' SOL</button></div>'+
+  '<div class="lm-offer" id="roffer"><b>Want to play sooner?</b><small>Skip to the front for the current price. It rises 0.01 SOL with each skip and goes back to 0.02 SOL once the latest skipped battle plays. You see the price before your wallet opens.</small><button class="lm-skip" id="rskip" type="button">Skip to the front'+(price?' &middot; '+price+' SOL':'')+'</button></div>'+
   '<a class="lm-go" id="rq" href="'+qurl+'" target="_blank" rel="noopener"><span>See the queue</span><span class="t" aria-hidden="true">&rarr;</span></a>'+
   '<div class="lm-note" id="rnote">Every queued battle is listed on the queue page.</div></div>'}
- function start(root,o){var skipped=false;root.addEventListener('click',function(e){var t=e.target.closest('#rskip');if(!t||skipped)return;skipped=true;t.disabled=true;t.textContent='Waiting for your wallet…';
-  setTimeout(function(){var f=root.querySelector('#rpos');if(!f)return;f.textContent='#1';root.querySelector('#rahead').textContent='You are next in line.';
-   root.querySelector('#roffer').innerHTML='<b>Skipped to the front.</b><small>Your battle moved ahead of the others in the queue.</small>';root.querySelector('#rnote').textContent=(o.previewNote||'')},1100)})}
+ /* o: { live, item, signature, previewNote }. live = a real reservation was made, so nothing here may pretend. */
+ function start(root,o){var skipped=false,W=window.WW||{};
+  var $=function(i){return root.querySelector('#'+i)};
+  function receipt(el,res){var a=el&&window.WWTx&&WWTx(res);if(a){a.style.cssText='display:inline-block;margin-left:8px;color:var(--blue-ink);text-decoration:underline';el.appendChild(a)}}
+  function done(res){var f=$('rpos');if(!f)return;f.textContent='#1';$('rahead').textContent='You are next in line.';
+   $('roffer').innerHTML='<b>Skipped to the front.</b><small>Your battle moved ahead of the others in the queue.</small>';$('rnote').textContent=o.live?'Launch it from the queue page.':(o.previewNote||'');receipt($('rnote'),res)}
+  if(o.live){receipt($('rnote'),o);
+   /* without the queue entry there is nothing safe to pay for here */
+   if(!o.item||typeof W.skipToFront!=='function')$('roffer').innerHTML='<b>Want to play sooner?</b><small>Open the queue and choose Skip on your battle. You see the price before your wallet opens.</small>';}
+  /* onclick, not addEventListener: reopening the module must never stack a second payment handler */
+  root.onclick=function(e){var t=e.target.closest('#rskip');if(!t||skipped)return;skipped=true;var label=t.textContent;t.disabled=true;t.textContent='Waiting for your wallet…';
+   if(!o.live){setTimeout(function(){done()},700);return}
+   Promise.resolve(W.skipToFront(o.item)).then(done,function(err){var m=(err&&err.userMessage)||'That did not go through. Check your wallet before trying again.';
+    var n=$('rnote');if(n){n.textContent=m;n.setAttribute('role','alert');receipt(n,err)}
+    if(err&&err.paid){t.textContent='Payment sent';return}skipped=false;t.disabled=false;t.textContent=label})};}
  function stop(){}
  return {html:html,start:start,stop:stop};
 })();
@@ -377,6 +391,7 @@ window.WWReserved=(function(){
  var seq=0,sampleData=null,indexP=null;
  /* Hooks the live app replaces. The prototype defaults only simulate. */
  var W=window.WW=window.WW||{};
+ var PREVIEW_RESERVE=typeof W.reserve!=='function';
  W.connectWallet=W.connectWallet||function(){say('Wallet connect is provided by the live app.')};
  W.resyncAudius=W.resyncAudius||function(){say('Resync is provided by the live app. It uses the wallet linked to your Audius profile.')};
  W.checkAvailability=W.checkAvailability||function(){return Promise.resolve(true)};
@@ -385,7 +400,7 @@ window.WWReserved=(function(){
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
  function num(n){return Number(n).toLocaleString('en-US')}
  function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
- function norm(t){return {id:t.audius_track_id,title:t.title,handle:t.artist_handle,secs:t.duration_seconds,art:t.artwork_url,link:t.stream_url,wallet:t.artist_wallet,genre:t.genre||'',stat:t.stat||null}}
+ function norm(t){return {id:t.audius_track_id,userId:t.audius_user_id,title:t.title,handle:t.artist_handle,secs:t.duration_seconds,art:t.artwork_url,link:t.stream_url,wallet:t.artist_wallet,genre:t.genre||'',stat:t.stat||null}}
  function adapt(s,c){return {t:s.title,a:'@'+s.handle,c:c}}
  function seed(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))%9973;return h}
  function side(k){return k==='g'?'Side A':'Side B'}
@@ -410,14 +425,14 @@ window.WWReserved=(function(){
  function ensureIndex(){
   if(st.all)return Promise.resolve(st.all);
   if(indexP)return indexP;
-  try{var c=JSON.parse(localStorage.getItem('ww-catalog-v2')||'null');if(c&&Date.now()-c.ts<6*36e5&&c.tracks&&c.tracks.length){st.sample=!!c.sample;st.all=c.tracks;st.total=st.all.length;indexReady();return Promise.resolve(st.all)}}catch(e){}
+  try{var c=JSON.parse(localStorage.getItem('ww-catalog-v3')||'null');if(c&&Date.now()-c.ts<6*36e5&&c.tracks&&c.tracks.length){st.sample=!!c.sample;st.all=c.tracks;st.total=st.all.length;indexReady();return Promise.resolve(st.all)}}catch(e){}
   st.indexing=true;st.prog=1;renderFilters();
   indexP=rawTracks().then(function(raw){
    var T=raw.map(norm),batches=[];for(var i=0;i<T.length;i+=100)batches.push(T.slice(i,i+100));var done=0;
    var g=pool(batches,4,function(b){return getJSON('https://api.audius.co/v1/tracks?app_name=WaveWarz&'+b.map(function(t){return 'id='+encodeURIComponent(t.id)}).join('&')).then(function(d){var m={};(d.data||[]).forEach(function(x){m[x.id]=x.genre});b.forEach(function(t){t.genre=canon(m[t.id])});done++;st.prog=60+Math.round(30*done/batches.length);renderFilters()}).catch(function(){})});
    var lb=getJSON('https://wavewarz.info/api/public/leaderboards/songs').then(function(d){var m={};(d.songs||[]).forEach(function(s){m[lk(s.musicLink)]={battles:s.battles,wins:s.wins,losses:s.losses,rate:s.winRate,vol:s.totalVolumeSol}});return m}).catch(function(){return {}});
    return Promise.all([g,lb]).then(function(r){var m=r[1];T.forEach(function(t){t.stat=m[lk(t.link)]||null});st.all=T;st.total=T.length;
-    try{localStorage.setItem('ww-catalog-v2',JSON.stringify({ts:Date.now(),sample:st.sample,tracks:T}))}catch(e){}
+    try{localStorage.setItem('ww-catalog-v3',JSON.stringify({ts:Date.now(),sample:st.sample,tracks:T}))}catch(e){}
     indexReady();return T})
   }).catch(function(){st.indexing=false;st.prog=0;indexP=null;renderFilters();throw 0});
   return indexP;
@@ -521,7 +536,7 @@ window.WWReserved=(function(){
  function find(id){for(var i=0;i<st.tracks.length;i++)if(st.tracks[i].id===id)return st.tracks[i]}
  function put(k,id){var s=find(id);if(!s)return;var o=k==='g'?'b':'g';st[k]=s;if(st[o]&&st[o].id===id)st[o]=null;st.chooser=null;st.target=!st.g?'g':(!st.b?'b':null);check();render();}
  function clear(k){st[k]=null;st.target=k;st.avail='';render();}
- function check(){st.avail='';if(!(st.g&&st.b))return;var g=st.g,b=st.b;st.avail='pending';Promise.resolve(W.checkAvailability(g,b)).then(function(ok){if(st.g===g&&st.b===b){st.avail=ok?'ok':'bad';render()}},function(){if(st.g===g&&st.b===b){st.avail='bad';render()}})}
+ function check(){st.avail='';if(!(st.g&&st.b))return;var g=st.g,b=st.b;st.avail='pending';Promise.resolve(W.checkAvailability(g,b)).then(function(ok){if(st.g===g&&st.b===b){st.avail=ok?'ok':'bad';render()}},function(e){if(st.g===g&&st.b===b){st.avail='bad';render();if(e&&e.userMessage)say(e.userMessage)}})}
  function swap(){var t=st.g;st.g=st.b;st.b=t;st.target=!st.g?'g':(!st.b?'b':null);render();}
  function goBrowse(k){st.target=k;render();$('browse').scrollIntoView({block:'start'})}
  function modal(html){$('dbody').innerHTML=html;var d=$('dlg');if(!d.open)d.showModal();}
@@ -530,7 +545,7 @@ window.WWReserved=(function(){
   var rv='<div class="rv">'+side(g,'g','Side A')+'<div class="vs2">VS</div>'+side(b,'b','Side B')+'</div>';
   var tot=g.secs+b.secs,tt=fmt(tot);
   if(kind==='bk')return '<div class="label">DJ Wavy Breakdown</div><h2 id="dh">Which song wins, and why.</h2><p>Pay a one-time fee and DJ Wavy breaks down which of these two songs wins and why.</p>'+rv+'<div class="fees"><div><span>Fee, one time</span><b>0.015 SOL</b></div><div><span>To @'+esc(g.handle)+'</span><b>0.005 SOL</b></div><div><span>To @'+esc(b.handle)+'</span><b>0.005 SOL</b></div><div><span>To WaveWarz</span><b>0.005 SOL</b></div></div><div class="dbtn"><button class="go ready" id="pay" data-kind="bk">Pay 0.015 SOL</button><button class="alt ready" id="back">Back</button></div><div class="dstat" id="dstat"></div>';
-  return '<div class="label">Review your battle</div><h2 id="dh">Reserve your matchup.</h2><p>Two songs. One stage. Take one last look.</p>'+rv+'<div class="fees"><div><span>Total listening time</span><b>'+tt+'</b></div><div><span>Add to queue</span><b>0.005 SOL</b></div></div><p class="fnote">Your battle starts when it reaches the front of the Quick BattleZ queue.</p><div class="dbtn"><button class="go ready" id="pay" data-kind="rs">Add to queue &middot; 0.005 SOL</button><button class="alt ready" id="back">Back to catalog</button></div><div class="dstat" id="dstat"></div>';}
+  return '<div class="label">Review your battle</div><h2 id="dh">Reserve your matchup.</h2><p>Two songs. One stage. Take one last look.</p>'+rv+'<div class="fees"><div><span>Total listening time</span><b>'+tt+'</b></div><div><span>Add to queue</span><b>0.005 SOL</b></div></div><p class="fnote">Your battle starts when it reaches the front of the Quick Battlez queue.</p><div class="dbtn"><button class="go ready" id="pay" data-kind="rs">Add to queue &middot; 0.005 SOL</button><button class="alt ready" id="back">Back to catalog</button></div><div class="dstat" id="dstat"></div>';}
  /* 5-second song preview: Audius public stream, starts a little way into the track, one song at a time */
  var PV_SECS=5,pv={id:null,audio:null,state:'',t0:0,raf:0};
  function pvBtn(s,cls){var on=pv.id===s.id,stt=on?pv.state:'';return '<button type="button" class="pv'+(cls?' '+cls:'')+(stt?' '+stt:'')+'" data-pv="'+esc(s.id)+'" aria-label="'+(on&&stt?'Stop preview of ':'Play 5 second preview of ')+esc(s.title)+'" aria-pressed="'+(on&&stt?'true':'false')+'"><svg class="i-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor"/></svg><span class="i-l" aria-hidden="true"></span></button>'}
@@ -565,13 +580,30 @@ window.WWReserved=(function(){
   if(id==='swap'||id==='dswap')swap();
   else if(id==='go'||id==='dgo'){if(n()===2&&st.avail==='ok')modal(reviewHTML('rs'))}
   else if(id==='bk'||id==='dbk'){if(n()===2&&st.avail==='ok')modal(reviewHTML('bk'))}
-  else if(id==='how')modal(howHTML());else if(id==='wallet')W.connectWallet();else if(id==='resync')W.resyncAudius();
+  else if(id==='how')modal(howHTML());else if(id==='wallet')connectWallet();else if(id==='resync')resync(b);
   else if(id==='dclose'||id==='back')$('dlg').close();
-  else if(id==='pay'){var kind=b.dataset.kind;
-   if(kind==='rs'){$('dstat').textContent='Waiting for your wallet…';Promise.resolve(W.reserve(st.g,st.b)).then(function(r){var A=adapt(st.g,'t-b'),B=adapt(st.b,'t-g');modal(WWReserved.html(A,B,r.position,r.skipPrice,'quick-battles.html'));if(window.WWCelebrate)WWCelebrate('bubbles');WWReserved.start($('dbody'),{previewNote:'Prototype: the live app confirms the skip in your wallet.'})},function(){$('dstat').textContent='The reservation did not go through. Nothing was charged. Try again.'})}
-   else $('dstat').textContent='Prototype: the live app opens your Solana wallet to confirm.'}
+  else if(id==='pay')pay(b);
   else if(id==='prev'){st.page--;loadTracks();$('browse').scrollIntoView()}else if(id==='next'){st.page++;loadTracks();$('browse').scrollIntoView()}
  });
+ var paying=false;
+ function receipt(el,res){var a=el&&window.WWTx&&WWTx(res);if(a){a.style.cssText='display:inline-block;margin-left:8px;color:var(--blue-ink);text-decoration:underline';el.appendChild(a)}}
+ function row(s){return {audius_track_id:s.id,audius_user_id:s.userId,title:s.title,artist_handle:s.handle,artist_wallet:s.wallet,artwork_url:s.art,stream_url:s.link,duration_seconds:s.secs}}
+ function pay(b){
+  if(paying||b.disabled||!(st.g&&st.b))return;var kind=b.dataset.kind,g=st.g,bb=st.b,label=b.textContent;
+  if(kind==='bk'&&typeof W.breakdownCreate!=='function'){$('dstat').textContent='Preview: no payment is sent from this page.';return}
+  paying=true;b.disabled=true;$('dstat').textContent='Waiting for your wallet…';
+  var call=kind==='rs'?Promise.resolve().then(function(){return W.reserve(g,bb)}):Promise.resolve().then(function(){return W.breakdownCreate({a:row(g),b:row(bb)})});
+  call.then(function(r){paying=false;
+   if(kind==='bk'){if(!r||!r.requestId){$('dstat').textContent='The payment went through but no breakdown was created. Do not pay again. Contact us with your wallet address.';receipt($('dstat'),r);return}
+    var go='dj-wavy.html?id='+encodeURIComponent(r.requestId);location.href=window.WWRoute?WWRoute(go):go;return}
+   var A=adapt(g,'t-b'),B=adapt(bb,'t-g');modal(WWReserved.html(A,B,r.position,r.skipPrice,'quick-battles.html'));if(window.WWCelebrate)WWCelebrate('bubbles');
+   WWReserved.start($('dbody'),{live:!PREVIEW_RESERVE,item:r.queueItem,signature:r.signature,previewNote:'Preview. Nothing was sent.'})
+  },function(e){paying=false;var d=$('dstat');if(!d)return;d.textContent=(e&&e.userMessage)||'The reservation did not go through. Check your wallet before trying again.';receipt(d,e);
+   if(e&&e.paid){b.textContent='Payment sent';return}b.disabled=false;b.textContent=label});
+ }
+ document.addEventListener('ww-tx-status',function(e){var m=e.detail&&e.detail.message,d=$('dstat');if(paying&&m&&d)d.textContent=m});
+ function connectWallet(){Promise.resolve(W.connectWallet()).then(function(r){if(r&&r.address)document.dispatchEvent(new CustomEvent('ww-wallet',{detail:r}))}).catch(function(e){say((e&&e.userMessage)||'The wallet did not connect.')})}
+ function resync(b){b.disabled=true;Promise.resolve().then(function(){return W.resyncAudius()}).then(function(r){if(r&&r.message){say(r.message);loadTracks()}},function(e){say((e&&e.userMessage)||'Could not resync tracks right now. Please try again in a few minutes.')}).then(function(){b.disabled=false})}
  var deb;$('qt').addEventListener('input',function(e){var v=e.target.value;clearTimeout(deb);deb=setTimeout(function(){st.q=v;st.page=0;loadTracks()},250)});
  $('sort').addEventListener('change',function(e){st.sort=e.target.value;st.page=0;loadTracks()});
  $('dlg').addEventListener('click',function(e){if(e.target===this)this.close()});

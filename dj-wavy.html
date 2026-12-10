@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000"><title>DJ Wavy Breakdown | WaveWarZ</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script src="ww-shell.js"></script><link rel="icon" type="image/svg+xml" href="wavewarz-logo.svg?v=4"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>DJ Wavy Breakdown | WaveWarz</title>
 <meta name="description" content="A 1 on 1 with DJ Wavy. Pick two songs, and he scores both, picks a winner and tells you what to fix. Each artist you pick is paid.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="djwavy/nameplate.webp">
@@ -255,16 +255,17 @@ dialog.sh[open]{animation:sheet .4s var(--ease-out)}
  #printDoc tr{break-inside:avoid}
  #printDoc .pf{margin-top:16pt;padding-top:8pt;border-top:1px solid #ccd;font-size:8.5pt;color:#555}
 }
+.btn[hidden]{display:none}
 </style>
-<link rel="stylesheet" href="ww-base.css"><link rel="stylesheet" href="ww-v2.css?v=3"><script src="ww-v2.js?v=3" defer></script>
+<link rel="stylesheet" href="ww-base.css"><link rel="stylesheet" href="ww-v2.css?v=4"><script src="ww-v2.js?v=3" defer></script>
 </head>
 <body class="ww-flow">
 <div class="wid-top" aria-hidden="true"></div>
-<div class="nav-wrapper"><nav class="navbar" aria-label="Main"><a href="index.html" aria-label="WaveWarZ home"><img src="wavewarz-logo.svg?v=4" alt="WaveWarZ" class="nav-logo" width="114" height="50"></a><ul class="nav-links"><li><details class="cp-watch"><summary>Watch live<span class="cp-chev" aria-hidden="true"></span></summary><div class="cp-watch-menu"><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch on X</a><a href="https://kick.com/wavewarz" target="_blank" rel="noopener">Watch on Kick</a><a href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Watch on Twitch</a><p>No wallet needed to watch. YouTube is replays only; current livestreams are on X, Kick, and Twitch.</p></div></details></li><li><a href="index.html#tonight">Schedule</a></li><li><a href="index.html#how-it-works">How it works</a></li><li><a href="index.html#for-artists">For Artists</a></li><li><a href="quick-battles.html">Queue</a></li><li><a href="https://wavewarz.info">Statz</a></li></ul><div class="nav-actions"><button class="ww-btn solid" id="wallet" type="button">Connect wallet</button></div></nav></div>
+<div class="nav-wrapper"><nav class="navbar" aria-label="Main"><a href="index.html" aria-label="WaveWarz home"><img src="wavewarz-logo.svg?v=4" alt="WaveWarz" class="nav-logo" width="114" height="50"></a><ul class="nav-links"><li><details class="cp-watch"><summary>Watch live<span class="cp-chev" aria-hidden="true"></span></summary><div class="cp-watch-menu"><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch on X</a><a href="https://kick.com/wavewarz" target="_blank" rel="noopener">Watch on Kick</a><a href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Watch on Twitch</a><p>No wallet needed to watch. YouTube is replays only; current livestreams are on X, Kick, and Twitch.</p></div></details></li><li><a href="index.html#tonight">Schedule</a></li><li><a href="index.html#how-it-works">How it works</a></li><li><a href="index.html#for-artists">For Artists</a></li><li><a href="quick-battles.html">Queue</a></li><li><a href="https://wavewarz.info/leaderboards">Statz</a></li></ul><div class="nav-actions"><button class="ww-btn solid" id="wallet" type="button">Connect wallet</button></div></nav></div>
 
 <main class="page" id="main"></main>
 
-<div class="page"><footer class="ww-foot"><span>&copy; 2026 WaveWarZ. Live music battles on Solana.</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="quick-battles.html">Queue</a><a href="audius-connect.html">Connect your catalog</a><a href="https://wavewarz.info">Statz</a><a href="https://www.wavewarz.com/terms">Terms</a></nav></footer></div>
+<div class="page"><footer class="ww-foot"><span>&copy; 2026 WaveWarZ. Live music battles on Solana.</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="quick-battles.html">Queue</a><a href="audius-connect.html">Connect your catalog</a><a href="https://wavewarz.info/leaderboards">Statz</a><a href="https://www.wavewarz.com/terms">Terms</a><a href="https://www.wavewarz.com/docs">Docs</a></nav></footer></div>
 
 <dialog class="sh" id="shareDlg" aria-labelledby="shTitle">
  <button class="sh-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -345,12 +346,13 @@ function wireWavy(root,faces){
 }
 
 /* ---------- wallet button ---------- */
+document.addEventListener('ww-tx-status',function(e){var m=e.detail&&e.detail.message,b=document.getElementById('pay'),s=document.getElementById('status');if(m&&b&&b.disabled&&s){s.className='status';s.textContent=m;}});
 var me=null, walletBtn=document.getElementById('wallet');
-walletBtn.addEventListener('click',function(){connect();});
+walletBtn.addEventListener('click',function(){connect().catch(function(e){toast((e&&e.userMessage)||'The wallet did not connect.');});});
 function connect(){
  if(me)return Promise.resolve(me);
  if(typeof W.connectWallet!=='function'){toast('Preview: the wallet connects on wavewarz.com');return Promise.resolve(null);}
- return W.connectWallet().then(function(r){me=r&&r.address;if(me)walletBtn.textContent=me.slice(0,4)+'..'+me.slice(-4);return me;});
+ return Promise.resolve(W.connectWallet()).then(function(r){me=r&&r.address;if(me){walletBtn.textContent=me.slice(0,4)+'..'+me.slice(-4);document.dispatchEvent(new CustomEvent('ww-wallet',{detail:{address:me}}));}return me;});
 }
 
 /* =================================================================== create view */
@@ -429,7 +431,7 @@ function drawSplit(){
   '<span><b>0.005</b>'+(b?'@'+esc(b.artist_handle):'Artist of song 2')+'</span>'+
   '<span><b>0.005</b>WaveWarZ</span>';
  var n=document.getElementById('payNote');
- if(n)n.textContent=!(a&&b)?'Pick two songs to see who gets paid.':same?'Both songs are by @'+a.artist_handle+', so they receive 0.010 SOL. WaveWarZ receives 0.005 SOL.':'@'+a.artist_handle+' and @'+b.artist_handle+' each receive 0.005 SOL. WaveWarZ receives 0.005 SOL.';
+ if(n)n.textContent=!(a&&b)?'Pick two songs to see who gets paid.':same?'Both songs are by @'+a.artist_handle+', so they receive 0.010 SOL. WaveWarz receives 0.005 SOL.':'@'+a.artist_handle+' and @'+b.artist_handle+' each receive 0.005 SOL. WaveWarz receives 0.005 SOL.';
 }
 function pay(){
  var btn=document.getElementById('pay'),st=document.getElementById('status');
@@ -441,11 +443,12 @@ function pay(){
   window.WWCelebrate&&WWCelebrate('bubbles');
   setTimeout(function(){location.href='dj-wavy.html?id=sample&demo=cooking';},1400);return;
  }
- connect().then(function(addr){if(!addr)throw new Error('Connect a wallet to pay.');return W.breakdownCreate({a:pick.a,b:pick.b});})
- .then(function(r){if(!r||!r.requestId)throw new Error('The payment went through but no breakdown was created. Contact us with your wallet address.');
+ connect().then(function(addr){if(!addr)throw {userMessage:'Connect a wallet to pay.'};return W.breakdownCreate({a:pick.a,b:pick.b});})
+ .then(function(r){if(!r||!r.requestId)throw {userMessage:'The payment went through but no breakdown was created. Do not pay again. Contact us with your wallet address.',paid:true,signature:r&&r.signature};
   btn.textContent='Paid';window.WWCelebrate&&WWCelebrate('bubbles');
-  setTimeout(function(){location.href='dj-wavy.html?id='+encodeURIComponent(r.requestId);},1200);})
- .catch(function(e){btn.disabled=false;btn.textContent='Pay 0.015 SOL and get the breakdown';st.className='status err';st.textContent=(e&&e.message)||'The payment did not go through. Nothing was charged. Try again.';});
+  setTimeout(function(){var go='dj-wavy.html?id='+encodeURIComponent(r.requestId);location.href=window.WWRoute?WWRoute(go):go;},1200);})
+ .catch(function(e){btn.disabled=!!(e&&e.paid);btn.textContent=e&&e.paid?'Payment sent':'Pay 0.015 SOL and get the breakdown';st.className='status err';st.textContent=(e&&e.userMessage)||'The payment did not go through. Check your wallet before trying again.';
+  var a=window.WWTx&&WWTx(e);if(a){a.style.cssText='margin-left:8px;text-decoration:underline';st.appendChild(a);}});
 }
 
 /* =================================================================== breakdown view */

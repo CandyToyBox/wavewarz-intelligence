@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000"><title>Connect your Audius catalog | WaveWarZ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<!doctype html><html><head><meta charset="utf-8"><script src="ww-shell.js"></script><meta name="description" content="Connect your Audius profile so your songs can enter Quick BattleZ on WaveWarz."><link rel="icon" type="image/svg+xml" href="wavewarz-logo.svg?v=4"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>Connect your Audius catalog | WaveWarz</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 :root{--bg:#0d1321;--bg-raised:#111a2e;--stage:#020202;--line:#daecfd24;--ink:#daecfd;--ink-muted:#989898;--green:#95fe7c;--green-ink:#95fe7c;--on-green:#0d1321;--blue:#7ec1fb;--blue-ink:#7ec1fb;--on-blue:#0d1321;--wave-white:#eef6f2;--wave-aqua:#5fd3c1;--wave-lime:#c4d457;--wave-sodium:#e5c25a;--wave-oxide:#842f22;--danger:#ff8a7a;--focus:#95fe7c;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:72px;--space-9:120px;--radius-sm:4px;--radius-md:10px;--radius-lg:18px;--radius-xl:32px;--radius-pill:999px;--glow-green:0 0 24px #95fe7c40;--glow-blue:0 0 24px #7ec1fb40;--lift:0 12px 32px #00000066;--dur-fast:140ms;--dur-base:240ms;--dur-slow:480ms;--dur-wave:4000ms;--ease-out:cubic-bezier(0.22, 1, 0.36, 1);--ease-in-out:cubic-bezier(0.65, 0, 0.35, 1);--font-display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;--font-sans:"Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;--font-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;}
 
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -50,8 +50,8 @@
 .ring .time{font:600 22px/1 var(--font-mono);letter-spacing:.04em;font-variant-numeric:tabular-nums;text-align:center}
 .ring .time small{display:block;margin-top:4px;font:400 9.5px var(--font-mono);letter-spacing:.16em;color:var(--ink-muted)}
 .vs{font:600 15px var(--font-display);letter-spacing:.35em;color:var(--ink-muted);padding-left:.35em}
-.split{width:100%;display:grid;gap:var(--space-2)}.split .pc{display:flex;justify-content:space-between;font:700 14px var(--font-mono)}.pc .a{color:var(--green-ink)}.pc .c{color:var(--blue-ink)}
-.bar{height:12px;border-radius:var(--radius-pill);display:flex;overflow:hidden;background:var(--blue)}.bar i{display:block;background:var(--green);width:56%}
+.split{width:100%;display:grid;gap:var(--space-2)}.split .pc{display:flex;justify-content:space-between;font:700 14px var(--font-mono)}.pc .a{color:var(--blue-ink)}.pc .c{color:var(--green-ink)}
+.bar{height:12px;border-radius:var(--radius-pill);display:flex;overflow:hidden;background:var(--green)}.bar i{display:block;background:var(--blue);width:56%}
 .rounds{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:center}
 .rnd{font:500 12px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--ink-muted);border-radius:var(--radius-pill);padding:7px 14px;background:transparent}.rnd.on{color:var(--green-ink);border-color:var(--green-ink)}
 .dfoot{border-top:1px solid var(--line);padding-top:var(--space-4);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);justify-content:space-between;font:400 12px var(--font-mono);letter-spacing:.04em;color:var(--ink-muted)}
@@ -275,6 +275,16 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
 @media(prefers-reduced-motion:reduce){.wid-page .wv,.wid-page .st,.wid-page .bn{translate:none}.wid-page .pr{animation:prfade .6s both}@keyframes prfade{0%{transform:scale(.25);opacity:.8}100%{transform:scale(.25);opacity:0}}}
 @media(prefers-reduced-motion:reduce){.wid-page video{display:none}.wid-page .still{display:block}}
 
+/* Side colours (Candy, 2026-11-25): side A (first pick, left) is wave blue, side B (second pick, right) is action green. */
+.l .np{color:var(--blue-ink)}.r .np{color:var(--green-ink)}
+.l .eq i{background:var(--blue);box-shadow:0 0 12px rgba(126,193,251,.6)}.r .eq i{background:var(--green);box-shadow:0 0 12px rgba(149,254,124,.6)}
+.slot.picking .art{box-shadow:var(--glow-blue)}.slot.b.picking .art{box-shadow:var(--glow-green)}
+.slot .plus{color:var(--blue-ink)}.slot.b .plus{color:var(--green-ink)}
+.cs.g.ready{border-color:rgba(126,193,251,.5);background:rgba(126,193,251,.06)}.cs.b.ready{border-color:rgba(149,254,124,.5);background:rgba(149,254,124,.06)}
+.cs.g.picking{border-color:var(--blue)}.cs.b.picking{border-color:var(--green)}
+.cs.g .sd,.rv .g .sd,.lm-s.g .sd{color:var(--blue-ink)}.cs.b .sd,.rv .b .sd,.lm-s.b .sd{color:var(--green-ink)}
+.cs.g.emptyc .pl{color:var(--blue-ink);border-color:var(--blue-ink)}.cs.b.emptyc .pl{color:var(--green-ink);border-color:var(--green-ink)}
+
 /* ---- artist Audius flow (this page only) ---- */
 .scroller{padding-bottom:var(--space-8)}
 .ac{position:relative;margin-top:var(--space-5);border:1px solid var(--line);border-radius:var(--radius-xl);background:radial-gradient(60% 70% at 0% 0%,rgba(149,254,124,.09),transparent 70%),radial-gradient(60% 70% at 100% 0%,rgba(126,193,251,.09),transparent 70%),var(--stage);padding:var(--space-5);overflow:hidden}
@@ -306,6 +316,9 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
 .ac-ck{display:grid;grid-template-columns:22px 1fr;gap:var(--space-3);align-items:start;margin-top:var(--space-4);font-size:14px;line-height:1.5;cursor:pointer}
 .ac-ck input{width:20px;height:20px;margin:1px 0 0;accent-color:#95fe7c}
 .ac-err{margin:var(--space-3) 0 0;color:var(--danger);font-size:14px}.ac-err:empty{display:none}
+.ac-rm{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end}
+.ac-rm p{margin:0;font-size:13px;color:var(--ink-muted);width:100%;text-align:right}
+.ac-rm .ac-btn{height:36px;width:auto;padding:0 14px;font-size:13px}
 .ac-who{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);align-items:center;margin:0 0 var(--space-4);font:500 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
 .ac-who b{color:var(--green-ink);font-weight:500}
 .ac-cat{margin-top:var(--space-6)}
@@ -318,16 +331,16 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
 @media(max-width:820px){.ac-step{grid-template-columns:1fr}.ac-art{display:none}.ac-rail li span{display:none}.ac-btn{width:100%}}
 @media(max-width:760px){.ac-cat .song{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"c m a" "w w w"}}
 @media(prefers-reduced-motion:reduce){.ac-step{animation:none}}
-</style><link rel="stylesheet" href="ww-base.css"><link rel=\"stylesheet\" href=\"ww-v2.css?v=3\"><script src=\"ww-v2.js?v=3\" defer></script>
+</style><link rel="stylesheet" href="ww-base.css"><link rel=\"stylesheet\" href=\"ww-v2.css?v=4\"><script src=\"ww-v2.js?v=3\" defer></script>
 </head><body class="ww-flow">
-<div class="nav-wrapper"><nav class="navbar" aria-label="Main"><a href="index.html" aria-label="WaveWarZ home"><img src="wavewarz-logo.svg?v=4" alt="WaveWarZ" class="nav-logo" width="114" height="50"></a><ul class="nav-links"><li><details class="cp-watch"><summary class="">Watch live<span class="cp-chev" aria-hidden="true"></span></summary><div class="cp-watch-menu"><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch on X</a><a href="https://kick.com/wavewarz" target="_blank" rel="noopener">Watch on Kick</a><a href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Watch on Twitch</a><p>No wallet needed to watch. YouTube is replays only; current livestreams are on X, Kick, and Twitch.</p></div></details></li><li><a href="index.html#tonight">Schedule</a></li><li><a href="index.html#how-it-works">How it works</a></li><li><a href="index.html#for-artists">For Artists</a></li><li><a href="quick-battles.html">Queue</a></li><li><a href="https://wavewarz.info">Statz</a></li><li><a href="https://merch.wavewarz.info" target="_blank" rel="noopener">Merch</a></li></ul><div class="nav-actions"><button class="ww-btn solid" id="wallet" type="button">Connect wallet</button></div></nav></div>
+<div class="nav-wrapper"><nav class="navbar" aria-label="Main"><a href="index.html" aria-label="WaveWarz home"><img src="wavewarz-logo.svg?v=4" alt="WaveWarz" class="nav-logo" width="114" height="50"></a><ul class="nav-links"><li><details class="cp-watch"><summary class="">Watch live<span class="cp-chev" aria-hidden="true"></span></summary><div class="cp-watch-menu"><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch on X</a><a href="https://kick.com/wavewarz" target="_blank" rel="noopener">Watch on Kick</a><a href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Watch on Twitch</a><p>No wallet needed to watch. YouTube is replays only; current livestreams are on X, Kick, and Twitch.</p></div></details></li><li><a href="index.html#tonight">Schedule</a></li><li><a href="index.html#how-it-works">How it works</a></li><li><a href="index.html#for-artists">For Artists</a></li><li><a href="quick-battles.html">Queue</a></li><li><a href="https://wavewarz.info/leaderboards">Statz</a></li><li><a href="https://merch.wavewarz.info" target="_blank" rel="noopener">Merch</a></li></ul><div class="nav-actions"><button class="ww-btn solid" id="wallet" type="button">Connect wallet</button></div></nav></div>
 <div class="wid-page" aria-hidden="true"><video class="wv" autoplay muted loop playsinline preload="metadata" poster="wave-id/wave-id-ice.jpeg"><source src="wave-id/wave-id-loop-ice.mp4" type="video/mp4"></video><video class="wv w2" autoplay muted loop playsinline preload="metadata"><source src="wave-id/wave-id-loop-ice.mp4" type="video/mp4"></video><img class="st ic" src="wave-id/wave-id-ice.jpeg" alt=""><img class="st gl" src="wave-id/wave-id-green.jpeg" alt=""><img class="st ar" src="wave-id/wave-id-aqua.jpeg" alt=""><img class="wv still" src="wave-id/wave-id-ice.jpeg" alt=""><div class="gl2"></div><i class="bn n1"></i><i class="bn hot n2"></i><i class="bn n3"></i><i class="bn n4"></i></div>
 
 <div class="scroller" id="scroller"><div class="page ww-under-nav">
 
 <div class="eyebrow"><i></i><span class="label">For artists on Audius</span></div>
 <h1>Get your catalog <em>battle-ready.</em></h1>
-<p class="sub">Connect once. Every public song on your Audius profile can enter Quick BattleZ.</p>
+<p class="sub">Connect once. Every public song on your Audius profile can enter Quick Battlez.</p>
 
 <section class="ac" aria-label="Connect your Audius catalog">
  <ol class="ac-rail" id="rail" aria-label="Steps">
@@ -336,9 +349,9 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
  <div id="step" aria-live="polite"></div>
 </section>
 
-<section class="ac-cat" id="cat" hidden aria-label="Your catalog on WaveWarZ"></section>
+<section class="ac-cat" id="cat" hidden aria-label="Your catalog on WaveWarz"></section>
 
-<footer class="ww-foot"><span>&copy; 2026 WaveWarZ. Live music battles on Solana.</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="quick-battles.html">Queue</a><a href="https://wavewarz.info">Statz</a><a href="https://claim.wavewarz.info" target="_blank" rel="noopener">Claim</a><a href="https://www.wavewarz.com/terms">Terms</a></nav></footer>
+<footer class="ww-foot"><span>&copy; 2026 WaveWarZ. Live music battles on Solana.</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="quick-battles.html">Queue</a><a href="https://wavewarz.info/leaderboards">Statz</a><a href="https://claim.wavewarz.info" target="_blank" rel="noopener">Claim</a><a href="https://www.wavewarz.com/terms">Terms</a><a href="https://www.wavewarz.com/docs">Docs</a></nav></footer>
 </div></div>
 <div id="toast" role="status" hidden style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--bg-raised);border:1px solid var(--line);border-radius:var(--radius-pill);padding:12px 20px;font-size:14px;box-shadow:var(--lift);max-width:calc(100vw - 32px)"></div>
 <script>
@@ -348,12 +361,14 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
      WW.connectAudius({ address })      -> { handle }            (Audius sign-in, then link the profile to this wallet)
      WW.getMyCatalog({ address })       -> { linked, handle, tracks: [{ audius_track_id, title, duration_seconds, artwork_url, genre }] }
      WW.resyncCatalog({ address })      -> same shape as getMyCatalog
+     WW.removeTrack({ address, trackId })  takes one song out of the WaveWarZ catalog
+   ?mine=1 (the header's My Catalog link) opens the connected wallet's catalog directly.
    Without them the page runs as a preview on sample songs and says so. ?step=1..4 and ?state=empty|unlinked open a state for review. */
 (function(){
  'use strict';
  var $=function(i){return document.getElementById(i)},W=window.WW=window.WW||{},qs=new URLSearchParams(location.search);
  var live={wallet:typeof W.connectWallet==='function',audius:typeof W.connectAudius==='function',cat:typeof W.getMyCatalog==='function',sync:typeof W.resyncCatalog==='function'};
- var st={step:1,address:'',agreed:false,handle:'',tracks:null,linked:false,busy:false,err:''};
+ var st={step:1,address:'',agreed:false,handle:'',tracks:null,linked:false,busy:false,err:'',confirm:'',removing:'',rmErr:''};
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
  function short(a){return a?a.slice(0,4)+'…'+a.slice(-4):''}
  function fmt(s){s=Math.round(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
@@ -369,50 +384,76 @@ select.in{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:poin
  var preview=!(live.wallet&&live.audius&&live.cat);
  function art(a,b){return '<div class="ac-art" aria-hidden="true"><img src="wave-id/wave-id-'+a+'.jpeg" alt="">'+b+'</div>'}
  function call(c,k,v){return '<div class="ac-call '+c+'">'+k+'<b>'+v+'</b></div>'}
- var TERMS='<p>By connecting my Audius profile, I represent and warrant that I am the rights holder (or have obtained all necessary rights, licenses, and permissions) for the music and content in my Audius catalog. I grant WaveWarZ a non-exclusive, worldwide, royalty-free license to use, display, transmit, and publicly perform this content in connection with WaveWarZ products and services, including but not limited to music battles and promotional materials.</p><p>I understand and agree that WaveWarZ does not verify my rights to this content and is not responsible or liable for any claims arising from my use of third-party content without proper authorization. I accept full responsibility and liability for any such claims, damages, or disputes.</p>';
+ var TERMS='<p>By connecting my Audius profile, I represent and warrant that I am the rights holder (or have obtained all necessary rights, licenses, and permissions) for the music and content in my Audius catalog. I grant WaveWarz a non-exclusive, worldwide, royalty-free license to use, display, transmit, and publicly perform this content in connection with WaveWarz products and services, including but not limited to music battles and promotional materials.</p><p>I understand and agree that WaveWarz does not verify my rights to this content and is not responsible or liable for any claims arising from my use of third-party content without proper authorization. I accept full responsibility and liability for any such claims, damages, or disputes.</p>';
  function view(){
   var s=st.step,h='';
   if(s===1)h='<div><span class="label">Step 1 of 4</span><h2>Connect your wallet.</h2><p>Use the Solana wallet you want your artist payouts sent to. If your Audius profile already has a wallet, use that one.</p><p class="fine">Any Solana wallet works. Connecting is free and never moves funds.</p><div class="ac-acts"><button class="ac-btn" id="a1" type="button">Connect wallet</button></div><p class="ac-err" id="err"></p></div>'+art('green',call('a','Payouts','Sent to this wallet')+call('b','Cost','Free'));
-  if(s===2)h='<div><span class="label">Step 2 of 4</span><h2>Confirm the music is yours.</h2><div class="ac-terms" tabindex="0" aria-label="Rights terms">'+TERMS+'</div><label class="ac-ck"><input type="checkbox" id="agree"'+(st.agreed?' checked':'')+'><span>I have read and agree to these terms, and I confirm I have the rights to connect this music to WaveWarZ.</span></label><div class="ac-acts"><button class="ac-btn" id="a2" type="button"'+(st.agreed?'':' disabled')+'>Continue</button><button class="ac-back" id="back" type="button">Back</button></div></div>'+art('ice',call('a','You keep','Your rights')+call('b','License','Non-exclusive'));
-  if(s===3)h='<div><span class="label">Step 3 of 4</span><h2>Connect Audius.</h2><p>Sign in on Audius and you come straight back here. WaveWarZ reads your public profile and songs. It cannot post, upload or change anything.</p><p class="fine">Songs must be public and playable on Audius. Paywalled and follower-only songs are skipped.</p><div class="ac-acts"><button class="ac-btn" id="a3" type="button">Connect Audius</button><button class="ac-back" id="back" type="button">Back</button></div><p class="ac-err" id="err"></p></div>'+art('aqua',call('a','Access','Read only')+call('b','Songs','Public ones'));
+  if(s===2)h='<div><span class="label">Step 2 of 4</span><h2>Confirm the music is yours.</h2><div class="ac-terms" tabindex="0" aria-label="Rights terms">'+TERMS+'</div><label class="ac-ck"><input type="checkbox" id="agree"'+(st.agreed?' checked':'')+'><span>I have read and agree to these terms, and I confirm I have the rights to connect this music to WaveWarz.</span></label><div class="ac-acts"><button class="ac-btn" id="a2" type="button"'+(st.agreed?'':' disabled')+'>Continue</button><button class="ac-back" id="back" type="button">Back</button></div></div>'+art('ice',call('a','You keep','Your rights')+call('b','License','Non-exclusive'));
+  if(s===3)h='<div><span class="label">Step 3 of 4</span><h2>Connect Audius.</h2><p>Sign in on Audius and you come straight back here. WaveWarz reads your public profile and songs. It cannot post, upload or change anything.</p><p class="fine">Songs must be public and playable on Audius. Paywalled and follower-only songs are skipped.</p><div class="ac-acts"><button class="ac-btn" id="a3" type="button">Connect Audius</button><button class="ac-back" id="back" type="button">Back</button></div><p class="ac-err" id="err"></p></div>'+art('aqua',call('a','Access','Read only')+call('b','Songs','Public ones'));
   if(s===4){
    var n=(st.tracks||[]).length;
    if(!st.linked)h='<div><span class="label">Step 4 of 4</span><h2>This wallet is not linked to Audius yet.</h2><p>Connect Audius with this wallet and your songs show up here. If you used a different wallet before, switch to that one.</p><div class="ac-acts"><button class="ac-btn" id="relink" type="button">Connect Audius</button><button class="ac-back" id="restart" type="button">Use a different wallet</button></div></div>'+art('ice',call('a','Wallet',esc(short(st.address)))+call('b','Audius','Not linked'));
-   else h='<div><span class="label">Step 4 of 4</span><h2>'+(n?'Your catalog is battle-ready.':'You are connected.')+'</h2><p>'+(n?n+' '+(n===1?'song is':'songs are')+' in the WaveWarZ catalog. Anyone can pick them for a Quick Battle, and you are paid on every trade.':'No public songs were found on your profile yet. Upload one on Audius, then resync.')+'</p><div class="ac-acts"><a class="ac-btn" href="audius-search.html">Create a Quick Battle</a><button class="ac-btn ghost" id="sync" type="button">Resync Audius songs</button></div><p class="fine" style="margin-top:var(--space-4)">Released something new? Resync and it appears here.</p></div>'+art('green',call('a','Audius','@'+esc(st.handle||'you'))+call('b','Songs',String(n)));
+   else h='<div><span class="label">Step 4 of 4</span><h2>'+(n?'Your catalog is battle-ready.':'You are connected.')+'</h2><p>'+(n?n+' '+(n===1?'song is':'songs are')+' in the WaveWarz catalog. Anyone can pick them for a Quick Battle, and you are paid on every trade.':'No public songs were found on your profile yet. Upload one on Audius, then resync.')+'</p><div class="ac-acts"><a class="ac-btn" href="audius-search.html">Create a Quick Battle</a><button class="ac-btn ghost" id="sync" type="button">Resync Audius songs</button></div><p class="fine" style="margin-top:var(--space-4)">Released something new? Resync and it appears here.</p></div>'+art('green',call('a','Audius','@'+esc(st.handle||'you'))+call('b','Songs',String(n)));
   }
   $('step').innerHTML='<div class="ac-step">'+h+'</div>';
   [].forEach.call($('rail').children,function(li,i){li.className=i+1<s?'done':i+1===s?'on':''});
   $('wallet').textContent=st.address?short(st.address):'Connect wallet';
   catalog();
  }
+ function rowActions(t){
+  var id=String(t.audius_track_id);
+  if(st.confirm!==id)return '<div class="ac-rm"><span class="ac-ok">Battle-ready</span><button class="ac-back" type="button" data-rm="'+esc(id)+'" aria-label="'+esc('Remove '+t.title+' from WaveWarz')+'">Remove</button></div>';
+  var busy=st.removing===id;
+  return '<div class="ac-rm"><p>'+esc(st.rmErr||'Remove this track from the WaveWarZ catalog?')+'</p><button class="ac-btn ghost" type="button" data-yes="'+esc(id)+'"'+(busy?' disabled':'')+'>'+(busy?'Removing…':'Yes, remove')+'</button><button class="ac-back" type="button" data-no="1"'+(busy?' disabled':'')+'>Cancel</button></div>';
+ }
+ function remove(id){
+  if(st.removing)return;st.removing=id;st.rmErr='';catalog();
+  var has=typeof W.removeTrack==='function';
+  Promise.resolve().then(function(){return has?W.removeTrack({address:st.address,trackId:id}):wait(500)}).then(function(){
+   st.tracks=(st.tracks||[]).filter(function(t){return String(t.audius_track_id)!==id});st.removing='';st.confirm='';view();say(has?'Track removed from the catalog.':'Preview. Nothing was removed.')
+  },function(e){st.removing='';st.rmErr=(e&&e.userMessage)||'Unexpected error removing track. Please try again.';catalog()});
+ }
  function catalog(){
   var c=$('cat'),L=st.tracks||[];
   if(st.step!==4||!st.linked){c.hidden=true;return}
   c.hidden=false;
   c.innerHTML='<div class="ac-who"><span>Wallet <b>'+esc(short(st.address))+'</b></span><span>Audius <b>@'+esc(st.handle||'')+'</b></span>'+(preview?'<span>Preview on sample songs</span>':'')+'</div><h2>My catalog</h2><p class="sub">The songs from your Audius profile that can enter battles.</p>'+
-   (L.length?L.map(function(t){return '<div class="song"><div class="cover">'+(t.artwork_url?'<img class="cvimg" src="'+esc(t.artwork_url)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="meta"><div class="title" title="'+esc(t.title)+'">'+esc(t.title)+'</div><div class="artist">@'+esc(t.artist_handle||st.handle)+'</div>'+(t.genre?'<div class="mline"><span class="tg">'+esc(t.genre)+'</span></div>':'')+'</div><div class="wf"><span class="dur">'+fmt(t.duration_seconds)+'</span></div><div class="addwrap"><span class="ac-ok">Battle-ready</span></div></div>'}).join('')
+   (L.length?L.map(function(t){return '<div class="song"><div class="cover">'+(t.artwork_url?'<img class="cvimg" src="'+esc(t.artwork_url)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="meta"><div class="title" title="'+esc(t.title)+'">'+esc(t.title)+'</div><div class="artist">@'+esc(t.artist_handle||st.handle)+'</div>'+(t.genre?'<div class="mline"><span class="tg">'+esc(t.genre)+'</span></div>':'')+'</div><div class="wf"><span class="dur">'+fmt(t.duration_seconds)+'</span></div><div class="addwrap">'+rowActions(t)+'</div></div>'}).join('')
     :'<div class="ac-emp"><b>No public songs yet.</b>Upload a song on Audius and make it public, then press Resync.</div>');
  }
  function go(n){st.step=n;st.err='';view();var h=document.querySelector('.ac-step h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
- function fail(m){var e=$('err');if(e)e.textContent=m}
+ function fail(m){var e=$('err');if(e)e.textContent=m;else say(m)}
  function run(btn,label,p,ok){if(st.busy)return;st.busy=true;var old=btn.textContent;btn.disabled=true;btn.textContent=label;
   Promise.resolve().then(p).then(ok).catch(function(e){btn.disabled=false;btn.textContent=old;fail((e&&e.userMessage)||'That did not go through. Try again.')}).then(function(){st.busy=false})}
  function loadCat(r){st.linked=!!r.linked;st.handle=r.handle||st.handle;st.tracks=r.tracks||[];go(4)}
  document.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
-  if(t.id==='a1'||t.id==='wallet'){if(st.address&&t.id==='wallet')return;run(t,'Waiting for your wallet…',api.wallet,function(r){st.address=r.address;
+  if(t.dataset.rm){st.confirm=t.dataset.rm;st.rmErr='';catalog();var y=document.querySelector('[data-yes]');if(y)y.focus();return}
+  if(t.dataset.no){var was=st.confirm;st.confirm='';st.rmErr='';catalog();var again=document.querySelector('[data-rm="'+was+'"]');if(again)again.focus();return}
+  if(t.dataset.yes){remove(t.dataset.yes);return}
+  if(t.id==='a1'||t.id==='wallet'){if(st.address&&t.id==='wallet')return;run(t,'Waiting for your wallet…',api.wallet,function(r){st.address=r.address;document.dispatchEvent(new CustomEvent('ww-wallet',{detail:r}));
     /* a wallet that is already linked goes straight to its catalog */
     return Promise.resolve(live.cat?api.cat():{linked:false}).then(function(c){if(c&&c.linked)loadCat(c);else go(2)})})}
   else if(t.id==='a2'){if(st.agreed)go(3)}
   else if(t.id==='back'){go(st.step-1)}
-  else if(t.id==='a3'||t.id==='relink'){run(t,'Opening Audius…',api.audius,function(r){st.handle=(r&&r.handle)||st.handle;return api.cat().then(function(c){if(!live.audius&&qs.get('state')!=='unlinked')c.linked=true;loadCat(c)})})}
+  else if(t.id==='a3'||t.id==='relink'){run(t,'Opening Audius…',api.audius,function(r){st.handle=(r&&r.handle)||st.handle;return api.cat().then(function(c){if(!live.audius&&qs.get('state')!=='unlinked')c.linked=true;loadCat(c);if(live.audius)say('Audius profile connected successfully.')},
+    /* linked, but the songs did not come back: say so instead of looking like the sign-in failed */
+    function(){loadCat({linked:true,tracks:[]});say('Your profile is connected, but we could not sync tracks automatically. You can try resyncing from the Audius search page.')})})}
   else if(t.id==='restart'){st.address='';st.tracks=null;st.linked=false;go(1)}
   else if(t.id==='sync'){run(t,'Resyncing…',api.sync,function(r){st.linked=!!r.linked;st.handle=r.handle||st.handle;st.tracks=r.tracks||[];view();say('Catalog updated. '+st.tracks.length+' '+(st.tracks.length===1?'song':'songs')+'.')})}
  });
  document.addEventListener('change',function(e){if(e.target.id==='agree'){st.agreed=e.target.checked;$('a2').disabled=!st.agreed}});
+ /* My Catalog from the header: go straight to the songs when a wallet is already connected */
+ function mine(address){st.address=address;st.agreed=true;api.cat().then(function(c){if(!live.cat&&qs.get('state')!=='unlinked')c.linked=true;if(c.linked){loadCat(c);$('cat').scrollIntoView({block:'start'})}else go(2)},function(e){go(1);fail((e&&e.userMessage)||'Your catalog did not load. Try again.')})}
+ if(qs.get('mine')){
+  var known=typeof W.walletAddress==='function'?W.walletAddress():'';
+  if(!known&&!live.cat&&!window.WW_PRODUCTION)known='Prev1ewWa11etAddre55xxxxxxxxxxxxxxxxxxxxxxxx';
+  if(known)mine(known);
+  document.addEventListener('ww-wallet',function(e){if(!st.address&&e.detail&&e.detail.address)mine(e.detail.address)});
+ }
  /* review states */
- var want=+qs.get('step');
+ var want=qs.get('mine')?0:+qs.get('step');
  if(want>=2&&want<=4){st.address='Prev1ewWa11etAddre55xxxxxxxxxxxxxxxxxxxxxxxx';st.agreed=want>2;if(want===4){api.cat().then(function(c){if(qs.get('state')!=='unlinked')c.linked=true;loadCat(c)});}else go(want)}
- else view();
+ else if(!(qs.get('mine')&&st.address))view();
 })();
 </script>
 </body></html>

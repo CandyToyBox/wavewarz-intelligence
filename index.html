@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8" /><script src="ww-shell.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <title>v2 · WaveWarz Music Battles | Watch Live. Artists Get Paid.</title>
-  <meta name="description" content="Watch live music battles, back the song that moves you, and send real support to artists — win or lose. Traders can play the live market while the timer runs." />
+  <title>WaveWarz Music Battles | Watch Live. Artists Get Paid.</title>
+  <meta name="description" content="Watch live music battles, support the song that moves you, and send real support to artists — win or lose. Traders can play the live market while the timer runs." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="WaveWarz | Live music battles where artists get paid" />
   <meta property="og:description" content="Two songs go head to head. The audience decides who wins. Artists earn from every trade, and the losing artist still gets paid." />
@@ -2287,7 +2287,7 @@
 
 <style id="copy-rewrite">
 /* ---- Homepage copy rewrite (Nov 11 copy document): header chooser, Tonight, steps, audience sections,
-        community + past BattleZ, FAQ, alerts and footer. Reuses the tokens and components above. ---- */
+        community + past Battlez, FAQ, alerts and footer. Reuses the tokens and components above. ---- */
 .cp-sec{max-width:1240px;margin:0 auto;padding:92px 24px;position:relative;z-index:5}
 .cp-head{margin-bottom:34px}
 .cp-head .section-title{margin-bottom:12px}
@@ -2852,7 +2852,7 @@ html{background:#020203}body{background:transparent!important}
 @keyframes v2spin{to{rotate:360deg}}
 .ld-art .v2aura{position:absolute;inset:-26%;z-index:0;border-radius:50%;overflow:hidden;mix-blend-mode:screen;opacity:.45;pointer-events:none;transition:opacity .6s}
 .ld-art .v2aura img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent);filter:brightness(1.6) contrast(1.2);animation:v2spin 90s linear infinite}
-.ld-col.r .ld-art .v2aura img{filter:hue-rotate(28deg) saturate(1.25) brightness(1.7) contrast(1.2);animation-direction:reverse}
+.ld-col.l .ld-art .v2aura img{filter:hue-rotate(28deg) saturate(1.25) brightness(1.7) contrast(1.2);animation-direction:reverse}
 .ld-stage[data-playing="l"] .ld-col.l .v2aura,.ld-stage[data-playing="r"] .ld-col.r .v2aura{opacity:.85}
 .ld-pill,.ld-play{z-index:3!important}
 /* equalizer: a column of bars on the outer side, pulsing only on the side that is playing */
@@ -2952,6 +2952,25 @@ html{background:#020203}body{background:transparent!important}
 .ld{padding-top:64px!important}
 
 </style>
+<style id="brand-align-2026-11-26">
+/* ===== Brand alignment 2026-11-26: light comes only from Wave IDs, the background strands and the live dot. Delete this block to undo. ===== */
+.ld-eq i, .eq i, .is-speaking .speak i { box-shadow: none !important; }
+.ld-act.fill-g:hover, .ld-act.fill-b:hover, .lm-go:hover { box-shadow: none !important; filter: brightness(1.08); }
+.ld-col.l .ld-art, .ld-col.r .ld-art { box-shadow: 0 24px 48px rgba(0,0,0,.6) !important; }
+.ld-ring { box-shadow: 0 14px 34px rgba(0,0,0,.65) !important; }
+.eyebrow::before, .brand .mark { box-shadow: none !important; }
+.navbar, body.ww-flow .navbar { box-shadow: 0 20px 50px rgba(0,0,0,.8) !important; }
+.nav-logo, .qb-dial-svg { filter: none !important; }
+.ride-sprite { filter: drop-shadow(0 12px 18px rgba(0,0,0,.6)) !important; }
+#deck.deck, .lm-frame { background: #020202 !important; }
+/* stats strip: bare numbers, no dividers, SOL in fine print, one quiet SOL price line */
+.st-row > div + div::before { display: none !important; }
+.st-f { margin-top: 4px; font: 400 12px/1.4 'Outfit', sans-serif; color: #989898; }
+.st-price { text-align: center; font: 500 12px/1.3 'JetBrains Mono', monospace; letter-spacing: .08em; color: #989898; }
+#statsStrip { gap: 10px; }
+:root { --strip-h: 170px; }
+@media (max-width: 600px) { :root { --strip-h: 250px; } }
+</style>
 </head>
 
 <body class="intro-playing">
@@ -2976,7 +2995,7 @@ html{background:#020203}body{background:transparent!important}
         <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#for-artists">For Artists</a></li>
         <li><a href="quick-battles.html">Queue</a></li>
-        <li><a href="https://wavewarz.info">Statz</a></li>
+        <li><a href="https://wavewarz.info/leaderboards">Statz</a></li>
         <li><a href="https://merch.wavewarz.info" target="_blank" rel="noopener">Merch</a></li>
       </ul>
 
@@ -3081,11 +3100,12 @@ html{background:#020203}body{background:transparent!important}
 
   <section id="statsStrip" aria-label="WaveWarz by the numbers">
     <div class="st-row">
-      <div><div class="st-n" id="stVol">&mdash;</div><div class="st-l">Trading volume</div></div>
-      <div><div class="st-n" id="stPaid">&mdash;</div><div class="st-l">Paid to artists</div></div>
-      <div><div class="st-n" id="stSpot">&mdash;</div><div class="st-l">Spotify streams to match</div></div>
+      <div><div class="st-n" id="stVol">&mdash;</div><div class="st-l">Trading volume</div><div class="st-f" id="stVolSol"></div></div>
+      <div><div class="st-n" id="stPaid">&mdash;</div><div class="st-l">Paid to artists</div><div class="st-f" id="stPaidSol"></div></div>
+      <div><div class="st-n" id="stSpot">&mdash;</div><div class="st-l">Spotify streams to match</div><div class="st-f">Estimate at about $0.003 per stream</div></div>
       <div><div class="st-n" id="stTot">&mdash;</div><div class="st-l">Battles onchain</div></div>
     </div>
+    <div class="st-price" id="stPrice"></div>
   </section>
   </div>
 
@@ -3229,7 +3249,7 @@ html{background:#020203}body{background:transparent!important}
         <div class="qp-bezel">
           <div class="qp-screen" id="qpScreen">
             <div class="qp-top"><span class="qp-st"><i></i>Launch station</span><span id="qbCount">&nbsp;</span></div>
-            <aside class="qp-act" aria-label="Quick BattleZ actions">
+            <aside class="qp-act" aria-label="Quick Battlez actions">
               <a class="qp-add" href="audius-search.html"><span class="qp-add-v" aria-hidden="true"><i></i><i></i><em>+</em></span><b>Add a battle</b><small>0.005 SOL &middot; joins the back of the queue</small><span class="qp-add-cta">Pick 2 songs</span></a>
               <a class="qp-all" href="quick-battles.html">See the whole queue &rarr;</a>
             </aside>
@@ -3238,7 +3258,7 @@ html{background:#020203}body{background:transparent!important}
               <div class="qp-frame" aria-hidden="true"></div>
               <button class="qp-go" id="qpGo" type="button"><b>Launch this battle</b><small>0.007 SOL &middot; starts right now</small></button>
               <div class="qp-head"><span class="qp-num" id="qpNum">#1</span><span class="qp-tag" id="qpLabel"></span></div>
-              <div class="qp-track" id="qpTrack" role="listbox" aria-label="Quick BattleZ queue" tabindex="0"></div>
+              <div class="qp-track" id="qpTrack" role="listbox" aria-label="Quick Battlez queue" tabindex="0"></div>
               <div class="qp-info qp-vary" id="qpStage">
                 <div class="qp-co a" id="qpCa"></div>
                 <div class="qp-co b" id="qpCb"></div>
@@ -3278,13 +3298,13 @@ html{background:#020203}body{background:transparent!important}
   <div class="kinetic-ribbon">
     <div class="marquee-track">
       <div class="marquee-item"><span style="color:var(--brand-green);">●</span> LIVE MUSIC BATTLES, EVERY HOUR OF EVERY DAY</div>
-      <div class="marquee-item"><span style="color:var(--wid-amber);">★</span> ARTISTS GET 1% OF EVERY TRADE ON THEIR SIDE</div>
-      <div class="marquee-item"><span style="color:var(--brand-blue);">●</span> SUNDAY FEATURED BATTLEZ</div>
+      <div class="marquee-item"><span style="color:var(--wid-amber);">●</span> ARTISTS GET 1% OF EVERY TRADE ON THEIR SIDE</div>
+      <div class="marquee-item"><span style="color:var(--brand-blue);">●</span> SUNDAY MAIN EVENTS</div>
       <div class="marquee-item"><span style="color:var(--brand-green);">●</span> SKIP THE LINE: <span class="rb-skip">0.02 SOL</span></div>
       <div class="marquee-item"><span style="color:var(--wid-aqua);">●</span> THE AUDIENCE DECIDES WHO WINS</div>
       <div class="marquee-item" aria-hidden="true"><span style="color:var(--brand-green);">●</span> LIVE MUSIC BATTLES, EVERY HOUR OF EVERY DAY</div>
-      <div class="marquee-item" aria-hidden="true"><span style="color:var(--wid-amber);">★</span> ARTISTS GET 1% OF EVERY TRADE ON THEIR SIDE</div>
-      <div class="marquee-item" aria-hidden="true"><span style="color:var(--brand-blue);">●</span> SUNDAY FEATURED BATTLEZ</div>
+      <div class="marquee-item" aria-hidden="true"><span style="color:var(--wid-amber);">●</span> ARTISTS GET 1% OF EVERY TRADE ON THEIR SIDE</div>
+      <div class="marquee-item" aria-hidden="true"><span style="color:var(--brand-blue);">●</span> SUNDAY MAIN EVENTS</div>
       <div class="marquee-item" aria-hidden="true"><span style="color:var(--brand-green);">●</span> SKIP THE LINE: <span class="rb-skip">0.02 SOL</span></div>
       <div class="marquee-item" aria-hidden="true"><span style="color:var(--wid-aqua);">●</span> THE AUDIENCE DECIDES WHO WINS</div>
     </div>
@@ -3409,7 +3429,7 @@ html{background:#020203}body{background:transparent!important}
       <div class="cp-head labs-reveal">
         <div class="section-eyebrow">THE BEST OF WAVEWARZ</div>
         <h2 class="section-title">Top 5 <span class="text-gradient">onchain battle stats.</span></h2>
-        <p class="cp-sub">The latest Featured battles, the artists winning most, and the songs that keep winning. Straight from the public stats.</p>
+        <p class="cp-sub">The latest Main Events, the artists winning most, and the songs that keep winning. Straight from the public stats.</p>
       </div>
       <div class="sx labs-reveal" role="search">
         <label class="sx-bar" for="sxQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -3420,7 +3440,7 @@ html{background:#020203}body{background:transparent!important}
       </div>
       <div class="hl-grid">
         <article class="hl-panel labs-reveal">
-          <header class="hl-ph"><span class="sico"><i data-ww-icon="main-event" data-size="28"></i></span><div><h3>Past Featured battles</h3><p>The latest Sunday Main Events</p></div></header>
+          <header class="hl-ph"><span class="sico"><i data-ww-icon="main-event" data-size="28"></i></span><div><h3>Past Main Events</h3><p>The latest Sunday results</p></div></header>
           <ol class="hl-list" id="hlEvents"><li class="hl-empty">Loading the latest results.</li></ol>
         </article>
         <article class="hl-panel labs-reveal" style="--stagger:90ms">
@@ -3450,14 +3470,14 @@ html{background:#020203}body{background:transparent!important}
         <a class="wz-logo" href="https://wavezstation.com" target="_blank" rel="noopener" aria-label="WaveZStation"><img src="wavezstation-logo.jpg" alt="WaveZStation" width="440" height="440"></a>
         <div class="wz-copy">
           <div class="section-eyebrow">THE LATEST DROP ON WAVEZSTATION</div>
-          <h2 class="section-title" id="wzTitle">Find it first. <span class="text-gradient">Back it loud.</span></h2>
+          <h2 class="section-title" id="wzTitle">Find it first. <span class="text-gradient">Play it loud.</span></h2>
           <p class="cp-sub">On WaveZStation you pay what you want for a song you believe in, from $1. 45% goes to the artist right away. 45% goes into the song&rsquo;s fan pool, shared by everyone who has paid for it: the more you paid, the bigger your share. To claim yours, open the song in your collection. The last 10% goes to WaveZStation to run the platform.</p>
           <div class="wz-stats" id="wzStats" aria-live="polite"></div>
           <div class="wz-cta">
             <a class="btn-primary" href="https://wavezstation.com" target="_blank" rel="noopener">Enter WaveZStation</a>
             <a class="btn-secondary" href="https://wavezstation.com/discover" target="_blank" rel="noopener">Browse all drops</a>
           </div>
-          <p class="wz-risk">Your fan-pool share depends on how many people back the song and how much they pay. You can get back less than you put in. WaveWarz does not promise returns.</p>
+          <p class="wz-risk">Your fan-pool share depends on how many people pay for the song and how much they pay. You can get back less than you put in. WaveWarz does not promise returns.</p>
         </div>
       </div>
       <div class="wz-deck labs-reveal" id="wzDeck" aria-label="Newest drops on WaveZStation"><p class="hl-empty">Loading the newest drops.</p></div>
@@ -3498,7 +3518,7 @@ html{background:#020203}body{background:transparent!important}
           <span>What is WaveWarz?</span>
           <span style="color:var(--brand-green);font-family:'JetBrains Mono',monospace;">+</span>
         </summary>
-        <p style="color:var(--brand-neutral);margin-top:14px;line-height:1.65;">WaveWarz is a live music battle stage where artists go head to head and the audience helps decide the winner. You can watch the show, back the song that moves you, or trade a live market on each side while the timer runs.</p>
+        <p style="color:var(--brand-neutral);margin-top:14px;line-height:1.65;">WaveWarz is a live music battle stage where artists go head to head and the audience helps decide the winner. You can watch the show, support the song that moves you, or trade a live market on each side while the timer runs.</p>
       </details>
 
       <details class="spotlight-card labs-reveal" style="padding:26px;cursor:pointer;--stagger:60ms;">
@@ -3554,7 +3574,7 @@ html{background:#020203}body{background:transparent!important}
           <span>How do I apply to battle as an artist?</span>
           <span style="color:var(--brand-green);font-family:'JetBrains Mono',monospace;">+</span>
         </summary>
-        <p style="color:var(--brand-neutral);margin-top:14px;line-height:1.65;">For Sunday Featured battles, use the Artist Battle Application Form. For Quick BattleZ, upload public, playable tracks to Audius, connect your catalog on a desktop or laptop, and queue a battle. Details are in the <a href="#for-artists" style="color:var(--brand-blue);">Artist lane</a> of the guide above.</p>
+        <p style="color:var(--brand-neutral);margin-top:14px;line-height:1.65;">For Sunday Main Events, use the Artist Battle Application Form. For Quick Battlez, upload public, playable tracks to Audius, connect your catalog on a desktop or laptop, and queue a battle. Details are in the <a href="#for-artists" style="color:var(--brand-blue);">Artist lane</a> of the guide above.</p>
       </details>
 
       <details class="spotlight-card labs-reveal" style="padding:26px;cursor:pointer;--stagger:180ms;">
@@ -3562,7 +3582,7 @@ html{background:#020203}body{background:transparent!important}
           <span>When are the live shows?</span>
           <span style="color:var(--brand-green);font-family:'JetBrains Mono',monospace;">+</span>
         </summary>
-        <p style="color:var(--brand-neutral);margin-top:14px;line-height:1.65;">Quick BattleZ livestreams and Sunday Featured nights are listed in <a href="#tonight" style="color:var(--brand-blue);">Tonight / Next up</a> at the top of this page. We keep that time in ET and use the same schedule on wavewarz.info and @WaveWarZ.</p>
+        <p style="color:var(--brand-neutral);margin-top:14px;line-height:1.65;">Quick Battlez livestreams and Sunday Main Events are listed in <a href="#tonight" style="color:var(--brand-blue);">Tonight / Next up</a> at the top of this page. We keep that time in ET and use the same schedule on wavewarz.info and @WaveWarz.</p>
       </details>
 
       <details class="spotlight-card labs-reveal" style="padding:26px;cursor:pointer;--stagger:180ms;">
@@ -3583,13 +3603,13 @@ html{background:#020203}body{background:transparent!important}
     <div class="cp-alerts labs-reveal">
       <div class="section-eyebrow">STAY IN THE LOOP</div>
       <h2 class="section-title">Never miss a Sunday battle</h2>
-      <p>Sunday Featured BattleZ start at 7 PM ET. Get a reminder before the show, and follow Quick BattleZ as they launch on Discord.</p>
+      <p>Sunday Main Events start at 7 PM ET. Get a reminder before the show, and follow Quick Battlez as they launch on Discord.</p>
       <div class="cp-ctas" style="justify-content:center">
         <button class="btn-primary" type="button" data-form="notify">Remind me on Sundays</button>
         <a class="btn-secondary" href="https://subscribepage.io/XFM0pk" target="_blank" rel="noopener">Get email updates</a>
         <a class="btn-secondary" href="https://discord.gg/5nHwDhuWjK" target="_blank" rel="noopener">Quick BattleZ alerts on Discord</a>
       </div>
-      <p class="cp-fine" style="margin-top:18px">Artists: <button class="cp-inline" type="button" data-form="featured_application">apply for a Sunday Featured Battle</button>, or connect your Audius catalog to join Quick BattleZ any time.</p>
+      <p class="cp-fine" style="margin-top:18px">Artists: <button class="cp-inline" type="button" data-form="featured_application">apply for a Sunday Main Event</button>, or connect your Audius catalog to join Quick Battlez any time.</p>
     </div>
   </section>
 
@@ -3635,10 +3655,8 @@ html{background:#020203}body{background:transparent!important}
         <ul>
           <li><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch live</a></li>
           <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="tutorials.html">Guides</a></li>
-          <li><a href="dj-wavy.html">DJ Wavy Breakdown</a></li>
           <li><a href="#for-artists">For Artists</a></li>
-          <li><a href="https://wavewarz.info">Statz</a></li>
+          <li><a href="https://wavewarz.info/leaderboards">Statz</a></li>
           <li><a href="https://merch.wavewarz.info" target="_blank" rel="noopener">Merch</a></li>
           <li><a href="https://www.wavewarz.com/docs" target="_blank" rel="noopener">Docs</a></li>
           <li><a href="https://www.wavewarz.com/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a></li>
@@ -3660,7 +3678,7 @@ html{background:#020203}body{background:transparent!important}
         <ul>
           <li><button type="button" data-form="support">Get support</button></li>
           <li><button type="button" data-form="feedback">Send feedback</button></li>
-          <li><button type="button" data-form="featured_application">Apply for a Featured Battle</button></li>
+          <li><button type="button" data-form="featured_application">Apply for a Main Event</button></li>
           <li><button type="button" data-form="sponsorship">Become a sponsor</button></li>
           <li><button type="button" data-form="notify">Sunday battle reminders</button></li>
         </ul>
@@ -3975,7 +3993,7 @@ html{background:#020203}body{background:transparent!important}
     put('stVol', d.volume.totalUsd, usd); put('stPaid', d.artistPayouts.totalUsd, usd);
     put('stSpot', Math.round(d.artistPayouts.totalUsd / 0.003 / 1000) * 1000, num);
     put('stQb', d.battles.quickBattles, num); put('stMe', d.battles.mainEvents, num); put('stTot', d.battles.total, num);
-    $('stVol').title = sol(d.volume.totalSol); $('stPaid').title = sol(d.artistPayouts.totalSol); $('stSpot').title = 'Estimated at $0.003 per stream';
+    $('stVolSol').textContent = sol(d.volume.totalSol); $('stPaidSol').textContent = sol(d.artistPayouts.totalSol); if (d.solPriceUsd) $('stPrice').textContent = 'SOL $' + d.solPriceUsd.toFixed(2);
   }
 
   /* ---------- live battle slot ---------- */
@@ -3987,13 +4005,13 @@ html{background:#020203}body{background:transparent!important}
     var art = a.albumArtUrl || a.profilePictureUrl;
     return '<div class="ld-col ' + k + '"><div class="ld-art"><span class="ld-pill">' + label + '</span>' +
       (a.musicLink ? '<a class="ld-play" href="' + esc(a.musicLink) + '" target="_blank" rel="noopener" aria-label="Listen to ' + esc(a.name) + ' on Audius">' + PLAY + '</a>' : '') +
-      '<div class="v2aura" aria-hidden="true"><img src="wave-id/wave-id-' + (k === 'l' ? 'green' : 'aqua') + '.jpeg" alt=""></div>' + (art ? '<div class="cdv"><div class="cdv-disc" aria-hidden="true"><img src="' + esc(art) + '" alt=""></div><div class="cdv-case"><img src="' + esc(art) + '" alt="Cover art for ' + esc(a.name) + '" loading="eager"></div></div>' : '') + '<div class="ld-eq" aria-hidden="true">' + '<i></i>'.repeat(9) + '</div></div>' +
+      '<div class="v2aura" aria-hidden="true"><img src="wave-id/wave-id-' + (k === 'l' ? 'aqua' : 'green') + '.jpeg" alt=""></div>' + (art ? '<div class="cdv"><div class="cdv-disc" aria-hidden="true"><img src="' + esc(art) + '" alt=""></div><div class="cdv-case"><img src="' + esc(art) + '" alt="Cover art for ' + esc(a.name) + '" loading="eager"></div></div>' : '') + '<div class="ld-eq" aria-hidden="true">' + '<i></i>'.repeat(9) + '</div></div>' +
       '<div class="ld-np">' + (ended ? 'Final' : 'Now playing') + '</div><h3 class="ld-nm">' + esc(a.name) + '</h3><p class="ld-by">' + (by ? 'by <b>@' + esc(by) + '</b>' : '&nbsp;') + '</p>' +
       '<a class="ld-act ' + (leader ? (k === 'l' ? 'fill-b' : 'fill-g') : (k === 'l' ? 'out-b' : 'out-g')) + '" href="' + esc(live.url) + '">' + (ended ? 'See the battle' : 'Trade ' + esc(a.name)) + '</a></div>';
   }
   function renderLive() {
     var b = live, A = b.a, B = b.b, pa = A.poolSol || 0, pb = B.poolSol || 0, tot = pa + pb, ga = tot ? Math.round(100 * pa / tot) : 50;
-    var kind = b.type === 'main' ? 'Sunday Featured' : (b.type === 'community' ? 'Community BattleZ' : 'Quick BattleZ');
+    var kind = b.type === 'main' ? 'Main Event' : (b.type === 'community' ? 'Community BattleZ' : 'Quick BattleZ');
     var lab = b.type === 'quick' ? ['Song A', 'Song B'] : ['Artist A', 'Artist B'];
     $('liveSlot').innerHTML = '<section class="ld" aria-label="Live battle"><div class="ld-top"><span class="ld-live' + (ended ? ' ended' : '') + '"><i></i>' + (ended ? 'Battle ended' : 'Live') + ' &middot; ' + kind + '</span>' + (demo ? '<span>Sample data</span>' : '') + '</div>' +
       '<div class="ld-stage">' + sideHTML('l', A, lab[0], pa >= pb) +
@@ -4040,13 +4058,24 @@ html{background:#020203}body{background:transparent!important}
     if (!x) return null; var a = x.artist1, c = x.artist2; if (!a || !c) return null;
     var end = Date.parse(x.endsAt); if (!end || end <= Date.now()) return null;
     var start = Date.parse(x.startedAt || x.createdAt) || (end - 8 * 60000);
-    return { id: x.battleId, type: type || x.type || 'quick', a: a, b: c, start: start, end: end, url: 'battle.html?id=' + x.battleId };
+    return { id: x.battleId, type: type || x.type || 'quick', a: a, b: c, start: start, end: end, url: demo ? 'battle.html?demo=live' : 'battle.html?id=' + encodeURIComponent(x.battleId) };
+  }
+  /* the stats feed names the live battle but carries no cover art or song link: fetch them once per battle so the CD cases and play buttons fill in */
+  var artFor = {};
+  function withArt(b) {
+    if (!b || demo || (b.a.albumArtUrl && b.b.albumArtUrl)) return Promise.resolve(b);
+    var hit = artFor[b.id]; if (hit) { b.a = Object.assign({}, b.a, hit.a); b.b = Object.assign({}, b.b, hit.b); return Promise.resolve(b); }
+    return fetch(API + 'battles/' + b.id).then(function (r) { return r.json(); }).then(function (x) {
+      var pick = function (s) { return { albumArtUrl: s.albumArtUrl || null, profilePictureUrl: s.profilePictureUrl || null, musicLink: s.musicLink || null, artistName: s.artistName || null }; };
+      var h = { a: pick(x.artist1 || {}), b: pick(x.artist2 || {}) }; artFor[b.id] = h;
+      b.a = Object.assign({}, b.a, h.a); b.b = Object.assign({}, b.b, h.b); return b;
+    }).catch(function () { return b; });
   }
   function load() {
     fetch(API + 'stats').then(function (r) { return r.json(); }).then(function (d) {
       paintStats(d);
       if (demo) return;
-      var lb = (d.liveBattles && d.liveBattles[0]) || d.liveBattle; setLive(normalize(lb));
+      var lb = (d.liveBattles && d.liveBattles[0]) || d.liveBattle; withArt(normalize(lb)).then(setLive);
     }).catch(function () { /* leave the dashes; the page works without live data */ });
   }
   load(); setInterval(load, 30000);
@@ -4139,8 +4168,8 @@ html{background:#020203}body{background:transparent!important}
   /* field: [name, label, type, required, placeholder, extra]   type: text | email | tel | url | area | select | check   extra.half = half width */
   var FORMS = {
     featured_application: {
-      eb: 'Sunday Featured BattleZ', t: 'Apply for a Featured Battle',
-      lead: 'Featured BattleZ are the Sunday shows, and the team picks each lineup. Quick BattleZ are open to everyone: connect a wallet and sync your Audius catalog.',
+      eb: 'Sunday Main Events', t: 'Apply for a Main Event',
+      lead: 'Main Events are the Sunday shows, and the team picks each lineup. Quick Battlez are open to everyone: connect a wallet and sync your Audius catalog.',
       send: 'Send application', fine: 'We reply by email if there is a spot for you.',
       done: ['Application received.', 'Thanks for applying. The team reviews every application and will email you about upcoming Sunday lineups.'],
       f: [['artistName', 'Artist name', 'text', 1, '', { half: 1, ac: 'nickname' }], ['email', 'Email', 'email', 1, 'you@example.com', { half: 1, ac: 'email' }],
@@ -4175,10 +4204,10 @@ html{background:#020203}body{background:transparent!important}
       f: [['message', 'Your feedback', 'area', 1, '', {}], ['email', 'Email', 'email', 0, 'Optional', { ac: 'email' }]]
     },
     notify: {
-      eb: 'Sunday Featured BattleZ · 7 PM ET', t: 'Get a reminder before the show',
+      eb: 'Sunday Main Events · 7 PM ET', t: 'Get a reminder before the show',
       lead: 'Leave a phone number, an email, or both. Text reminders are being set up now; we will start texting as soon as they are ready.',
       send: 'Remind me', fine: 'Sunday reminders only. Unsubscribe any time.',
-      done: ['You are on the list.', 'We will remind you before Sunday Featured BattleZ.'],
+      done: ['You are on the list.', 'We will remind you before Sunday Main Events.'],
       f: [['phone', 'Mobile number', 'tel', 0, '(555) 555-0123', { half: 1, ac: 'tel' }], ['email', 'Email', 'email', 0, 'you@example.com', { half: 1, ac: 'email' }],
           ['smsConsent', 'Text me WaveWarz battle reminders at this number. Message and data rates may apply. Reply STOP to opt out.', 'check', 0, '', {}]]
     }
@@ -4250,7 +4279,9 @@ html{background:#020203}body{background:transparent!important}
 </script>
 <script id="actions-js">
 /* Launch and skip. The real wallet calls are window.WW.launchNext(battle) and window.WW.skipToFront(battle); both return a Promise.
-   Until wavewarz.com provides them, the buttons run in preview and say so. */
+   Until wavewarz.com provides them, the buttons run in preview and say so.
+   A launch that finds a song removed from Audius rejects with { trackUnavailable: { queueId, slot } }: the module then offers
+   a replacement and calls window.WW.replaceTrack(queueId, slot, track). Add ?demo=removed to review that step. */
 (function () {
   'use strict';
   var dlg = document.getElementById('wwAct'); if (!dlg || !dlg.showModal) return;
@@ -4262,7 +4293,56 @@ html{background:#020203}body{background:transparent!important}
     return '<div class="wa-vs"><div class="wa-s">' + disc(x.artist1_artwork_url) + '<div><strong>' + esc(x.artist1_track_title) + '</strong><span>@' + esc(x.artist1_handle) + '</span></div></div><span class="wa-x">VS</span>' +
       '<div class="wa-s r">' + disc(x.artist2_artwork_url) + '<div><strong>' + esc(x.artist2_track_title) + '</strong><span>@' + esc(x.artist2_handle) + '</span></div></div></div>';
   }
-  function open(kind, o, from) {
+  function receipt(el, res) { var a = el && window.WWTx && WWTx(res); if (a) { a.style.cssText = 'display:inline-block;margin-left:8px;color:var(--brand-blue);text-decoration:underline'; el.appendChild(a); } }
+  var DEMO_REMOVED = !window.WW_PRODUCTION && new URLSearchParams(location.search).get('demo') === 'removed';
+  /* songs for the replacement picker: the connected hook, otherwise your catalog route (the preview falls back to the sample file) */
+  function catalog(q) {
+    if (typeof W.breakdownCatalog === 'function') return Promise.resolve(W.breakdownCatalog({ q: q, limit: 20 })).then(function (d) { return d.tracks || []; });
+    var u = (window.WW_API_BASE || 'https://www.wavewarz.com') + '/api/audius/tracks?limit=20' + (q ? '&q=' + encodeURIComponent(q) : '');
+    return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { return d.tracks || []; }).catch(function () {
+      if (window.WW_PRODUCTION) throw 0;
+      return fetch('audius-catalog.sample.json').then(function (r) { return r.json(); }).then(function (d) {
+        var t = (q || '').toLowerCase(); return (d.tracks || []).filter(function (x) { return !t || (x.title + ' ' + x.artist_handle).toLowerCase().indexOf(t) > -1; }).slice(0, 20);
+      });
+    });
+  }
+  function pickReplacement(kind, o, gone, from) {
+    var n = gone.slot === 'artist1' ? '1' : '2', rows = [], seq = 0, timer = null, saving = false;
+    $('waTitle').textContent = 'Pick a replacement track';
+    $('waBody').innerHTML = '<p class="wf-lead">"' + esc(o.x['artist' + n + '_track_title']) + '" was removed from Audius. Choose another song to use instead. There is no extra fee.</p>' +
+      '<div class="wf-fields"><label class="wf-f full" for="waQ"><span>Search songs</span><input id="waQ" type="text" autocomplete="off" spellcheck="false" placeholder="Track title or @artist"></label></div>' +
+      '<div id="waList" role="list" style="max-height:min(42vh,340px);overflow-y:auto;display:grid;gap:8px;margin:12px 0"></div><p class="wf-err" id="waErr" role="alert"></p>';
+    function paint(msg) {
+      var el = $('waList'); if (!el) return;
+      el.innerHTML = msg ? '<p class="wf-fine">' + esc(msg) + '</p>' : rows.map(function (t, i) {
+        return '<div role="listitem" style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div class="wa-s" style="min-width:0">' + disc(t.artwork_url) + '<div><strong>' + esc(t.title) + '</strong><span>@' + esc(t.artist_handle) + '</span></div></div><button class="btn-secondary" type="button" data-use="' + i + '" aria-label="' + esc('Use ' + t.title) + '">Use</button></div>';
+      }).join('');
+    }
+    function load(q) {
+      var mine = ++seq; paint('Loading songs…');
+      catalog(q).then(function (t) { if (mine !== seq) return; rows = t.filter(function (x) { return x.title !== o.x.artist1_track_title && x.title !== o.x.artist2_track_title; }); paint(rows.length ? '' : 'No songs match that search.'); })
+        .catch(function () { if (mine === seq) paint('Songs did not load. Check your connection and search again.'); });
+    }
+    $('waQ').addEventListener('input', function () { var v = this.value.trim(); clearTimeout(timer); timer = setTimeout(function () { load(v); }, 250); });
+    $('waList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-use]'); if (!b || saving) return;
+      var t = rows[+b.dataset.use], live = typeof W.replaceTrack === 'function';
+      saving = true; b.disabled = true; b.textContent = 'Saving…'; $('waErr').textContent = '';
+      Promise.resolve(live ? W.replaceTrack(gone.queueId, gone.slot, t) : new Promise(function (r) { setTimeout(r, 500); })).then(function () {
+        var x = o.x, k = 'artist' + n + '_';
+        x[k + 'track_title'] = t.title; x[k + 'handle'] = t.artist_handle; x[k + 'artwork_url'] = t.artwork_url; x[k + 'wallet'] = t.artist_wallet; x[k + 'duration_seconds'] = t.duration_seconds;
+        if (live) document.dispatchEvent(new CustomEvent('ww-queue-changed'));
+        DEMO_REMOVED = false; open(kind, o, from, live ? 'Track replaced. Press Launch battle to continue.' : 'Preview. Track swapped on this screen only.');
+      }).catch(function (e) { b.disabled = false; b.textContent = 'Use'; $('waErr').textContent = (e && e.userMessage) || 'Failed to swap the track. Please try another one.'; })
+        .then(function () { saving = false; });
+    });
+    load('');
+    if (matchMedia('(pointer: fine)').matches) $('waQ').focus();
+  }
+  /* the wallet code can report progress, for example 'Sent. Waiting for confirmation…' */
+  document.addEventListener('ww-tx-status', function (e) { var m = e.detail && e.detail.message, f = busy && dlg.querySelector('.wf-act .wf-fine'); if (m && f) f.textContent = m; });
+
+  function open(kind, o, from, note) {
     var launch = kind === 'launch', fn = launch ? W.launchNext : W.skipToFront, live = typeof fn === 'function';
     opener = from || null;
     $('waTitle').textContent = launch ? 'Launch this battle' : 'Skip to the front';
@@ -4271,22 +4351,29 @@ html{background:#020203}body{background:transparent!important}
               : '<div><span>Skip fee</span><b>' + esc(o.price) + ' SOL</b></div><div><span>Moves from</span><b>#' + esc(o.pos) + ' to #1</b></div>') +
       '</div><p class="wf-err" id="waErr" role="alert"></p><div class="wf-act"><button class="btn-primary" type="button" id="waGo">' + (launch ? 'Launch battle' : 'Skip to the front') + '</button>' +
       '<span class="wf-fine">' + (live ? 'Your wallet opens to approve. Network fees are extra.' : 'Preview. Nothing is sent from this page yet.') + '</span></div>';
+    if (note) $('waErr').textContent = note;
     $('waGo').addEventListener('click', function () {
       if (busy) return; busy = true; var b = this, label = b.textContent; b.disabled = true; b.textContent = 'Waiting for your wallet…'; $('waErr').textContent = '';
-      Promise.resolve(live ? fn(o.x) : new Promise(function (r) { setTimeout(r, 900); })).then(function (res) {
+      var call = DEMO_REMOVED && launch ? Promise.reject({ trackUnavailable: { queueId: o.x.id, slot: 'artist2' } }) : Promise.resolve(live ? fn(o.x) : new Promise(function (r) { setTimeout(r, 900); }));
+      call.then(function (res) {
         $('waBody').innerHTML = '<div class="wf-done"><span class="wf-ok" aria-hidden="true"></span><h3>' + (!live ? 'Preview complete.' : launch ? 'Battle launched.' : 'Moved to the front.') + '</h3><p>' +
           (live ? (launch ? 'The music starts in a moment. Open the battle to listen and trade.' : 'Your battle is next. Launch it any time.') : 'This was a preview. No wallet opened and nothing was charged.') +
           '</p><button class="btn-secondary" type="button" id="waDone">Close</button></div>';
+        receipt($('waBody').querySelector('.wf-done p'), res);
         $('waDone').addEventListener('click', close); $('waDone').focus();
         if (live) document.dispatchEvent(new CustomEvent('ww-queue-changed'));
         /* reward moment, then straight to the battle so nobody wonders what to do next */
         if (window.WWCelebrate) WWCelebrate(launch ? 'wave' : 'bubbles');
         if (launch) {
           var bid = res && (res.battleId || res.battle_id), go = live ? (bid ? 'battle.html?id=' + encodeURIComponent(bid) + '&launched=1' : '') : 'battle.html?demo=live&launched=1';
+          if (go && window.WWRoute) go = WWRoute(go);
           if (go) { var pg = document.createElement('p'); pg.className = 'wf-fine'; pg.style.marginTop = '14px'; pg.textContent = 'Taking you to the battle\u2026'; $('waBody').querySelector('.wf-done').appendChild(pg); $('waDone').textContent = 'Go to the battle'; $('waDone').addEventListener('click', function () { location.href = go; }); setTimeout(function () { location.href = go; }, 2400); }
         }
       }).catch(function (e) {
-        b.disabled = false; b.textContent = label; $('waErr').textContent = (e && e.userMessage) || 'That did not go through. Nothing was charged. Try again.';
+        if (e && e.trackUnavailable) { pickReplacement(kind, o, e.trackUnavailable, from); return; }
+        /* after money has moved the button stays off, so nobody pays twice */
+        b.disabled = !!(e && e.paid); b.textContent = e && e.paid ? 'Payment sent' : label; $('waErr').textContent = (e && e.userMessage) || 'That did not go through. Check your wallet before trying again.';
+        receipt($('waErr'), e);
       }).then(function () { busy = false; });
     });
     if (!dlg.open) dlg.showModal();
@@ -4448,7 +4535,7 @@ html{background:#020203}body{background:transparent!important}
     if (!items.length) {
       $('qpNum').textContent = ''; $('qpLabel').textContent = 'Queue empty'; $('qpTrack').innerHTML = '';
       var e = document.createElement('div'); e.className = 'qp-empty';
-      e.innerHTML = '<p style="margin:0;font-size:1.1rem;max-width:34ch">No queued Quick BattleZ yet. Artists and fans can create one from the Audius catalog.</p><a class="btn-primary" href="audius-search.html">Create Quick BattleZ</a>';
+      e.innerHTML = '<p style="margin:0;font-size:1.1rem;max-width:34ch">No queued Quick Battlez yet. Artists and fans can create one from the Audius catalog.</p><a class="btn-primary" href="audius-search.html">Create Quick BattleZ</a>';
       $('qpStageBox').appendChild(e); $('qpStage').style.display = 'none'; document.dispatchEvent(new CustomEvent('ww-queue', { detail: { data: d, sample: sample, price: price } })); return;
     }
     $('qpStage').style.display = '';
@@ -4465,7 +4552,7 @@ html{background:#020203}body{background:transparent!important}
   tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); select(sel + (e.key === 'ArrowRight' ? 1 : -1), true); } });
   $('qpGo').addEventListener('click', function () {
     var it = items[sel]; if (!it) return;
-    if (it.kind === 'active') { window.open('battle.html?id=' + encodeURIComponent(it.x.battle_id || ''), '_blank', 'noopener'); return; }
+    if (it.kind === 'active') { window.open('https://www.wavewarz.com/v2/battles/' + encodeURIComponent(it.x.battle_id || ''), '_blank', 'noopener'); return; }
     if (window.WWAct) WWAct.open(it.pos === 1 ? 'launch' : 'skip', { x: it.x, pos: it.pos, price: price, sample: sample }, this);
   });
   $('qpPrev').addEventListener('click', function () { select(sel - 1, true); });
@@ -4491,6 +4578,8 @@ html{background:#020203}body{background:transparent!important}
   window.addEventListener('scroll', function () { requestAnimationFrame(scrub); }, { passive: true });
   window.addEventListener('resize', function () { fit(); }, { passive: true });
   fit();
+  /* after a launch, skip or track swap, redraw from the server without waiting for the 30 s poll */
+  document.addEventListener('ww-queue-changed', function () { if (!sample) load(); });
   load(); setInterval(function () { if (sample) return; fetch(URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { var a = JSON.stringify(build(d).map(function (i) { return i.x.id; })), b = JSON.stringify(items.map(function (i) { return i.x.id; })); if (!sample && a !== b) render(d, false); }).catch(function () { }); }, 30000);
 })();
 </script>
@@ -4503,10 +4592,10 @@ html{background:#020203}body{background:transparent!important}
   var API = 'https://wavewarz.info/api/public/';
   var SHOW = {
     day: '',          // e.g. 'Thursday, Nov 12'
-    time: '',         // ONE locked time in ET, e.g. '9:00 PM'. Same on wavewarz.info and the @WaveWarZ bio
+    time: '',         // ONE locked time in ET, e.g. '9:00 PM'. Same on wavewarz.info and the @WaveWarz bio
     status: '',       // 'Tonight' | 'Up next'. Optional: Tonight follows wavewarz.info/calendar unless this block is filled
-    type: '',         // 'Quick BattleZ' | 'Community BattleZ' | 'Sunday Featured'
-    round: '',        // Featured best-of only, e.g. 'Round 3 of 3'. Leave blank for a single Quick BattleZ
+    type: '',         // 'Quick BattleZ' | 'Community BattleZ' | 'Main Event'
+    round: '',        // Featured best-of only, e.g. 'Round 3 of 3'. Leave blank for a single Quick Battlez
     artistA: '', artistB: '', songA: '', songB: '',
     listenA: '', listenB: '',      // public listen links (Audius, Hyperfollow, ...)
     battleUrl: '',                 // link to the live or most recent battle room
@@ -4572,7 +4661,7 @@ html{background:#020203}body{background:transparent!important}
         '<div class="tw-acts">' + link('btn-primary', t.battleUrl || 'battle.html', IP + 'Open the battle', false) + '</div><span class="tw-free">Free to listen. No wallet needed.</span>';
       return;
     }
-    var e = t.ev, k = kindOf(e), time = e.event_time.replace(/\s*E[SD]?T$/i, '').replace(':00', ''), sub = k === 'quick' ? 'Song vs song, live. Listen and vote free.' : k === 'feat' ? (e.description || 'Featured battle, live.') : (shortName(e.title) === 'WaveWarZ Space' ? 'Music, artists and the community, live on X.' : 'Live on X Spaces.');
+    var e = t.ev, k = kindOf(e), time = e.event_time.replace(/\s*E[SD]?T$/i, '').replace(':00', ''), sub = k === 'quick' ? 'Song vs song, live. Listen and vote free.' : k === 'feat' ? (e.description || 'Main Event, live.') : (shortName(e.title) === 'WaveWarZ Space' ? 'Music, artists and the community, live on X.' : 'Live on X Spaces.');
     var act = k === 'space' ? link('btn-primary', t.joinUrl, IX + 'Join the Space') : link('btn-primary', 'battle.html', IP + 'Open the battle', false);
     el.innerHTML = samp + '<p class="tw-k"><i></i>' + esc(t.label) + '</p><div class="tw-when">' + esc(time) + ' <span style="font-size:.5em;letter-spacing:.04em;color:var(--text-muted)">ET</span><small>' + esc(fullDate(e)) + '</small></div>' +
       '<div class="tw-what"><span class="kd">' + iconOf(k) + '</span><div><b>' + esc(shortName(e.title)) + '</b><span>' + esc(sub) + '</span></div></div>' +
@@ -4618,7 +4707,7 @@ html{background:#020203}body{background:transparent!important}
   }
   function typeLabel(e) {
     if (/quick battlez/i.test(e.title)) return 'Quick BattleZ';
-    return e.event_type === 'BATTLE' ? 'Featured Battle' : (e.event_type === 'SPACES' ? 'X Space' : '');
+    return e.event_type === 'BATTLE' ? 'Main Event' : (e.event_type === 'SPACES' ? 'X Space' : '');
   }
   function dayLabel(e) {
     var today = etParts(Date.now()), td = today.year + '-' + today.month + '-' + today.day;
@@ -4654,7 +4743,7 @@ html{background:#020203}body{background:transparent!important}
         (evs.length ? evs.map(function (e) { var k = kindOf(e), href = k === 'space' ? 'https://x.com/wavewarz' : 'battle.html';
           return '<a class="tw-ev ' + k + '" href="' + href + '"' + (k === 'space' ? ' target="_blank" rel="noopener"' : '') + ' title="' + esc(shortName(e.title)) + ' · ' + esc(e.event_time) + '"><span class="r">' + iconOf(k) + esc(e.event_time.replace(/\s*E[SD]?T$/i, '').replace(':00', '').replace(' ', '').toLowerCase()) + '</span><span class="n">' + esc(cellName(e.title)) + '</span></a>'; }).join('')
           : '<span class="tw-none">No show</span>') + '</div></div>';
-    }).join('') + '<div class="tw-key"><span class="x">' + IX + 'X Space</span><span class="q">' + IQ + 'Quick BattleZ</span><span class="f">' + IF + 'Featured battle</span><a href="https://wavewarz.info/calendar" target="_blank" rel="noopener">Full calendar &rarr;</a></div>';
+    }).join('') + '<div class="tw-key"><span class="x">' + IX + 'X Space</span><span class="q">' + IQ + 'Quick BattleZ</span><span class="f">' + IF + 'Main Event</span><a href="https://wavewarz.info/calendar" target="_blank" rel="noopener">Full calendar &rarr;</a></div>';
   }
   function pickTonight() {
     var c = calendarPick(), nb = nextBattle();
@@ -4672,9 +4761,9 @@ html{background:#020203}body{background:transparent!important}
   var demo = qs.get('tonight');
   if (demo) {
     var S = {
-      live: { state: 'live', label: 'Live now', type: 'Sunday Featured', round: 'Round 2 of 3', a: 'Sample Artist A', b: 'Sample Artist B', battleUrl: '#', meta: 'Live on X, Kick, and Twitch' },
+      live: { state: 'live', label: 'Live now', type: 'Main Event', round: 'Round 2 of 3', a: 'Sample Artist A', b: 'Sample Artist B', battleUrl: '#', meta: 'Live on X, Kick, and Twitch' },
       upcoming: { state: 'upcoming', label: 'Tonight', type: 'Quick BattleZ', round: '', a: 'Sample Artist A', b: 'Sample Artist B', songs: 'Sample Song A vs Sample Song B', songA: 'Sample Song A', songB: 'Sample Song B', listenA: '#', listenB: '#', battleUrl: '#', meta: 'Sample day · Sample time ET · Live on X, Kick, and Twitch' },
-      ended: { state: 'ended', label: 'Battle ended', type: 'Sunday Featured', a: 'Sample Artist A', b: 'Sample Artist B', winner: 'Sample Artist A', battleUrl: '#' },
+      ended: { state: 'ended', label: 'Battle ended', type: 'Main Event', a: 'Sample Artist A', b: 'Sample Artist B', winner: 'Sample Artist A', battleUrl: '#' },
       none: { state: 'none' }
     };
     if (S[demo]) { S[demo].sample = demo !== 'none'; renderTonight(S[demo]); jget(API + 'calendar').catch(function () { return jget('calendar.sample.json'); }).then(function (d) { cal = d; renderWeekly(); }).catch(function () {}); }

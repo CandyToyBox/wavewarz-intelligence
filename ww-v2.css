@@ -30,22 +30,22 @@ body { background-color: transparent !important; }
 #deck .col .info { justify-items: center !important; width: 100%; }
 #deck .col .info .nm { max-width: 18ch; }
 #deck .col::before { content: ""; position: absolute; top: calc(var(--aw) / 2); left: 50% !important; right: auto !important; width: calc(var(--aw) * 1.5); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: .7;
-  background: url("wave-id/wave-id-green.jpeg") center / cover; -webkit-mask: radial-gradient(closest-side, #000 66%, transparent); mask: radial-gradient(closest-side, #000 66%, transparent); filter: brightness(1.6) contrast(1.2); transition: opacity .5s; }
-#deck .col.r::before { background-image: url("wave-id/wave-id-aqua.jpeg"); filter: hue-rotate(28deg) saturate(1.25) brightness(1.7) contrast(1.2); }
+  background: url("wave-id/wave-id-aqua.jpeg") center / cover; -webkit-mask: radial-gradient(closest-side, #000 66%, transparent); mask: radial-gradient(closest-side, #000 66%, transparent); filter: hue-rotate(28deg) saturate(1.25) brightness(1.7) contrast(1.2); transition: opacity .5s; }
+#deck .col.r::before { background-image: url("wave-id/wave-id-green.jpeg"); filter: brightness(1.6) contrast(1.2); }
 #deck .col.empty::before { opacity: .14; }
 #deck .art { position: relative; z-index: 1; transform: none !important; border: 10px solid transparent !important; border-radius: 18px !important;
   background: linear-gradient(#05070a, #05070a) padding-box, linear-gradient(150deg, #f6fbff, #aebccb 18%, #5a6b7e 42%, #dbe6ef 60%, #2c3746) border-box !important; box-shadow: 0 30px 60px -18px #000 !important; }
 #deck .art .face.front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.26), rgba(255,255,255,.05) 24%, transparent 38%); }
 #deck .slot.empty .art { border-style: solid !important; opacity: .85; }
-#deck .slot.picking .art { box-shadow: 0 0 0 2px #95fe7c, 0 30px 60px -18px #000 !important; }
-#deck .slot.b.picking .art { box-shadow: 0 0 0 2px #7ec1fb, 0 30px 60px -18px #000 !important; }
+#deck .slot.picking .art { box-shadow: 0 0 0 2px #7ec1fb, 0 30px 60px -18px #000 !important; }
+#deck .slot.b.picking .art { box-shadow: 0 0 0 2px #95fe7c, 0 30px 60px -18px #000 !important; }
 #deck .stage3 { align-items: start !important; }
 @media (max-width: 780px) { #deck { --aw: min(62vw, 260px); } }
 
 /* ===== Battle page (battle.html): Wave ID ring behind each jewel case, calmer side panels ===== */
 .ck-side .jc::before { content: ""; position: absolute; inset: -24%; z-index: -1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; opacity: .55;
-  background: url("wave-id/wave-id-green.jpeg") center / cover; -webkit-mask: radial-gradient(closest-side, #000 66%, transparent); mask: radial-gradient(closest-side, #000 66%, transparent); filter: brightness(1.6) contrast(1.2); }
-.ck-side.b .jc::before { background-image: url("wave-id/wave-id-aqua.jpeg"); filter: hue-rotate(28deg) saturate(1.25) brightness(1.7) contrast(1.2); }
+  background: url("wave-id/wave-id-aqua.jpeg") center / cover; -webkit-mask: radial-gradient(closest-side, #000 66%, transparent); mask: radial-gradient(closest-side, #000 66%, transparent); filter: hue-rotate(28deg) saturate(1.25) brightness(1.7) contrast(1.2); }
+.ck-side.b .jc::before { background-image: url("wave-id/wave-id-green.jpeg"); filter: brightness(1.6) contrast(1.2); }
 .ck-side, .ck-stage { background: rgba(3, 5, 8, .72) !important; }
 .ck-side::before { box-shadow: none !important; }
 
@@ -58,3 +58,14 @@ body { background-color: transparent !important; }
 /* ===== Getting started (onboarding.html): a dark contact shadow under DJ Wavy instead of a green glow ===== */
 .wavy .floor { background: radial-gradient(closest-side, rgba(0, 0, 0, .75), transparent 72%) !important; }
 .wavy { background: radial-gradient(70% 55% at 50% 62%, rgba(218, 236, 253, .05), transparent 70%), #020203 !important; }
+
+/* ===== Brand alignment 2026-11-26: light comes only from Wave IDs, the background strands and the live dot. Delete this block to undo. ===== */
+.ld-eq i, .eq i, .is-speaking .speak i { box-shadow: none !important; }
+.ld-act.fill-g:hover, .ld-act.fill-b:hover, .lm-go:hover { box-shadow: none !important; filter: brightness(1.08); }
+.ld-col.l .ld-art, .ld-col.r .ld-art { box-shadow: 0 24px 48px rgba(0,0,0,.6) !important; }
+.ld-ring { box-shadow: 0 14px 34px rgba(0,0,0,.65) !important; }
+.eyebrow::before, .brand .mark { box-shadow: none !important; }
+.navbar, body.ww-flow .navbar { box-shadow: 0 20px 50px rgba(0,0,0,.8) !important; }
+.nav-logo, .qb-dial-svg { filter: none !important; }
+.ride-sprite { filter: drop-shadow(0 12px 18px rgba(0,0,0,.6)) !important; }
+#deck.deck, .lm-frame { background: #020202 !important; }
