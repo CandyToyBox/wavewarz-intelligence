@@ -24,6 +24,8 @@ move · how to verify it yourself.
 
 **What changed.** Two read-only endpoints for the parts of a Quick Battle that live on wavewarz.com rather than in this database. `GET /api/public/quick-battles/queue` lists the pending and active queue entries (position, the two songs with title, handle, artwork, Audius track id and length, queued time) plus the skip state in SOL. `GET /api/public/quick-battles/:battleId/poll` gives the vote totals for side A and B, whether the poll is locked, and the final result once settled. Neither endpoint can write: voting, reserving and skipping stay on wavewarz.com and need a signed wallet. No wallet address, payment signature, reservation amount or per-user vote is returned. Both read wavewarz.com at request time, so if wavewarz.com is down they answer `502 upstream_unavailable`. Cached 15 seconds (queue) and 5 seconds (poll) at the edge.
 
+**Limits.** Both are cached at the edge and also capped at 60 requests a minute per visitor (best effort, counted per server instance). Over the cap the answer is `429` with `error: rate_limited` and a `Retry-After` header.
+
 **How much your numbers move:** none. No existing endpoint changed.
 
 **Verify:** `curl "https://wavewarz.info/api/public/quick-battles/queue"` returns `queued` and `skip`; `curl "https://wavewarz.info/api/public/quick-battles/<battleId>/poll"` returns `votes` and `locked`.

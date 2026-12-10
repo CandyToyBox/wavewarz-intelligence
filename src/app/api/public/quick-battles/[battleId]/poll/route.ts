@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { fetchWavewarzCom, publicCors, shapePoll } from '@/lib/public-api/wavewarz-com'
+import { fetchWavewarzCom, publicCors, shapePoll, visitorLimit } from '@/lib/public-api/wavewarz-com'
 
 /**
  * Live poll for one Quick Battle (read-only).
@@ -8,13 +8,15 @@ import { fetchWavewarzCom, publicCors, shapePoll } from '@/lib/public-api/wavewa
  *
  * Vote totals for sides A and B, whether the poll is locked, and the final result once
  * it is settled. This route cannot vote: voting stays on wavewarz.com and needs a signed
- * wallet message. No wallet or per-user vote is returned. Cached for 5 seconds at the edge.
+ * wallet message. No wallet or per-user vote is returned. Cached for 5 seconds at the edge; 60 requests a minute per visitor.
  */
 export const dynamic = 'force-dynamic'
 
 export async function OPTIONS() { return new NextResponse(null, { status: 204, headers: publicCors(5) }) }
 
-export async function GET(_req: Request, { params }: { params: Promise<{ battleId: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ battleId: string }> }) {
+  const limited = visitorLimit(req)
+  if (limited) return limited
   const { battleId } = await params
   if (!/^\d{1,12}$/.test(battleId)) return NextResponse.json({ error: 'battleId_invalid' }, { status: 400, headers: publicCors(60) })
   try {

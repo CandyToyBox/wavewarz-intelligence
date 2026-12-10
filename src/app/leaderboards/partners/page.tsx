@@ -27,7 +27,7 @@ const MODE_LABEL: Record<PartnerArena['listingMode'], string> = {
 
 // Who is behind an arena, where the registry has no field for it. Keyed by operator id.
 const ARENA_ABOUT: Record<string, string> = {
-  'arena-demo': 'Run by The ZAO, the music DAO that Zaal and Candy founded',
+  'arena-demo': 'Run by The ZAO, the creator community where the WaveWarZ project was first incubated',
 }
 
 // The registry's `home` may be a bare domain or a note such as "not public".
@@ -64,7 +64,8 @@ export default async function PartnerLeaderboardPage() {
         </p>
         {theZao && (
           <p className="mt-3">
-            The ZAO WaveWarZ Arena is run by The ZAO, the music DAO that Zaal and Candy founded, and the community that birthed WaveWarZ.
+            The ZAO WaveWarZ Arena is run by <a href="https://thezao.com" target="_blank" rel="noopener noreferrer" className="underline">The ZAO</a>, the creator community where the WaveWarZ project was first incubated. Its community battles are created at{' '}
+            <a href="https://test.wavewarz.info" target="_blank" rel="noopener noreferrer" className="underline">test.wavewarz.info</a>.
           </p>
         )}
         <div className="mt-4"><PartnerBetaSignup /></div>

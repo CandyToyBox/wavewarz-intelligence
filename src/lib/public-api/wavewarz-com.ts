@@ -20,6 +20,26 @@ export const publicCors = (maxAge: number) => ({
   'Cache-Control': `public, s-maxage=${maxAge}, stale-while-revalidate=${maxAge * 2}`,
 })
 
+/**
+ * Per-visitor limit for the routes that read wavewarz.com for you.
+ * Best effort: the count lives in each server instance's memory, so it caps one visitor on one
+ * instance. Cached answers never reach this code. Returns a 429 response, or null to carry on.
+ */
+const hits = new Map<string, { n: number; reset: number }>()
+export function visitorLimit(req: Request, max = 60, windowMs = 60_000): Response | null {
+  const now = Date.now()
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  if (hits.size > 5000) for (const [k, v] of hits) if (v.reset < now) hits.delete(k)
+  const h = hits.get(ip)
+  if (!h || h.reset < now) { hits.set(ip, { n: 1, reset: now + windowMs }); return null }
+  if (++h.n <= max) return null
+  const wait = Math.max(1, Math.ceil((h.reset - now) / 1000))
+  return new Response(JSON.stringify({ error: 'rate_limited', retryAfterSeconds: wait }), {
+    status: 429,
+    headers: { ...publicCors(0), 'Cache-Control': 'no-store', 'Content-Type': 'application/json', 'Retry-After': String(wait) },
+  })
+}
+
 type Raw = Record<string, unknown>
 const str = (v: unknown) => (typeof v === 'string' && v ? v : null)
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
