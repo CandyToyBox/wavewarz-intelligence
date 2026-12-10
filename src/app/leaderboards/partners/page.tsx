@@ -6,6 +6,8 @@ import { Tip } from '@/components/tip'
 import { SolscanLink } from '@/components/solscan-link'
 import { LeaderboardNav } from '@/app/leaderboards/leaderboard-nav'
 import Link from 'next/link'
+import { PartnerBetaSignup } from './partner-beta-signup'
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-dynamic'
@@ -57,6 +59,16 @@ export default async function PartnerLeaderboardPage() {
           Arenas that run battles on the WaveWarZ program. Ranked by battles, then SOL paid out onchain. Test battles excluded.
         </p>
       </div>
+
+      <section className="ww-note" style={{ '--acc': ACCENT } as CSSProperties} aria-labelledby="pb-h">
+        <p className="ww-bh-k" id="pb-h"><i aria-hidden="true" />The protocol</p>
+        <p>
+          This board is for the WaveWarZ protocol, the open battle standard underneath the platform. When it goes live it will be open to
+          every platform, not only WaveWarZ: any arena can run battles on it and appear here. Want in early? Leave your email and we will write
+          when the beta opens, or sign up to be part of the early beta.
+        </p>
+        <div className="mt-4"><PartnerBetaSignup /></div>
+      </section>
 
       <div className="rounded-xl border border-border overflow-x-auto">
         <table className="w-full text-sm min-w-[480px]">

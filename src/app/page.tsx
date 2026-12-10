@@ -1,15 +1,12 @@
 import type React from 'react'
 import { WwIcon } from '@/components/ww-icon'
 import { createClient } from '@/lib/supabase/server'
-import { fetchAll } from '@/lib/supabase/fetch-all'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
-import { platformMetrics, isBattleLive, type MetricsBattle } from '@/lib/battle-metrics'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { isBattleLive } from '@/lib/battle-metrics'
 import { Badge } from '@/components/ui/badge'
 import { ShareStatz } from '@/components/share-statz'
 import { shareOgImages } from '@/lib/share-options'
 import type { Metadata } from 'next'
-import { Tip } from '@/components/tip'
 import Link from 'next/link'
 import { resolveAudiusTrack } from '@/lib/audius'
 import QBChartsPreview from '@/app/qb-charts-preview'
@@ -21,31 +18,9 @@ import { OutboundLink } from '@/components/outbound-link'
 import { main } from '@/lib/site'
 import { WEEKLY_SHOWS } from '@/lib/weekly-schedule'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
-import { DJWavyModel } from '@/components/dj-wavy-model'
-
-async function getGlobalStats() {
-  const supabase = await createClient()
-
-  // fetchAll paginates past PostgREST's 1000-row cap so totals count every battle.
-  const battles = await fetchAll<MetricsBattle & { unique_traders: number | null }>((from, to) => supabase
-    .from('battles')
-    .select('total_volume_a, total_volume_b, artist1_pool, artist2_pool, artist1_wallet, artist2_wallet, winner_artist_a, winner_decided, is_quick_battle, is_community_battle, is_main_battle, is_test_battle, event_subtype, created_at, unique_traders')
-    .eq('is_test_battle', false)
-    .range(from, to))
-
-  if (!battles.length) return null
-
-  // Single source of truth — identical to the admin Command Center.
-  const m = platformMetrics(battles)
-
-  return {
-    totalVolume: m.totalVolume,
-    totalBattles: battles.length,
-    mainEvents: m.mainEvents,
-    quickBattles: m.quickCount,
-    totalArtistPayouts: m.artistPayouts,
-  }
-}
+import { PlatformStats } from '@/components/platform-stats'
+import { DjWavyCard } from '@/components/dj-wavy-card'
+import { getGlobalStats } from '@/lib/global-stats'
 
 type CalendarEventPreview = {
   id: string
@@ -382,41 +357,7 @@ export default async function HomePage() {
       </section>
       )}
 
-      {/* Stat Cards */}
-      {stats && (
-        <section>
-          <div className="flex items-center gap-2 mb-3">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform Stats</h2>
-            <div className="flex-1 h-px bg-border" />
-            <span className="text-[10px] text-muted-foreground font-mono">All time · test battles excluded</span>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <StatCard
-              label={<Tip text="Total SOL from all buys and sells across every battle, all time. Test battles excluded.">Total Volume</Tip>}
-              primary={`${parseFloat(stats.totalVolume.toFixed(2))} SOL`}
-              secondary={solToUsd(stats.totalVolume, solPrice)}
-              sub={`${stats.totalBattles} battles`}
-            />
-            <StatCard
-              label={<Tip text="1% of trading volume per side, paid per trade. At settlement: winning artist gets 5% of loser pool, losing artist gets 2%. All automatic, instant, onchain." wide>Artist Payouts</Tip>}
-              primary={`${parseFloat(stats.totalArtistPayouts.toFixed(2))} SOL`}
-              secondary={solToUsd(stats.totalArtistPayouts, solPrice)}
-              sub="Instant · automatic"
-              highlight
-            />
-            <StatCard
-              label={<Tip text="Our flagship format: 3 rounds, human judge + X poll + SOL vote, livestreamed." wide>Main Events</Tip>}
-              primary={`${stats.mainEvents}`}
-              sub="3 rounds · judged · livestreamed"
-            />
-            <StatCard
-              label={<Tip text="Song vs song, running 24/7." wide>Quick Battlez</Tip>}
-              primary={`${stats.quickBattles}`}
-              sub="Song vs song · 24/7"
-            />
-          </div>
-        </section>
-      )}
+      {stats && <PlatformStats stats={stats} solPrice={solPrice} />}
 
       {/* What Is WaveWarZ */}
       <section className="rounded-2xl border border-[#7ec1fb]/20 bg-[#7ec1fb]/5 p-6 md:p-8 space-y-4">
@@ -440,35 +381,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Meet DJ Wavy — AI Judge */}
-      <section className="rounded-2xl border border-[#95fe7c]/20 bg-[#95fe7c]/5 p-6 md:p-8 grid grid-cols-1 md:grid-cols-[minmax(0,220px)_1fr] gap-6 md:gap-8 items-center">
-        <div className="mx-auto md:mx-0 w-48 h-48 md:w-full md:h-56 rounded-xl bg-black/20 border border-[#95fe7c]/20 overflow-hidden">
-          <DJWavyModel className="w-full h-full" />
-        </div>
-        <div className="space-y-4">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#95fe7c] mb-1">Your AI Judge</p>
-            <h2 className="text-3xl font-display font-bold text-white">Meet DJ Wavy</h2>
-          </div>
-          <p className="text-gray-300 leading-relaxed max-w-2xl">
-            DJ Wavy is the third factor in every Quick Battle verdict — Poll + Charts (SOL) + DJ Wavy, 2 of 3 wins. He listens to every track that steps into the arena and calls it like he hears it.
-          </p>
-          <p className="text-gray-400 leading-relaxed max-w-2xl text-sm">
-            Want his take on your own track before you battle? Get a 1 on 1 with DJ Wavy on wavewarz.com: pick two songs, and he scores both, picks one and says what to fix. Both artists get paid. Or pull him up in AR and take a photo with him, right from your phone.
-          </p>
-          <div className="flex flex-wrap gap-3 pt-1">
-            <OutboundLink href={main('/dj-wavy/create')} className="ww-cta">
-              Get a DJ Wavy Breakdown <ArrowRight size={15} aria-hidden="true" />
-            </OutboundLink>
-            <a href="https://ar.illust.space/web/AttaBotty/djwavy" target="_blank" rel="noreferrer" className="ww-cta ghost">
-              Photo with DJ Wavy (AR) <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <Link href="/leaderboards/songs" className="ww-cta ghost">
-              His picks on the song charts <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <DjWavyCard />
 
       {/* What You'll Find Here */}
       <section className="space-y-4">
@@ -685,40 +598,6 @@ export default async function HomePage() {
 }
 
 // ─── Sub-components ─────────────────────────────────────────────────────────────
-
-function StatCard({
-  label, primary, secondary, sub, highlight = false,
-}: {
-  label: React.ReactNode; primary: string; secondary?: string; sub?: string; highlight?: boolean
-}) {
-  return (
-    <Card className={`bg-card border-border anim-fade-up ${highlight ? 'border-[#95fe7c]/35' : ''}`}>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
-          {label}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="pt-0">
-        {/* Primary value — SOL amount */}
-        <p className={`text-2xl font-display font-bold leading-tight ${highlight ? 'text-[#95fe7c]' : 'text-white'}`}>
-          {primary}
-        </p>
-        {/* Secondary — USD equivalent or sub-label */}
-        {secondary && (
-          <div className="flex items-center gap-1.5 mt-1">
-            <span className="text-xs text-muted-foreground">{secondary}</span>
-          </div>
-        )}
-        {/* Sub-label */}
-        {sub && (
-          <p className="text-[10px] text-muted-foreground/70 mt-2 pt-2 border-t border-border font-mono">
-            {sub}
-          </p>
-        )}
-      </CardContent>
-    </Card>
-  )
-}
 
 function ScheduleCard({
   title, time, desc, href, titleColor,

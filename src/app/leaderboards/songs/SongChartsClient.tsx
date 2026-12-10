@@ -1,50 +1,16 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { RankPanel, RankRow, RankEmpty, RANK_ICONS } from '@/components/rank-list'
+import { RankPanel, RankEmpty, RANK_ICONS } from '@/components/rank-list'
 import { LeaderboardNav } from '@/app/leaderboards/leaderboard-nav'
 import { BoardHead, BoardFigure } from '@/app/leaderboards/board-head'
 import { OutboundLink } from '@/components/outbound-link'
+import { formatSolShort, rankSongs, type SongData, type SongBattle, type Period, type Category, type RankedSong } from '@/lib/leaderboards/song-rank'
+import { songRow } from './song-row'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
-export type SongBattle = {
-  battleId: number
-  pool1: number      // this song's pool (SOL)
-  pool2: number      // opponent's pool (SOL)
-  volume1: number    // this song's trading volume (SOL)
-  durationSeconds: number
-  createdAt: string
-  uniqueTraders: number
-  won: boolean
-}
-
-export type SongData = {
-  key: string
-  songTitle: string
-  musicLink: string | null
-  handle: string | null
-  artUrl: string | null
-  genre: string | null
-  artistName: string | null
-  battles: SongBattle[]
-}
-
-type Period   = 'today' | 'week' | 'month' | 'all'
-type Category = 'trending' | 'played' | 'volume' | 'traders' | 'genre'
-
-type RankedSong = SongData & {
-  wins: number
-  losses: number
-  v1Wins: number   // charts-only era wins
-  v2Wins: number   // Poll + Charts + DJ Wavy era wins
-  totalBattles: number
-  winRate: number
-  totalVolume: number
-  totalUniqueTraders: number
-  trendingScore: number
-  lastPlayed: string | null
-}
+export type { SongData, SongBattle }
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
@@ -59,101 +25,6 @@ const CATEGORIES: { key: Category; label: string; hint: string }[] = [
 ]
 const PAGE_SIZE = 25
 
-// V2 winner system: Poll + Charts (SOL) + DJ Wavy AI Judge (2/3 wins)
-// V1 was charts-only. Cutoff: March 10, 2026 YouTube livestream launch.
-const V2_QB_LAUNCH = new Date('2026-03-10T00:00:00')
-const isV2Battle = (b: SongBattle) => new Date(b.createdAt) >= V2_QB_LAUNCH
-
-// ── Trending score formula ───────────────────────────────────────────────────
-// score = velocity × competitiveness × recency_decay × engagement_boost
-// Higher = hotter. Sums across all of a song's battles in the period.
-//
-// Recency decay is skipped for the "all" period: with a ~24h half-life,
-// battles older than a few days round to ~0 contribution, so applying it
-// across a song's entire history just reduces "All Time" to "last couple
-// days" and buries songs with real all-time volume/records behind whatever
-// battled most recently.
-
-function battleTrendingScore(b: SongBattle, period: Period): number {
-  const totalSol    = b.pool1 + b.pool2
-  const durationMin = Math.max(b.durationSeconds / 60, 1)
-  const velocity    = totalSol / durationMin
-
-  const totalPool        = b.pool1 + b.pool2
-  const competitiveness  = totalPool > 0
-    ? 1 + (1 - Math.abs(b.pool1 - b.pool2) / totalPool) * 0.5
-    : 1
-
-  let recency = 1
-  if (period !== 'all') {
-    const hoursOld = (Date.now() - new Date(b.createdAt).getTime()) / 3_600_000
-    recency = 1 / Math.pow(1 + hoursOld / 24, 1.5)
-  }
-
-  const engagement = 1 + Math.min(b.uniqueTraders / 100, 0.3)
-
-  return velocity * competitiveness * recency * engagement
-}
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
-
-function cutoffMs(period: Period): number {
-  const DAY = 86_400_000
-  return period === 'today' ? Date.now() - DAY
-    : period === 'week'  ? Date.now() - 7  * DAY
-    : period === 'month' ? Date.now() - 30 * DAY
-    : 0
-}
-
-function filterBattles(battles: SongBattle[], period: Period): SongBattle[] {
-  const cutoff = cutoffMs(period)
-  return cutoff === 0 ? battles : battles.filter(b => new Date(b.createdAt).getTime() >= cutoff)
-}
-
-function aggregateSong(song: SongData, period: Period): RankedSong | null {
-  const fb = filterBattles(song.battles, period)
-  if (fb.length === 0) return null
-  const wins    = fb.filter(b => b.won).length
-  const losses  = fb.length - wins
-  const v1Wins  = fb.filter(b => b.won && !isV2Battle(b)).length
-  const v2Wins  = fb.filter(b => b.won && isV2Battle(b)).length
-  const volume  = fb.reduce((s, b) => s + b.volume1, 0)
-  const traders = fb.reduce((s, b) => s + b.uniqueTraders, 0)
-  const score   = fb.reduce((s, b) => s + battleTrendingScore(b, period), 0)
-  // battles already sorted newest-first from server
-  const lastPlayed = fb[0]?.createdAt ?? null
-  return {
-    ...song,
-    wins, losses, v1Wins, v2Wins,
-    totalBattles: fb.length,
-    winRate: Math.round(wins / fb.length * 100),
-    totalVolume: volume,
-    totalUniqueTraders: traders,
-    trendingScore: score,
-    lastPlayed,
-  }
-}
-
-function relativeHeat(score: number, max: number): number {
-  return max > 0 ? Math.round((score / max) * 100) : 0
-}
-
-function timeAgo(iso: string | null): string {
-  if (!iso) return ''
-  const diff = Date.now() - new Date(iso).getTime()
-  const h = Math.floor(diff / 3_600_000)
-  const d = Math.floor(h / 24)
-  if (d > 0) return `${d}d ago`
-  if (h > 0) return `${h}h ago`
-  return 'just now'
-}
-
-function formatSolShort(sol: number): string {
-  if (sol >= 1000) return `${(sol / 1000).toFixed(1)}K`
-  if (sol >= 1)    return sol.toFixed(2)
-  return sol.toFixed(4)
-}
-
 const SUBTITLE: Record<Exclude<Category, 'genre'>, string> = {
   trending: 'trending',
   volume: 'most SOL traded',
@@ -162,23 +33,6 @@ const SUBTITLE: Record<Exclude<Category, 'genre'>, string> = {
 }
 
 // ── Main chart table ─────────────────────────────────────────────────────────
-
-function songRow(song: RankedSong, rank: number, category: Category, maxScore: number) {
-  const heat = relativeHeat(song.trendingScore, maxScore)
-  const sub = [song.handle ? `@${song.handle}` : null, song.genre, `last played ${timeAgo(song.lastPlayed)}`].filter(Boolean).join(' · ')
-  const record = { k: 'Record', v: `${song.wins}W ${song.losses}L` }
-  const traded = { k: 'Traded', v: `${formatSolShort(song.totalVolume)} SOL` }
-  const [stat, small, extras] =
-    category === 'volume' ? [`${formatSolShort(song.totalVolume)} SOL`, 'Traded', [record]]
-    : category === 'traders' ? [song.totalUniqueTraders.toLocaleString('en-US'), 'Traders', [record, traded]]
-    : category === 'played' ? [`${song.totalBattles}`, song.totalBattles === 1 ? 'Battle' : 'Battles', [record, traded]]
-    : category === 'genre' ? [`${song.wins}W ${song.losses}L`, 'Record', [traded]]
-    : [`${song.wins} ${song.wins === 1 ? 'win' : 'wins'}`, `${Math.round(song.winRate)}% win rate`, [{ k: 'Heat', v: String(heat) }, traded]]
-  return (
-    <RankRow key={song.key} rank={rank} art={song.artUrl} cover href={song.musicLink ?? undefined} external
-      title={song.songTitle} sub={sub} extras={extras} stat={stat} small={small} />
-  )
-}
 
 function ChartTable({ songs, category, period, maxScore, page, onPageChange, controls }: {
   songs: RankedSong[]
@@ -268,20 +122,7 @@ export default function SongChartsClient({ songs }: { songs: SongData[] }) {
   const [page,     setPage]     = useState(1)
 
 
-  const { rankedSongs, maxScore } = useMemo(() => {
-    const aggregated = songs
-      .map(s => aggregateSong(s, period))
-      .filter((s): s is RankedSong => s !== null)
-    let sorted: RankedSong[]
-    switch (category) {
-      case 'played':  sorted = [...aggregated].sort((a, b) => b.totalBattles   - a.totalBattles); break
-      case 'volume':  sorted = [...aggregated].sort((a, b) => b.totalVolume    - a.totalVolume);  break
-      case 'traders': sorted = [...aggregated].sort((a, b) => b.totalUniqueTraders - a.totalUniqueTraders); break
-      case 'genre':   sorted = [...aggregated].sort((a, b) => b.wins - a.wins || b.totalVolume - a.totalVolume); break
-      default:        sorted = [...aggregated].sort((a, b) => b.trendingScore  - a.trendingScore)
-    }
-    return { rankedSongs: sorted, maxScore: sorted[0]?.trendingScore ?? 0 }
-  }, [songs, period, category])
+  const { rankedSongs, maxScore } = useMemo(() => rankSongs(songs, category, period), [songs, period, category])
 
   // One row of controls, inside the panel it changes: what to rank by, and over what time.
   const controls = (

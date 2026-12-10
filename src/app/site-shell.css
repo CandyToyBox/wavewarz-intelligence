@@ -516,6 +516,17 @@ body { background: transparent !important; }
   .ww-board:hover h2 { color: var(--acc); }
   .ww-board:hover .ww-board-go span { transform: translateX(4px); }
 }
+/* Leaderboards landing: the top five of each board, in the same chrome panels the boards use.
+   Two across, the fifth full width. Each panel measures itself, so rows drop their extra columns when it is narrow. */
+.ww-hub-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.ww-hub-panels > .ww-hl-panel { container-type: inline-size; }
+.ww-hub-panels > .ww-hl-panel:last-child { grid-column: 1 / -1; }
+.ww-hub-more { margin-left: auto; min-height: 36px; padding: 0 14px; color: var(--acc, #95fe7c); font-weight: 600; white-space: nowrap; }
+.ww-hub-more span { display: inline-block; transition: transform .2s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .ww-hub-more:hover span { transform: translateX(3px); } }
+@container (max-width: 640px) { .ww-hl-row .ww-hl-x { display: none; } }
+@media (max-width: 1023px) { .ww-hub-panels { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .ww-hub-panels { gap: 14px; } .ww-hub-more { min-height: 44px; } }
 @media (max-width: 1023px) { .ww-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ww-board { grid-column: span 1; } }
 @media (max-width: 640px) { .ww-boards { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ww-board { grid-column: auto; border-radius: 22px; padding: 20px 18px; } }
 
