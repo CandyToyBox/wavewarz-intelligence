@@ -135,7 +135,7 @@ export default async function HubHome() {
               <ul className="space-y-1">
                 {subs.map(s => (
                   <li key={s} className="text-sm text-muted-foreground flex items-center gap-2">
-                    <span className="text-muted-foreground/40">└</span> {s}
+                    <span className="text-muted-foreground">└</span> {s}
                   </li>
                 ))}
               </ul>
@@ -195,12 +195,12 @@ export default async function HubHome() {
                   </p>
                 </div>
               </div>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${
+              <span className={`text-[11px] font-bold px-2 py-0.5 rounded border shrink-0 ${
                 e.hasThesis
                   ? 'text-[#95fe7c] border-[#95fe7c]/40 bg-[#95fe7c]/10'
                   : 'text-[#f2a74b] border-[#f2a74b]/40 bg-[#f2a74b]/10'
               }`}>
-                {e.hasThesis ? (e.thesisNeedsReview ? 'THESIS · REVIEW' : 'THESIS ✓') : 'THESIS NEEDED'}
+                {e.hasThesis ? (e.thesisNeedsReview ? 'THESIS · REVIEW' : 'THESIS READY') : 'THESIS NEEDED'}
               </span>
             </Link>
           ))}

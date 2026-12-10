@@ -138,15 +138,15 @@ function ModuleCard({ subject, spec, state, progress, defaultOpen, children }: {
       >
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[10px] font-mono text-[#7ec1fb]">MODULE {spec.order}</span>
+            <span className="text-[11px] font-mono text-[#7ec1fb]">MODULE {spec.order}</span>
             <h3 className="font-display font-bold text-white tracking-wide">{spec.title}</h3>
-            {spec.minutes ? <span className="text-[10px] text-muted-foreground">about {spec.minutes} min</span> : null}
+            {spec.minutes ? <span className="text-[11px] text-muted-foreground">about {spec.minutes} min</span> : null}
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">{spec.blurb}</p>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           {totalCount > 0 && <span className="text-xs text-muted-foreground">{doneCount}/{totalCount}</span>}
-          <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${
+          <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${
             isDone
               ? 'text-[#95fe7c] border-[#95fe7c]/40 bg-[#95fe7c]/10'
               : state.status === 'in_progress'

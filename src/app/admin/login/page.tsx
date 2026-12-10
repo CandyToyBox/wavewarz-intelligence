@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading || !secret}
-              className="w-full bg-[#95fe7c] hover:bg-[#7de066] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-3 transition-colors font-display tracking-wide"
+              className="w-full bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-3 transition-colors font-display tracking-wide"
             >
               {loading ? 'Verifying…' : 'Enter Portal'}
             </button>

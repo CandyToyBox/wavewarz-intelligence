@@ -159,7 +159,7 @@ function ModuleBlock({ artistId, m, fields, help }: { artistId: string; m: Modul
       <summary className="cursor-pointer list-none flex items-center gap-3 flex-wrap px-4 py-3">
         <span className="inline-flex items-center justify-center w-7 h-7 rounded-md font-display font-bold text-[#0d1321]" style={{ background: m.color }}>{m.order}</span>
         <span className="font-display font-bold text-white tracking-wide uppercase text-lg">{m.title}</span>
-        <span className={`text-[10px] font-bold uppercase tracking-widest ${statusTone}`}>{m.statusText}</span>
+        <span className={`text-[11px] font-bold uppercase tracking-widest ${statusTone}`}>{m.statusText}</span>
         {m.submittedAt && <span className="text-[11px] text-muted-foreground">sent {fmt(m.submittedAt)}</span>}
         <span className="ml-auto text-[11px] text-muted-foreground">
           {fields.length === 0 ? 'no answers yet' : m.toReview > 0 ? `${m.toReview} to review` : 'all reviewed'}
@@ -245,10 +245,10 @@ function FieldCard({ artistId, f, help }: { artistId: string; f: ReviewField; he
     <article className="ww-op sm p-3 space-y-2" id={`f-${f.fieldKey}`}>
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="min-w-0">
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Q{f.qNum}{f.caption ? ` · ${f.caption}` : ''}</p>
+          <p className="text-[11px] uppercase tracking-widest text-muted-foreground">Q{f.qNum}{f.caption ? ` · ${f.caption}` : ''}</p>
           <p className="text-sm text-white font-medium">{f.question}</p>
         </div>
-        <span className={`text-[10px] font-bold uppercase tracking-widest border rounded-full px-2 py-0.5 ${STATUS_STYLE[f.status]}`}>{STATUS_LABEL[f.status]}</span>
+        <span className={`text-[11px] font-bold uppercase tracking-widest border rounded-full px-2 py-0.5 ${STATUS_STYLE[f.status]}`}>{STATUS_LABEL[f.status]}</span>
       </div>
 
       {help && (
@@ -260,12 +260,12 @@ function FieldCard({ artistId, f, help }: { artistId: string; f: ReviewField; he
 
       <div className="grid gap-3 md:grid-cols-2">
         <div>
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">Submitted</p>
+          <p className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1">Submitted</p>
           <AnswerView f={f} />
         </div>
         <div>
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">Goes to: {f.dest}</p>
-          <p className={`text-sm whitespace-pre-wrap break-words ${f.current ? 'text-white' : 'text-muted-foreground/50 italic'}`}>
+          <p className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1">Goes to: {f.dest}</p>
+          <p className={`text-sm whitespace-pre-wrap break-words ${f.current ? 'text-white' : 'text-muted-foreground italic'}`}>
             {f.current ?? (isAssets ? 'nothing there yet' : 'not set')}
           </p>
         </div>
@@ -365,7 +365,7 @@ function AnswerView({ f }: { f: ReviewField }) {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={it.previewUrl} alt="" className="w-10 h-10 rounded object-cover border border-border shrink-0" />
             ) : (
-              <span className="w-10 h-10 rounded border border-border shrink-0 flex items-center justify-center text-[10px] uppercase text-muted-foreground">
+              <span className="w-10 h-10 rounded border border-border shrink-0 flex items-center justify-center text-[11px] uppercase text-muted-foreground">
                 {it.kind === 'link' ? 'link' : (it.title.split('.').pop() ?? 'file').slice(0, 4)}
               </span>
             )}

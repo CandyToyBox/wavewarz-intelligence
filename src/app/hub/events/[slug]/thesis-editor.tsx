@@ -92,14 +92,14 @@ export function ThesisEditor({
       <div className="flex items-center justify-between px-4 py-3 border-b border-border">
         <div>
           <h3 className="font-display font-bold text-white tracking-wide text-sm">Battle Thesis</h3>
-          <p className="text-[10px] text-muted-foreground/70">Phase 25 — write this before any promo asset is made.</p>
+          <p className="text-[11px] text-muted-foreground">Phase 25 — write this before any promo asset is made.</p>
         </div>
         <div className="flex items-center gap-2">
           {thesis && (
             <button
               onClick={toggleReview}
               disabled={pending}
-              className={`text-[10px] font-bold rounded px-2 py-1 border ${
+              className={`text-[11px] font-bold rounded px-2 py-1 border ${
                 thesis.needs_review
                   ? 'text-[#f2a74b] border-[#f2a74b]/40 bg-[#f2a74b]/10'
                   : 'text-muted-foreground border-border hover:text-white'
@@ -127,9 +127,9 @@ export function ThesisEditor({
           const val = editing ? (draft[f.name] ?? '') : ((thesis?.[f.name] as string | null) ?? '')
           return (
             <div key={f.name} className={f.ta ? 'md:col-span-2' : ''}>
-              <label className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-1">{f.label}</label>
+              <label className="block text-[11px] uppercase tracking-widest text-muted-foreground mb-1">{f.label}</label>
               {!editing ? (
-                <p className={`text-sm whitespace-pre-wrap ${val ? 'text-white' : 'text-muted-foreground/40 italic'}`}>{val || 'not set'}</p>
+                <p className={`text-sm whitespace-pre-wrap ${val ? 'text-white' : 'text-muted-foreground italic'}`}>{val || 'not set'}</p>
               ) : f.ta ? (
                 <textarea value={val} onChange={e => setDraft(d => ({ ...d, [f.name]: e.target.value }))} rows={2}
                   className="w-full ww-field focus:outline-none focus:border-[#7ec1fb]" />
@@ -143,7 +143,7 @@ export function ThesisEditor({
                 <input value={val} onChange={e => setDraft(d => ({ ...d, [f.name]: e.target.value }))}
                   className="w-full ww-field focus:outline-none focus:border-[#7ec1fb]" />
               )}
-              {f.hint && editing && <p className="text-[10px] text-muted-foreground/60 mt-1">{f.hint}</p>}
+              {f.hint && editing && <p className="text-[11px] text-muted-foreground mt-1">{f.hint}</p>}
             </div>
           )
         })}

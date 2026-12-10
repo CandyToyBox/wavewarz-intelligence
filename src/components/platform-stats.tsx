@@ -13,7 +13,7 @@ export function PlatformStats({ stats, solPrice }: { stats: Stats; solPrice: num
       <div className="flex items-center gap-2 mb-3">
         <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Platform Stats</h2>
         <div className="flex-1 h-px bg-border" />
-        <span className="text-[10px] text-muted-foreground font-mono">All time · test battles excluded</span>
+        <span className="text-[11px] text-muted-foreground font-mono">All time · test battles excluded</span>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
@@ -52,7 +52,7 @@ function StatCard({
   return (
     <Card className={`bg-card border-border anim-fade-up ${highlight ? 'border-[#95fe7c]/35' : ''}`}>
       <CardHeader className="pb-2">
-        <CardTitle className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">
+        <CardTitle className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
           {label}
         </CardTitle>
       </CardHeader>
@@ -69,7 +69,7 @@ function StatCard({
         )}
         {/* Sub-label */}
         {sub && (
-          <p className="text-[10px] text-muted-foreground/70 mt-2 pt-2 border-t border-border font-mono">
+          <p className="text-[11px] text-muted-foreground mt-2 pt-2 border-t border-border font-mono">
             {sub}
           </p>
         )}

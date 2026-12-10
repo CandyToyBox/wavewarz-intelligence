@@ -208,7 +208,7 @@ export function AssetManager({
           <div key={cat} className="ww-op p-3">
             <p className="font-mono text-xs text-[#7ec1fb] mb-2">{cat}</p>
             {items.length === 0 ? (
-              <p className="text-xs text-muted-foreground/40 italic">empty</p>
+              <p className="text-xs text-muted-foreground italic">empty</p>
             ) : (
               <ul className="space-y-1.5">
                 {items.map(a => (
@@ -221,8 +221,8 @@ export function AssetManager({
                       ) : (
                         <span className="text-white">{a.title}</span>
                       )}
-                      <span className="text-[10px] text-muted-foreground ml-2">{a.asset_type}</span>
-                      {a.franchise && <span className="text-[10px] text-[#95fe7c] ml-1">· {a.franchise}</span>}
+                      <span className="text-[11px] text-muted-foreground ml-2">{a.asset_type}</span>
+                      {a.franchise && <span className="text-[11px] text-[#95fe7c] ml-1">· {a.franchise}</span>}
                       {a.notes && <p className="text-[11px] text-muted-foreground">{a.notes}</p>}
                       {a.why_added ? (
                         <p className="text-[11px] text-white/70">Why: {a.why_added}</p>
@@ -230,12 +230,12 @@ export function AssetManager({
                         <p className="text-[11px] text-[#f2a74b]">No reason recorded yet. Add one.</p>
                       )}
                       {a.family_tags && a.family_tags.length > 0 && (
-                        <p className="text-[10px] text-[#7ec1fb]">{a.family_tags.join(' · ')}</p>
+                        <p className="text-[11px] text-[#7ec1fb]">{a.family_tags.join(' · ')}</p>
                       )}
                     </div>
                     <button
                       onClick={() => remove(a.id)}
-                      className="text-[10px] text-muted-foreground hover:text-red-400 shrink-0"
+                      className="text-[11px] text-muted-foreground hover:text-red-400 shrink-0"
                     >
                       remove
                     </button>

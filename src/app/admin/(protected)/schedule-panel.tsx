@@ -26,7 +26,7 @@ const PLATFORM_SHORT: Record<Platform, string> = {
 const PLATFORM_COLOR: Record<Platform, string> = {
   youtube:   'text-red-400 border-red-500/30',
   twitter:   'text-white border-white/20',
-  instagram: 'text-pink-400 border-pink-500/30',
+  instagram: 'text-[#76f3df] border-[#76f3df]/30',
   tiktok:    'text-cyan-400 border-cyan-500/30',
 }
 
@@ -141,11 +141,11 @@ function DensityBar({ bars }: { bars: { label: string; day: string; count: numbe
                 />
               </div>
               {bar.count > 0 && (
-                <span className={`text-[9px] font-bold ${bar.isToday ? 'text-[#95fe7c]' : 'text-[#7ec1fb]'}`}>
+                <span className={`text-[11px] font-bold ${bar.isToday ? 'text-[#95fe7c]' : 'text-[#7ec1fb]'}`}>
                   {bar.count}
                 </span>
               )}
-              <span className={`text-[9px] ${bar.isToday ? 'text-white font-bold' : 'text-muted-foreground'}`}>
+              <span className={`text-[11px] ${bar.isToday ? 'text-white font-bold' : 'text-muted-foreground'}`}>
                 {bar.label}
               </span>
             </div>
@@ -179,7 +179,7 @@ function DayGroup({
         >
           {label}
         </span>
-        <span className="text-[10px] text-muted-foreground">
+        <span className="text-[11px] text-muted-foreground">
           {clips.length} {clips.length === 1 ? 'post' : 'posts'}
         </span>
         <div className="flex-1 h-px bg-border" />
@@ -210,7 +210,7 @@ function ClipRow({ clip, dim }: { clip: ScheduleClip; dim: boolean }) {
         <p className={`text-xs font-mono font-bold ${dim ? 'text-muted-foreground' : 'text-[#95fe7c]'}`}>
           {timeStr}
         </p>
-        <p className="text-[9px] text-muted-foreground/50">EST</p>
+        <p className="text-[11px] text-muted-foreground">EST</p>
       </div>
 
       {/* Divider */}
@@ -222,12 +222,12 @@ function ClipRow({ clip, dim }: { clip: ScheduleClip; dim: boolean }) {
           ? platforms.map(p => (
               <span
                 key={p}
-                className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${PLATFORM_COLOR[p]}`}
+                className={`text-[11px] font-bold px-1.5 py-0.5 rounded border ${PLATFORM_COLOR[p]}`}
               >
                 {PLATFORM_SHORT[p]}
               </span>
             ))
-          : <span className="text-[9px] text-muted-foreground/40">—</span>
+          : <span className="text-[11px] text-muted-foreground">—</span>
         }
       </div>
 
@@ -236,7 +236,7 @@ function ClipRow({ clip, dim }: { clip: ScheduleClip; dim: boolean }) {
         <p className="text-sm text-white truncate">
           {clip.caption ? clip.caption.slice(0, 80) : '(no caption)'}
         </p>
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-[11px] text-muted-foreground">
           {clip.submitter_name ?? `User ${clip.submitter_id}`}
         </p>
       </div>
@@ -245,10 +245,10 @@ function ClipRow({ clip, dim }: { clip: ScheduleClip; dim: boolean }) {
       <div className="shrink-0 text-right space-y-0.5">
         <p className="text-xs font-bold font-display text-[#95fe7c]">+{clip.net_votes}</p>
         {clip.postiz_post_id && (
-          <p className="text-[9px] text-muted-foreground font-mono">Postiz <WwIcon name="ui-check" size={9} className="inline-block align-[-2px]" /></p>
+          <p className="text-[11px] text-muted-foreground font-mono">Postiz <WwIcon name="ui-check" size={9} className="inline-block align-[-2px]" /></p>
         )}
         {dim && (
-          <p className="text-[9px] text-emerald-400 font-bold">POSTED</p>
+          <p className="text-[11px] text-emerald-400 font-bold">POSTED</p>
         )}
       </div>
     </div>
@@ -272,7 +272,7 @@ function StatCard({
     <div className={`rounded-xl border bg-card p-4 ${border}`}>
       <p className="ww-op-k mb-1">{label}</p>
       <p className={`text-2xl font-display font-bold ${valColor}`}>{value}</p>
-      <p className="text-[10px] text-muted-foreground/60 mt-0.5">{sub}</p>
+      <p className="text-[11px] text-muted-foreground mt-0.5">{sub}</p>
     </div>
   )
 }

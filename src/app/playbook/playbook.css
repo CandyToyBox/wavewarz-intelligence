@@ -54,7 +54,7 @@
 .pb .lead { font-size: 18px; line-height: 1.55; max-width: 62ch; margin: 16px 0 0; }
 .pb .who { margin-top: 20px; max-width: 420px; }
 .pb label.lbl { display: block; font-weight: 600; margin-bottom: 4px; }
-.pb .banner { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 12px; padding: 12px 14px; margin-top: 16px; font-size: 14px; max-width: 68ch; }
+.pb .banner { background: var(--surface); border: 1px solid rgba(255,184,107,.45); border-radius: 12px; padding: 12px 14px; margin-top: 16px; font-size: 14px; max-width: 68ch; }
 .pb .howto { color: var(--muted); font-size: 15px; margin-top: 14px; }
 
 /* inputs */
@@ -86,8 +86,8 @@
 .pb .num { flex: none; width: 30px; height: 30px; border-radius: 6px; background: var(--mc); border: 1px solid var(--mc); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; font-size: 18px; }
 .pb .tier { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .pb .tier.t-start { color: var(--green); border-color: var(--green); }
-.pb details.mod { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--mc, var(--green)); border-radius: 14px; margin-top: 12px; }
-.pb details.mod[data-done="1"] { border-color: rgba(149,254,124,.5); border-left-color: var(--mc, var(--green)); }
+.pb details.mod { background: var(--surface); border: 1px solid rgba(var(--mc-rgb, 149,254,124), .35); border-radius: 14px; margin-top: 12px; }
+.pb details.mod[data-done="1"] { border-color: rgba(149,254,124,.6); }
 .pb details.mod > summary { list-style: none; cursor: pointer; display: flex; gap: 14px; align-items: flex-start; padding: 16px; }
 .pb details.mod > summary::-webkit-details-marker { display: none; }
 .pb .mt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -228,3 +228,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pb .track i, .pb .bartrack i { transition: none; }
 }
+
+/* Chrome rim (DESIGN.md): the 2px light edge along the top of each module and the backup panel. */
+.pb details.mod, .pb .out { position: relative; }
+.pb details.mod::before, .pb .out::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 2px; border-radius: 0 0 2px 2px; pointer-events: none; opacity: .7; background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); }

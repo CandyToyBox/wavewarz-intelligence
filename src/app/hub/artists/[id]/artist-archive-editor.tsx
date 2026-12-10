@@ -139,9 +139,9 @@ export function ArtistArchiveEditor({ artistId, bible, fields }: {
           const cls = 'w-full ww-field focus:outline-none focus:border-[#7ec1fb]'
           return (
             <div key={name} className={f.ta ? 'md:col-span-2' : ''}>
-              <label className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-1">{f.label}</label>
+              <label className="block text-[11px] uppercase tracking-widest text-muted-foreground mb-1">{f.label}</label>
               {!editing ? (
-                <p className={`text-sm whitespace-pre-wrap ${val ? 'text-white' : 'text-muted-foreground/40 italic'}`}>{val || 'not set'}</p>
+                <p className={`text-sm whitespace-pre-wrap ${val ? 'text-white' : 'text-muted-foreground italic'}`}>{val || 'not set'}</p>
               ) : f.ta ? (
                 <textarea value={val} onChange={e => setFlat(s => ({ ...s, [name]: e.target.value }))} rows={3} className={cls} />
               ) : f.select ? (
@@ -152,7 +152,7 @@ export function ArtistArchiveEditor({ artistId, bible, fields }: {
               ) : (
                 <input value={val} onChange={e => setFlat(s => ({ ...s, [name]: e.target.value }))} className={cls} />
               )}
-              {f.hint && editing && <p className="text-[10px] text-muted-foreground/60 mt-1">{f.hint}</p>}
+              {f.hint && editing && <p className="text-[11px] text-muted-foreground mt-1">{f.hint}</p>}
             </div>
           )
         })}
@@ -168,7 +168,7 @@ export function NeedsReviewToggle({ artistId, needsReview }: { artistId: string;
     <button
       onClick={() => startTransition(async () => { await upsertArtistBible(artistId, { needs_review: !needsReview }); router.refresh() })}
       disabled={pending}
-      className={`text-[10px] font-bold rounded px-2 py-1 border transition-colors ${
+      className={`text-[11px] font-bold rounded px-2 py-1 border transition-colors ${
         needsReview
           ? 'text-[#f2a74b] border-[#f2a74b]/40 bg-[#f2a74b]/10'
           : 'text-muted-foreground border-border hover:text-white'

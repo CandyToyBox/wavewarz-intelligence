@@ -149,7 +149,7 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
               return (
                 <div key={b.battle_id} className="grid grid-cols-[1fr_auto_auto_auto] items-center p-3 border-b border-border last:border-0 hover:bg-white/5 gap-4">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 rounded px-1.5 py-0.5 font-mono tracking-wider shrink-0">
+                    <span className="text-[11px] font-bold text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 rounded px-1.5 py-0.5 font-mono tracking-wider shrink-0">
                       VS
                     </span>
                     <div>
@@ -169,7 +169,7 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
                       ? 'bg-[#95fe7c]/20 text-[#95fe7c]'
                       : 'bg-red-500/20 text-red-400'
                   }`}>
-                    {b.status === 'ACTIVE' ? '● LIVE' : won ? 'WIN' : 'LOSS'}
+                    {b.status === 'ACTIVE' ? 'LIVE' : won ? 'WIN' : 'LOSS'}
                   </span>
                   <div className="text-right">
                     {b.youtube_replay_link ? (
@@ -231,7 +231,7 @@ function StatBox({ label, value, sub, highlight = false }: {
 }) {
   return (
     <div className="rounded-xl border border-border bg-[#0c121c] p-4">
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
+      <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
       <p className={`text-lg font-display font-bold ${highlight ? 'text-[#95fe7c]' : 'text-white'}`}>
         {value}
       </p>
@@ -305,11 +305,11 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-border bg-[#111827]">
-            <th className="text-left px-4 py-2.5 text-[10px] text-muted-foreground uppercase tracking-widest">#</th>
-            <th className="text-left px-4 py-2.5 text-[10px] text-muted-foreground uppercase tracking-widest">Song</th>
-            <th className="text-center px-4 py-2.5 text-[10px] text-muted-foreground uppercase tracking-widest">Record</th>
-            <th className="text-center px-4 py-2.5 text-[10px] text-muted-foreground uppercase tracking-widest">Win %</th>
-            <th className="text-right px-4 py-2.5 text-[10px] text-muted-foreground uppercase tracking-widest">Volume</th>
+            <th className="text-left px-4 py-2.5 text-[11px] text-muted-foreground uppercase tracking-widest">#</th>
+            <th className="text-left px-4 py-2.5 text-[11px] text-muted-foreground uppercase tracking-widest">Song</th>
+            <th className="text-center px-4 py-2.5 text-[11px] text-muted-foreground uppercase tracking-widest">Record</th>
+            <th className="text-center px-4 py-2.5 text-[11px] text-muted-foreground uppercase tracking-widest">Win %</th>
+            <th className="text-right px-4 py-2.5 text-[11px] text-muted-foreground uppercase tracking-widest">Volume</th>
           </tr>
         </thead>
         <tbody>
@@ -334,7 +334,7 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
                       ) : (
                         <span className="font-display font-bold text-white text-sm">{s.title}</span>
                       )}
-                      <span className="text-[10px] text-muted-foreground">{total} battles</span>
+                      <span className="text-[11px] text-muted-foreground">{total} battles</span>
                     </div>
                   </div>
                 </td>

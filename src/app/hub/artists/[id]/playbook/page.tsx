@@ -84,7 +84,7 @@ export default async function ArtistPlaybookReviewPage({ params }: { params: Pro
           <dl className="grid gap-2 sm:grid-cols-2">
             {extras.map(([k, v]) => (
               <div key={k} className="ww-op sm p-3">
-                <dt className="text-[10px] uppercase tracking-widest text-muted-foreground">{EXTRA_LABELS[k] ?? k}</dt>
+                <dt className="text-[11px] uppercase tracking-widest text-muted-foreground">{EXTRA_LABELS[k] ?? k}</dt>
                 <dd className="text-sm text-white whitespace-pre-wrap break-words mt-0.5">{String(v)}</dd>
               </div>
             ))}

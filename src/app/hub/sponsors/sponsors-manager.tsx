@@ -114,8 +114,8 @@ export function SponsorsManager({ properties }: { properties: SponsorProperty[] 
                         <p className="ww-op-k">{p.property_type}{p.partner_name && ` · ${p.partner_name}`}</p>
                       </div>
                       <div className="flex flex-col items-end gap-1 shrink-0">
-                        <button onClick={() => begin(p)} className="text-[10px] text-[#7ec1fb] hover:underline">edit</button>
-                        <button onClick={() => remove(p.id)} className="text-[10px] text-muted-foreground hover:text-red-400">delete</button>
+                        <button onClick={() => begin(p)} className="text-[11px] text-[#7ec1fb] hover:underline">edit</button>
+                        <button onClick={() => remove(p.id)} className="text-[11px] text-muted-foreground hover:text-red-400">delete</button>
                       </div>
                     </div>
                     {p.value_notes && <p className="text-xs text-muted-foreground mt-1.5">{p.value_notes}</p>}
@@ -129,7 +129,7 @@ export function SponsorsManager({ properties }: { properties: SponsorProperty[] 
                         <button
                           key={s}
                           onClick={() => quickStatus(p, s)}
-                          className="text-[10px] text-muted-foreground hover:text-white border border-border rounded px-1.5 py-0.5"
+                          className="text-[11px] text-muted-foreground hover:text-white border border-border rounded px-1.5 py-0.5"
                         >
                           → {s}
                         </button>
@@ -137,7 +137,7 @@ export function SponsorsManager({ properties }: { properties: SponsorProperty[] 
                     </div>
                   </div>
                 ))}
-                {items.length === 0 && <p className="text-xs text-muted-foreground/40 italic">none</p>}
+                {items.length === 0 && <p className="text-xs text-muted-foreground italic">none</p>}
               </div>
             </div>
           )

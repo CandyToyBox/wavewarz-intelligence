@@ -22,7 +22,7 @@ export default function WavIdPage() {
     <div className="max-w-4xl mx-auto py-12">
       <div className="mb-10 rounded-xl border border-actiongreen/30 bg-actiongreen/5 px-6 py-5">
         <p className="text-xs uppercase tracking-widest text-actiongreen font-semibold mb-2">Community Research &amp; Product Concept</p>
-        <p className="text-sm text-gray-300 leading-relaxed">
+        <p className="text-sm text-[#b6c3d1] leading-relaxed">
           WavID is a concept and research paper developed by <strong className="text-white">0xQuan93</strong>, with
           system formalization by REGALIA//89. It proposes turning an artist&apos;s verifiable WaveWarZ battle
           history — battles, wins, catalog, trading volume — into a persistent generative visual identity that
@@ -52,7 +52,7 @@ export default function WavIdPage() {
         <FullBleed>
           <WavIdEmbed src="/wavid-studio/index.html" title="WavID Browser Studio" />
         </FullBleed>
-        <p className="mt-3 text-xs text-muted-foreground/70">
+        <p className="mt-3 text-xs text-muted-foreground">
           Open source under the MIT License ·{' '}
           <a
             href="https://github.com/0xQuan93/WavID"

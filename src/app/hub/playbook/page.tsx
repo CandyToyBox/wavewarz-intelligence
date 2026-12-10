@@ -93,7 +93,7 @@ export default async function PlaybookInboxPage() {
         ) : (
           <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full text-sm">
-              <thead className="bg-[#111827] text-[10px] uppercase tracking-widest text-muted-foreground">
+              <thead className="bg-[#111827] text-[11px] uppercase tracking-widest text-muted-foreground">
                 <tr>
                   <th className="text-left px-3 py-2">Artist</th>
                   <th className="text-left px-3 py-2">Link</th>
@@ -114,7 +114,7 @@ export default async function PlaybookInboxPage() {
                       </td>
                       <td className="px-3 py-2 text-white">
                         {r.submitted}/{MODULES.length}
-                        {r.edited > 0 && <span className="ml-2 text-[10px] text-[#f2a74b]">{r.edited} edited since</span>}
+                        {r.edited > 0 && <span className="ml-2 text-[11px] text-[#f2a74b]">{r.edited} edited since</span>}
                       </td>
                       <td className={`px-3 py-2 font-bold ${r.toReview ? 'text-[#7ec1fb]' : 'text-muted-foreground'}`}>{r.toReview}</td>
                       <td className="px-3 py-2 text-xs text-muted-foreground">{fmt(lastAnswer.get(r.id))}</td>

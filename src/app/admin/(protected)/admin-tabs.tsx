@@ -94,7 +94,7 @@ export function AdminTabs({
           >
             <span>{t.label}</span>
             {t.badge && (
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${t.badgeColor}`}>
+              <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded border ${t.badgeColor}`}>
                 {t.badge}
               </span>
             )}
