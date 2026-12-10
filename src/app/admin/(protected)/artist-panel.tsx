@@ -170,7 +170,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
           </h3>
           {editing && (
             <div className="mb-4 p-3 bg-[#0c121c] rounded-lg">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Artist UUID</p>
+              <p className="ww-op-k mb-1">Artist UUID</p>
               <p className="font-mono text-xs text-[#7ec1fb] select-all">{editing}</p>
             </div>
           )}
@@ -215,14 +215,14 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
 
       {/* Artist list */}
       {filtered.length === 0 && (
-        <div className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground text-sm">
+        <div className="ww-op p-8 text-center text-muted-foreground text-sm">
           {list.length === 0 ? 'No artist profiles yet. Create one above.' : 'No results for that search.'}
         </div>
       )}
 
       <div className="space-y-3">
         {filtered.map(a => (
-          <div key={a.artist_id} className="rounded-xl border border-border bg-card overflow-hidden">
+          <div key={a.artist_id} className="ww-op flush">
             <div className="px-5 py-4 flex items-start gap-4">
               {/* Avatar */}
               <div className="shrink-0">
@@ -279,7 +279,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
 
             {/* Linked Wallets */}
             <div className="px-5 py-3 border-t border-border bg-[#0c121c]/50">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">Linked Wallets</p>
+              <p className="ww-op-k mb-2">Linked Wallets</p>
               <div className="flex flex-wrap gap-2 mb-2">
                 {a.wallets.length === 0 && (
                   <span className="text-xs text-muted-foreground italic">No linked wallets</span>
@@ -327,7 +327,7 @@ function Field({ label, value, onChange, placeholder, mono }: {
 }) {
   return (
     <div>
-      <label className="block text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{label}</label>
+      <label className="block ww-op-k mb-1">{label}</label>
       <input
         type="text"
         value={value}

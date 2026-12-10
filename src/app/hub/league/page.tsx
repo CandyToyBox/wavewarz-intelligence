@@ -50,7 +50,7 @@ export default async function HubLeaguePage() {
       {m.key === 'family' && (
         <dl className="grid gap-2 sm:grid-cols-2">
           {FAMILY.map(f => (
-            <div key={f} className="rounded-lg border border-border bg-[#0c121c]/40 p-3">
+            <div key={f} className="ww-op sm p-3">
               <dt className="font-display font-bold text-white">{f}</dt>
               <dd className={`text-xs mt-0.5 ${FAMILY_NOTES[f] ? 'text-muted-foreground' : 'text-[#f2a74b]'}`}>
                 {FAMILY_NOTES[f] ?? 'Description needed.'}
@@ -74,8 +74,8 @@ export default async function HubLeaguePage() {
           </p>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {computed.map(c => (
-              <div key={c.key} className="rounded-xl border border-border bg-[#111827] p-3">
-                <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{c.label}</p>
+              <div key={c.key} className="ww-op p-3">
+                <p className="ww-op-k">{c.label}</p>
                 <p className="text-lg font-display font-bold text-[#95fe7c] leading-tight mt-0.5">{c.value}</p>
                 {c.holder && <p className="text-sm text-white">{c.holder}</p>}
                 {c.detail && <p className="text-[11px] text-muted-foreground">{c.detail}</p>}
@@ -108,7 +108,7 @@ export default async function HubLeaguePage() {
   return (
     <div className="space-y-6">
       <section>
-        <h2 className="text-lg font-display font-bold text-white tracking-wide">WaveWarZ Archives</h2>
+        <h2 className="ww-op-h2">WaveWarZ Archives</h2>
         <p className="text-xs text-muted-foreground mb-3">
           The league-wide record of who we are, what we stand for and what has happened. Every file added here says why it is here.
         </p>

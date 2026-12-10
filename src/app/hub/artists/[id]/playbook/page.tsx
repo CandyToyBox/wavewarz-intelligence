@@ -79,11 +79,11 @@ export default async function ArtistPlaybookReviewPage({ params }: { params: Pro
 
       {extras.length > 0 && (
         <section className="space-y-2">
-          <h3 className="text-lg font-display font-bold text-white tracking-wide">Playbook extras</h3>
+          <h3 className="ww-op-h2">Playbook extras</h3>
           <p className="text-xs text-muted-foreground">Accepted answers that have no Artist Archive field of their own.</p>
           <dl className="grid gap-2 sm:grid-cols-2">
             {extras.map(([k, v]) => (
-              <div key={k} className="rounded-lg border border-border bg-[#111827] p-3">
+              <div key={k} className="ww-op sm p-3">
                 <dt className="text-[10px] uppercase tracking-widest text-muted-foreground">{EXTRA_LABELS[k] ?? k}</dt>
                 <dd className="text-sm text-white whitespace-pre-wrap break-words mt-0.5">{String(v)}</dd>
               </div>

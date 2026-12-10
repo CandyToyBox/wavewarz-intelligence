@@ -84,7 +84,7 @@ export function SchedulePanel({ clips }: { clips: ScheduleClip[] }) {
 
       {/* ── Empty state ── */}
       {upcoming.length === 0 && (
-        <div className="rounded-xl border border-border bg-card p-8 text-center space-y-2">
+        <div className="ww-op p-8 text-center space-y-2">
           <p className="text-white font-display font-bold text-xl">Queue is clear</p>
           <p className="text-sm text-muted-foreground">
             No approved clips with a future schedule. Approve clips from the Community Clips tab to populate the queue.
@@ -100,7 +100,7 @@ export function SchedulePanel({ clips }: { clips: ScheduleClip[] }) {
       {/* ── Recently posted ── */}
       {recentPosted.length > 0 && (
         <div>
-          <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-3">
+          <p className="ww-op-k mb-3">
             Recently Posted (last 48h)
           </p>
           <div className="space-y-2">
@@ -120,8 +120,8 @@ export function SchedulePanel({ clips }: { clips: ScheduleClip[] }) {
 function DensityBar({ bars }: { bars: { label: string; day: string; count: number; isToday: boolean }[] }) {
   const max = Math.max(...bars.map(b => b.count), 1)
   return (
-    <div className="rounded-xl border border-border bg-card p-4">
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-4">
+    <div className="ww-op p-4">
+      <p className="ww-op-k mb-4">
         Next 7 Days — Post Density
       </p>
       <div className="flex items-end gap-2 h-16">
@@ -270,7 +270,7 @@ function StatCard({
     : 'border-border'
   return (
     <div className={`rounded-xl border bg-card p-4 ${border}`}>
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
+      <p className="ww-op-k mb-1">{label}</p>
       <p className={`text-2xl font-display font-bold ${valColor}`}>{value}</p>
       <p className="text-[10px] text-muted-foreground/60 mt-0.5">{sub}</p>
     </div>

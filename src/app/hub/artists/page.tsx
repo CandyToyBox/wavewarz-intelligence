@@ -65,7 +65,7 @@ export default async function HubArtists() {
           <Link
             key={a.id}
             href={`/hub/artists/${a.id}`}
-            className="rounded-xl border border-border bg-[#111827] hover:border-[#7ec1fb]/40 p-4 transition-colors"
+            className="ww-op hover:border-[#7ec1fb]/40 p-4 transition-colors"
           >
             <div className="flex items-start gap-3 mb-2">
               <HubAvatar name={a.name} pfpUrl={a.pfpUrl} twitterHandle={a.twitter} size={44} />

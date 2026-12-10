@@ -100,11 +100,11 @@ export function StorylinesManager({
           <h3 className="text-sm font-display font-bold text-white tracking-wide mb-2">{group.label} ({group.items.length})</h3>
           <div className="grid gap-2 md:grid-cols-2">
             {group.items.map(s => (
-              <div key={s.id} className="rounded-xl border border-border bg-[#111827] p-3">
+              <div key={s.id} className="ww-op p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-sm font-display font-bold text-white">{s.title}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-widest">
+                    <p className="ww-op-k">
                       {s.type}
                       {s.artist_a_id && ` · ${nameById.get(s.artist_a_id) ?? '?'}`}
                       {s.artist_b_id && ` vs ${nameById.get(s.artist_b_id) ?? '?'}`}
@@ -140,9 +140,9 @@ function Editor({ draft, setDraft, artists, types, pending, onCancel, onSave }: 
   onSave: () => void
 }) {
   const set = (patch: Partial<Storyline>) => setDraft(d => ({ ...d, ...patch }))
-  const input = 'w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]'
+  const input = 'w-full ww-field focus:outline-none focus:border-[#7ec1fb]'
   return (
-    <div className="rounded-xl border border-[#7ec1fb]/30 bg-[#111827] p-4 grid gap-3 md:grid-cols-2">
+    <div className="ww-op blue p-4 grid gap-3 md:grid-cols-2">
       <input placeholder="Title" value={draft.title} onChange={e => set({ title: e.target.value })} className={`${input} md:col-span-2`} />
       <select value={draft.type ?? ''} onChange={e => set({ type: e.target.value })} className={input}>
         {types.map(t => <option key={t} value={t}>{t}</option>)}

@@ -69,7 +69,7 @@ export function SponsorsManager({ properties }: { properties: SponsorProperty[] 
     startTransition(async () => { await deleteSponsorProperty(id); router.refresh() })
   }
 
-  const input = 'w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]'
+  const input = 'w-full ww-field focus:outline-none focus:border-[#7ec1fb]'
 
   return (
     <div className="space-y-5">
@@ -78,7 +78,7 @@ export function SponsorsManager({ properties }: { properties: SponsorProperty[] 
       </div>
 
       {editing && (
-        <div className="rounded-xl border border-[#7ec1fb]/30 bg-[#111827] p-4 grid gap-3 md:grid-cols-2">
+        <div className="ww-op blue p-4 grid gap-3 md:grid-cols-2">
           <input placeholder="Property name" value={draft.property_name} onChange={e => setDraft(d => ({ ...d, property_name: e.target.value }))} className={`${input} md:col-span-2`} />
           <select value={draft.property_type} onChange={e => setDraft(d => ({ ...d, property_type: e.target.value }))} className={input}>
             {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
@@ -104,14 +104,14 @@ export function SponsorsManager({ properties }: { properties: SponsorProperty[] 
           const items = properties.filter(p => p.status === col.status)
           return (
             <div key={col.status} className={`rounded-xl border ${col.accent} bg-[#0c121c]/40 p-3`}>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{col.label} ({items.length})</p>
+              <p className="ww-op-k mb-2">{col.label} ({items.length})</p>
               <div className="space-y-2">
                 {items.map(p => (
-                  <div key={p.id} className="rounded-lg border border-border bg-[#111827] p-3">
+                  <div key={p.id} className="ww-op sm p-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="text-sm font-display font-bold text-white">{p.property_name}</p>
-                        <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{p.property_type}{p.partner_name && ` · ${p.partner_name}`}</p>
+                        <p className="ww-op-k">{p.property_type}{p.partner_name && ` · ${p.partner_name}`}</p>
                       </div>
                       <div className="flex flex-col items-end gap-1 shrink-0">
                         <button onClick={() => begin(p)} className="text-[10px] text-[#7ec1fb] hover:underline">edit</button>

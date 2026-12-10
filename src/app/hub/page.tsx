@@ -86,13 +86,13 @@ export default async function HubHome() {
 
       {/* What is next: only what still needs doing */}
       <section>
-        <h2 className="text-lg font-display font-bold text-white tracking-wide mb-1">Up Next</h2>
+        <h2 className="ww-op-h2 mb-1">Up Next</h2>
         <p className="text-xs text-muted-foreground mb-3">
           Finished modules are hidden on their pages. This is what is still open.
         </p>
         <div className="grid gap-3 md:grid-cols-3">
-          <div className="rounded-xl border border-border bg-[#111827] p-4">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">WaveWarZ Archives</p>
+          <div className="ww-op p-4">
+            <p className="ww-op-k mb-1">WaveWarZ Archives</p>
             {nextLeague ? (
               <>
                 <p className="font-display font-bold text-white">{nextLeague.title}</p>
@@ -101,8 +101,8 @@ export default async function HubHome() {
               </>
             ) : <p className="text-sm text-[#95fe7c]">All league modules complete</p>}
           </div>
-          <div className="rounded-xl border border-border bg-[#111827] p-4">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Artist modules (all {artists.length} artists)</p>
+          <div className="ww-op p-4">
+            <p className="ww-op-k mb-1">Artist modules (all {artists.length} artists)</p>
             <ul className="space-y-0.5">
               {artistModuleCounts.map(m => (
                 <li key={m.key} className="text-xs flex items-center justify-between gap-2">
@@ -113,8 +113,8 @@ export default async function HubHome() {
             </ul>
             <Link href="/hub/artists" className="text-xs text-[#7ec1fb] hover:underline mt-2 inline-block">Artists →</Link>
           </div>
-          <div className="rounded-xl border border-border bg-[#111827] p-4">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">Flywheel stages</p>
+          <div className="ww-op p-4">
+            <p className="ww-op-k mb-1">Flywheel stages</p>
             <p className="font-display font-bold text-white">{eventStagesDone} stages complete across {events.length} events</p>
             <p className="text-xs text-muted-foreground mt-0.5">{EVENT_MODULES.map(m => m.title.split(' and ')[0]).join(' · ')}</p>
             <Link href="/hub/events" className="text-xs text-[#7ec1fb] hover:underline mt-2 inline-block">Events →</Link>
@@ -127,10 +127,10 @@ export default async function HubHome() {
 
       {/* Library structure */}
       <section>
-        <h2 className="text-lg font-display font-bold text-white tracking-wide mb-3">Content Library</h2>
+        <h2 className="ww-op-h2 mb-3">Content Library</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {Object.entries(LIBRARY).map(([folder, subs]) => (
-            <div key={folder} className="rounded-xl border border-border bg-[#111827] p-4">
+            <div key={folder} className="ww-op p-4">
               <p className="font-mono text-xs text-[#7ec1fb] mb-3">{folder}</p>
               <ul className="space-y-1">
                 {subs.map(s => (
@@ -147,7 +147,7 @@ export default async function HubHome() {
       {/* Artists */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-display font-bold text-white tracking-wide">Artist Files</h2>
+          <h2 className="ww-op-h2">Artist Files</h2>
           <Link href="/hub/artists" className="text-xs text-[#7ec1fb] hover:underline">All artists →</Link>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -155,7 +155,7 @@ export default async function HubHome() {
             <Link
               key={a.id}
               href={`/hub/artists/${a.id}`}
-              className="rounded-lg border border-border bg-[#111827] hover:border-[#7ec1fb]/40 p-3 transition-colors"
+              className="ww-op sm hover:border-[#7ec1fb]/40 p-3 transition-colors"
             >
               <div className="flex items-center gap-2.5 mb-2">
                 {a.rank && <span className="text-xs font-mono text-muted-foreground w-6 shrink-0">#{a.rank}</span>}
@@ -172,10 +172,10 @@ export default async function HubHome() {
       {/* Events */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-display font-bold text-white tracking-wide">Event Files</h2>
+          <h2 className="ww-op-h2">Event Files</h2>
           <Link href="/hub/events" className="text-xs text-[#7ec1fb] hover:underline">All events →</Link>
         </div>
-        <div className="rounded-xl border border-border bg-[#111827] overflow-hidden">
+        <div className="ww-op flush">
           {events.slice(0, 8).map(e => (
             <Link
               key={e.slug}
@@ -210,7 +210,7 @@ export default async function HubHome() {
       {/* Sponsor snapshot */}
       <section>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-lg font-display font-bold text-white tracking-wide">Sponsor Inventory</h2>
+          <h2 className="ww-op-h2">Sponsor Inventory</h2>
           <Link href="/hub/sponsors" className="text-xs text-[#7ec1fb] hover:underline">Manage →</Link>
         </div>
         <div className="grid grid-cols-3 gap-3">
@@ -225,8 +225,8 @@ export default async function HubHome() {
 
 function Kpi({ label, value, sub, href }: { label: string; value: string; sub: string; href?: string }) {
   const inner = (
-    <div className="rounded-xl border border-border bg-[#111827] p-4 h-full">
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">{label}</p>
+    <div className="ww-op p-4 h-full">
+      <p className="ww-op-k mb-2">{label}</p>
       <p className="text-2xl font-display font-bold text-[#95fe7c]">{value}</p>
       <p className="text-xs text-muted-foreground mt-0.5">{sub}</p>
     </div>

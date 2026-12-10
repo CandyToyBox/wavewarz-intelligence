@@ -96,7 +96,7 @@ export function AssetManager({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-display font-bold text-white tracking-wide">{heading}</h2>
+        <h2 className="ww-op-h2">{heading}</h2>
         <button
           onClick={() => setAdding(a => !a)}
           className="text-xs font-bold text-[#0d1321] bg-[#95fe7c] hover:bg-[#95fe7c]/90 px-3 py-1.5 rounded"
@@ -106,13 +106,13 @@ export function AssetManager({
       </div>
 
       {adding && (
-        <div className="rounded-xl border border-[#7ec1fb]/30 bg-[#111827] p-4 grid gap-3 md:grid-cols-2">
+        <div className="ww-op blue p-4 grid gap-3 md:grid-cols-2">
           <label className="text-xs text-muted-foreground">
             Category
             <select
               value={form.category}
               onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
-              className="mt-1 w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+              className="mt-1 w-full ww-field"
             >
               {categories.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
@@ -122,7 +122,7 @@ export function AssetManager({
             <select
               value={form.franchise}
               onChange={e => setForm(f => ({ ...f, franchise: e.target.value }))}
-              className="mt-1 w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+              className="mt-1 w-full ww-field"
             >
               {FRANCHISES.map(c => <option key={c} value={c}>{c || '—'}</option>)}
             </select>
@@ -132,7 +132,7 @@ export function AssetManager({
             <input
               value={form.title}
               onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-              className="mt-1 w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+              className="mt-1 w-full ww-field"
             />
           </label>
           <label className="text-xs text-muted-foreground md:col-span-2">
@@ -140,7 +140,7 @@ export function AssetManager({
             <input
               value={form.url}
               onChange={e => setForm(f => ({ ...f, url: e.target.value }))}
-              className="mt-1 w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+              className="mt-1 w-full ww-field"
             />
           </label>
           <label className="text-xs text-muted-foreground md:col-span-2">
@@ -149,7 +149,7 @@ export function AssetManager({
               value={form.why_added}
               onChange={e => setForm(f => ({ ...f, why_added: e.target.value }))}
               rows={2}
-              className="mt-1 w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+              className="mt-1 w-full ww-field"
             />
           </label>
           <div className="md:col-span-2">
@@ -177,7 +177,7 @@ export function AssetManager({
             <select
               value={form.asset_type}
               onChange={e => setForm(f => ({ ...f, asset_type: e.target.value }))}
-              className="mt-1 w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+              className="mt-1 w-full ww-field"
             >
               {ASSET_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
             </select>
@@ -187,7 +187,7 @@ export function AssetManager({
             <input
               value={form.notes}
               onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
-              className="mt-1 w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white"
+              className="mt-1 w-full ww-field"
             />
           </label>
           <div className="md:col-span-2 flex items-center gap-3">
@@ -205,7 +205,7 @@ export function AssetManager({
 
       <div className="grid gap-3 md:grid-cols-2">
         {[...byCategory.entries()].map(([cat, items]) => (
-          <div key={cat} className="rounded-xl border border-border bg-[#111827] p-3">
+          <div key={cat} className="ww-op p-3">
             <p className="font-mono text-xs text-[#7ec1fb] mb-2">{cat}</p>
             {items.length === 0 ? (
               <p className="text-xs text-muted-foreground/40 italic">empty</p>

@@ -113,7 +113,7 @@ export function ClipsPanel({ clips }: { clips: ClipRow[] }) {
             <p className={`text-2xl font-display font-bold ${STATUS_COLORS[s].split(' ')[0]}`}>
               {counts[s]}
             </p>
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest mt-1 leading-tight">
+            <p className="ww-op-k mt-1 leading-tight">
               {STATUS_LABELS[s]}
             </p>
           </button>
@@ -155,7 +155,7 @@ export function ClipsPanel({ clips }: { clips: ClipRow[] }) {
 
       {/* Empty state */}
       {displayed.length === 0 && (
-        <div className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground text-sm">
+        <div className="ww-op p-8 text-center text-muted-foreground text-sm">
           {filter === 'all'
             ? 'No clips submitted yet.'
             : `No ${STATUS_LABELS[filter as ClipStatus].toLowerCase()} clips.`}
@@ -367,7 +367,7 @@ function ClipCard({
 
           {/* Caption editor */}
           <div>
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-4">
+            <p className="ww-op-k mb-4">
               AI Captions — edit before posting
             </p>
             <div className="space-y-3">
@@ -413,7 +413,7 @@ function ClipCard({
 
             {/* Platform toggles */}
             <div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-3">
+              <p className="ww-op-k mb-3">
                 Platforms
               </p>
               <div className="flex gap-2 flex-wrap">
@@ -441,7 +441,7 @@ function ClipCard({
 
             {/* Schedule picker */}
             <div>
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-3">
+              <p className="ww-op-k mb-3">
                 Schedule (your local time)
               </p>
               <input
