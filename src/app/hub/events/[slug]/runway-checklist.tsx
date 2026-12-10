@@ -72,7 +72,7 @@ export function RunwayChecklist({ slug, runway, keys, title = 'Promotion Runway'
                   </svg>
                 )}
               </span>
-              <span className="text-[10px] font-mono text-[#7ec1fb] w-14 shrink-0">{item.when}</span>
+              <span className="text-[11px] font-mono text-[#7ec1fb] w-14 shrink-0">{item.when}</span>
               <span className={`text-sm ${state[item.key] ? 'text-muted-foreground line-through' : 'text-white'}`}>
                 {item.label}
               </span>

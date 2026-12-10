@@ -12,7 +12,7 @@ export default function VoterGuidePage() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-bold text-white">Voter Onboarding Guide</h1>
-          <p className="text-sm text-gray-400">Produced by Web3 Metal — a free, no-crypto-experience-needed walkthrough to get ready for battle night.</p>
+          <p className="text-sm text-[#8d9bb0]">Produced by Web3 Metal — a free, no-crypto-experience-needed walkthrough to get ready for battle night.</p>
         </div>
         <a
           href="/voter-guide-embed/index.html"

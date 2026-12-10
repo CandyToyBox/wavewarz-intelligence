@@ -111,9 +111,9 @@ export function StorylinesManager({
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    {s.needs_review && <span className="text-[9px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 bg-[#f2a74b]/10 rounded px-1">REVIEW</span>}
-                    <button onClick={() => begin(s)} className="text-[10px] text-[#7ec1fb] hover:underline">edit</button>
-                    <button onClick={() => remove(s.id)} className="text-[10px] text-muted-foreground hover:text-red-400">delete</button>
+                    {s.needs_review && <span className="text-[11px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 bg-[#f2a74b]/10 rounded px-1">REVIEW</span>}
+                    <button onClick={() => begin(s)} className="text-[11px] text-[#7ec1fb] hover:underline">edit</button>
+                    <button onClick={() => remove(s.id)} className="text-[11px] text-muted-foreground hover:text-red-400">delete</button>
                   </div>
                 </div>
                 {s.summary && <p className="text-xs text-muted-foreground mt-1.5">{s.summary}</p>}
@@ -122,7 +122,7 @@ export function StorylinesManager({
                 )}
               </div>
             ))}
-            {group.items.length === 0 && <p className="text-xs text-muted-foreground/40 italic">none</p>}
+            {group.items.length === 0 && <p className="text-xs text-muted-foreground italic">none</p>}
           </div>
         </section>
       ))}

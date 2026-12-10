@@ -104,7 +104,7 @@ function RecordBadge({ wins, losses }: { wins: number; losses: number }) {
         <span className="text-muted-foreground mx-0.5">–</span>
         <span className="text-red-400 font-bold">{losses}L</span>
       </p>
-      <p className="text-[9px] font-mono text-muted-foreground mt-0.5">{winPct}% win rate</p>
+      <p className="text-[11px] font-mono text-muted-foreground mt-0.5">{winPct}% win rate</p>
     </div>
   )
 }
@@ -115,7 +115,7 @@ function VolDisplay({ sol }: { sol: number }) {
   return (
     <div className="text-right shrink-0 min-w-[52px]">
       <p className="text-xs font-mono text-[#7ec1fb] font-bold leading-tight">{formatVol(sol)}</p>
-      <p className="text-[9px] font-mono text-muted-foreground mt-0.5">SOL</p>
+      <p className="text-[11px] font-mono text-muted-foreground mt-0.5">SOL</p>
     </div>
   )
 }
@@ -123,7 +123,7 @@ function VolDisplay({ sol }: { sol: number }) {
 // ─── Heat bar ─────────────────────────────────────────────────────────────────
 
 function HeatBar({ heat }: { heat: number }) {
-  const color = heat > 66 ? '#95fe7c' : heat > 33 ? '#7ec1fb' : '#374151'
+  const color = heat > 66 ? '#95fe7c' : heat > 33 ? '#7ec1fb' : '#2c3746'
   const label = heat > 66 ? 'HOT' : heat > 33 ? 'WARM' : 'COOL'
   const labelColor = heat > 66 ? '#95fe7c' : heat > 33 ? '#7ec1fb' : '#4b5563'
   return (
@@ -135,7 +135,7 @@ function HeatBar({ heat }: { heat: number }) {
             style={{ width: `${heat}%`, background: color, boxShadow: heat > 50 ? `0 0 6px ${color}80` : 'none' }}
           />
         </div>
-        <span className="text-[8px] font-bold tracking-widest" style={{ color: labelColor }}>{label}</span>
+        <span className="text-[11px] font-bold tracking-widest" style={{ color: labelColor }}>{label}</span>
       </div>
     </Tip>
   )
@@ -192,18 +192,18 @@ function SongRow({
             className="font-display font-bold text-white hover:text-[#7ec1fb] transition-colors text-sm leading-tight flex items-center gap-1 group"
           >
             <span className="truncate">{song.songTitle}</span>
-            <span className="text-[10px] text-[#7ec1fb] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+            <span className="text-[11px] text-[#7ec1fb] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
           </a>
         ) : (
           <p className="font-display font-bold text-white text-sm truncate leading-tight">{song.songTitle}</p>
         )}
         <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
           {song.handle && (
-            <span className="text-[10px] text-muted-foreground">@{song.handle}</span>
+            <span className="text-[11px] text-muted-foreground">@{song.handle}</span>
           )}
           {song.genre && (
             <span
-              className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded"
+              className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded"
               style={{ backgroundColor: `${color}15`, color, border: `1px solid ${color}25` }}
             >
               {song.genre}
@@ -273,7 +273,7 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
               Quick Battle <span className="text-[#7ec1fb]">Charts</span>
             </h2>
             <Tip text="Song vs Song — winner decided by Poll + Charts (SOL) + DJ Wavy AI Judge, 2 out of 3">
-              <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-[#7ec1fb]/40 bg-[#7ec1fb]/10 text-[#7ec1fb] cursor-help">
+              <span className="text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded border border-[#7ec1fb]/40 bg-[#7ec1fb]/10 text-[#7ec1fb] cursor-help">
                 QUICK BATTLES
               </span>
             </Tip>
@@ -326,7 +326,7 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
         </Tip>
 
         {/* Live context pill */}
-        <span className="ml-auto text-[10px] text-muted-foreground font-mono hidden sm:block">
+        <span className="ml-auto text-[11px] text-muted-foreground font-mono hidden sm:block">
           {showGenre
             ? `${genreGroups.length} genres charting`
             : `Top ${top.length} of ${songs.filter(s => s.battles.some(b => new Date(b.createdAt).getTime() >= cutoffMs(period))).length} songs`
@@ -337,15 +337,15 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
       {/* ── Legend bar — trending view only ─────────────────────────────────── */}
       {!showGenre && (
         <div className="flex items-center gap-4 mb-3 px-1">
-          <span className="text-[9px] text-muted-foreground uppercase tracking-widest shrink-0">Heat:</span>
+          <span className="text-[11px] text-muted-foreground uppercase tracking-widest shrink-0">Heat:</span>
           {[
             { color: '#95fe7c', label: 'Hot  66+' },
             { color: '#7ec1fb', label: 'Warm 33+' },
-            { color: '#374151', label: 'Cool  0+' },
+            { color: '#2c3746', label: 'Cool  0+' },
           ].map(({ color, label }) => (
             <div key={label} className="flex items-center gap-1.5">
               <div className="w-2.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
-              <span className="text-[9px] font-mono text-muted-foreground">{label}</span>
+              <span className="text-[11px] font-mono text-muted-foreground">{label}</span>
             </div>
           ))}
         </div>
@@ -358,10 +358,10 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
         <div className="flex items-center gap-3 px-4 py-2 bg-[#0c121c]/80 border-b border-border">
           <span className="w-7 shrink-0" />
           <span className="w-10 shrink-0" />
-          <span className="flex-1 text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Song</span>
-          {!showGenre && <span className="hidden sm:block w-20 text-[9px] font-bold uppercase tracking-widest text-muted-foreground text-right shrink-0">Heat</span>}
-          <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground text-right shrink-0 w-16">Record</span>
-          <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground text-right shrink-0 w-14">
+          <span className="flex-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Song</span>
+          {!showGenre && <span className="hidden sm:block w-20 text-[11px] font-bold uppercase tracking-widest text-muted-foreground text-right shrink-0">Heat</span>}
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground text-right shrink-0 w-16">Record</span>
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground text-right shrink-0 w-14">
             <Tip text="Total SOL traded by fans backing this song in the selected period">Volume</Tip>
           </span>
         </div>
@@ -393,19 +393,19 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
                       <a href={song.musicLink} target="_blank" rel="noreferrer"
                         className="font-display font-bold text-white hover:text-[#7ec1fb] transition-colors text-sm truncate flex items-center gap-1 group">
                         <span className="truncate">{song.songTitle}</span>
-                        <span className="text-[10px] text-[#7ec1fb] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                        <span className="text-[11px] text-[#7ec1fb] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
                       </a>
                     ) : (
                       <p className="font-display font-bold text-white text-sm truncate">{song.songTitle}</p>
                     )}
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <span
-                        className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded"
+                        className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded"
                         style={{ backgroundColor: `${letterColor(genre.charAt(0))}18`, color: letterColor(genre.charAt(0)), border: `1px solid ${letterColor(genre.charAt(0))}25` }}
                       >
                         {genre}
                       </span>
-                      {song.handle && <span className="text-[10px] text-muted-foreground">@{song.handle}</span>}
+                      {song.handle && <span className="text-[11px] text-muted-foreground">@{song.handle}</span>}
                     </div>
                   </div>
                   <RecordBadge wins={song.wins} losses={song.losses} />
@@ -435,7 +435,7 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
 
       {/* ── Footer ──────────────────────────────────────────────────────────── */}
       <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 px-1">
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-[11px] text-muted-foreground">
           Rankings update as battles settle · Winner = Poll + Charts + DJ Wavy, 2/3 wins
         </p>
         <Link
@@ -466,7 +466,7 @@ function EmptyState({ period }: { period: Period }) {
       <p className="text-sm text-muted-foreground text-center">
         No quick battles in {PERIOD_META[period].desc.toLowerCase()} yet.
       </p>
-      <p className="text-[11px] text-muted-foreground/60 text-center">
+      <p className="text-[11px] text-muted-foreground text-center">
         Battles go live every weeknight at 8:30 PM EST
       </p>
     </div>

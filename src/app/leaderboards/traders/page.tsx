@@ -74,7 +74,7 @@ export default async function TradersLeaderboardPage() {
         </RankPanel>
       )}
 
-      <p className="text-[10px] text-muted-foreground text-center">
+      <p className="text-[11px] text-muted-foreground text-center">
         Trade data sourced from WaveWarZ onchain records. Net SOL needs the buy and sell side of each trade.
       </p>
       <TraderNote />

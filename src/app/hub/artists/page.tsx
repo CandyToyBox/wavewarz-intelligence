@@ -76,7 +76,7 @@ export default async function HubArtists() {
                     {a.name}
                   </span>
                   {a.needsReview && (
-                    <span className="text-[9px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 bg-[#f2a74b]/10 rounded px-1.5 py-0.5 shrink-0">
+                    <span className="text-[11px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 bg-[#f2a74b]/10 rounded px-1.5 py-0.5 shrink-0">
                       REVIEW
                     </span>
                   )}
@@ -86,7 +86,7 @@ export default async function HubArtists() {
                   {a.twitter && ` · @${a.twitter}`}
                 </p>
                 {(a.founding || a.batch) && (
-                  <p className="text-[10px] text-[#95fe7c] mt-0.5">
+                  <p className="text-[11px] text-[#95fe7c] mt-0.5">
                     {a.founding ? 'FOUNDING ARTIST' : ''}{a.founding && a.batch ? ' · ' : ''}{a.batch ? `BATCH ${a.batch}` : ''}
                   </p>
                 )}
@@ -98,7 +98,7 @@ export default async function HubArtists() {
               </div>
               <span className="text-xs text-muted-foreground w-9 text-right">{a.completeness}%</span>
             </div>
-            <p className="text-[10px] text-muted-foreground mt-1.5">{a.modulesDone}/{ARTIST_MODULES.length} modules complete</p>
+            <p className="text-[11px] text-muted-foreground mt-1.5">{a.modulesDone}/{ARTIST_MODULES.length} modules complete</p>
           </Link>
         ))}
       </div>

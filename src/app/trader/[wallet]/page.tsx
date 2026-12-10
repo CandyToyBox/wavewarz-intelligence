@@ -119,7 +119,7 @@ export default async function TraderPage({ params }: Props) {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#7ec1fb] mb-1">Trader Profile</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#7ec1fb] mb-1">Trader Profile</p>
           <h1 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight font-mono break-all">
             {wallet}
           </h1>
@@ -127,13 +127,13 @@ export default async function TraderPage({ params }: Props) {
             <a
               href={`https://solscan.io/account/${wallet}`}
               target="_blank" rel="noreferrer"
-              className="text-[10px] text-[#7ec1fb] border border-[#7ec1fb]/20 px-2 py-0.5 rounded hover:bg-[#7ec1fb]/10 transition-colors"
+              className="text-[11px] text-[#7ec1fb] border border-[#7ec1fb]/20 px-2 py-0.5 rounded hover:bg-[#7ec1fb]/10 transition-colors"
             >
               Solscan ↗
             </a>
             <a
               href={`/claim?wallet=${wallet}`}
-              className="text-[10px] text-muted-foreground border border-border px-2 py-0.5 rounded hover:text-white transition-colors"
+              className="text-[11px] text-muted-foreground border border-border px-2 py-0.5 rounded hover:text-white transition-colors"
             >
               Claim funds
             </a>
@@ -196,16 +196,16 @@ export default async function TraderPage({ params }: Props) {
                 <div key={bid} className="px-5 py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="shrink-0">
-                      {won === true && <span title="The side this wallet backed won the battle" className="text-[9px] font-bold uppercase tracking-widest text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 px-1.5 py-0.5 rounded">Winning side</span>}
-                      {won === false && <span title="The side this wallet backed lost the battle" className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 border border-border px-1.5 py-0.5 rounded">Other side</span>}
-                      {won === null && <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 border border-border px-1.5 py-0.5 rounded">—</span>}
+                      {won === true && <span title="The side this wallet backed won the battle" className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 px-1.5 py-0.5 rounded">Winning side</span>}
+                      {won === false && <span title="The side this wallet backed lost the battle" className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 border border-border px-1.5 py-0.5 rounded">Other side</span>}
+                      {won === null && <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 border border-border px-1.5 py-0.5 rounded">—</span>}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <Link href={`/battles/${bid}`} className="font-display font-bold text-white hover:text-[#7ec1fb] transition-colors text-sm">
                           Battle #{bid}
                         </Link>
-                        <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
+                        <span className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
                           style={{ color: typeColor, borderColor: `${typeColor}30`, backgroundColor: `${typeColor}10` }}>
                           {typeLabel}
                         </span>
@@ -217,7 +217,7 @@ export default async function TraderPage({ params }: Props) {
                   </div>
                   <div className="text-right shrink-0">
                     <p className="font-mono text-xs text-white">{formatSol(totalForBattle)} SOL</p>
-                    <p className="text-[10px] text-muted-foreground">{battleTrades.length} trade{battleTrades.length !== 1 ? 's' : ''}</p>
+                    <p className="text-[11px] text-muted-foreground">{battleTrades.length} trade{battleTrades.length !== 1 ? 's' : ''}</p>
                   </div>
                 </div>
               )
@@ -237,10 +237,10 @@ export default async function TraderPage({ params }: Props) {
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-border bg-[#0c121c]">
-                  <th className="text-left px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Battle</th>
-                  <th className="text-left px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Type</th>
-                  <th className="text-right px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Amount</th>
-                  <th className="text-right px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground hidden sm:table-cell">Time</th>
+                  <th className="text-left px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Battle</th>
+                  <th className="text-left px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Type</th>
+                  <th className="text-right px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Amount</th>
+                  <th className="text-right px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground hidden sm:table-cell">Time</th>
                 </tr>
               </thead>
               <tbody>
@@ -257,7 +257,7 @@ export default async function TraderPage({ params }: Props) {
                         ) : '—'}
                       </td>
                       <td className="px-4 py-2.5">
-                        <span className={`text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border ${
+                        <span className={`text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border ${
                           isClaim
                             ? 'text-[#f2a74b] border-[#f2a74b]/30 bg-[#f2a74b]/10'
                             : isBuy
@@ -280,7 +280,7 @@ export default async function TraderPage({ params }: Props) {
             </table>
           </div>
           {trades.length > 50 && (
-            <p className="px-5 py-3 text-[10px] text-muted-foreground border-t border-border">
+            <p className="px-5 py-3 text-[11px] text-muted-foreground border-t border-border">
               Showing 50 of {trades.length} trades
             </p>
           )}
@@ -305,9 +305,9 @@ function StatCard({ label, value, sub, accent }: {
 }) {
   return (
     <div className="rounded-xl border border-border bg-card p-4">
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
+      <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
       <p className="font-mono text-sm font-bold" style={{ color: accent ?? '#ffffff' }}>{value}</p>
-      {sub && <p className="text-[10px] text-muted-foreground mt-0.5">{sub}</p>}
+      {sub && <p className="text-[11px] text-muted-foreground mt-0.5">{sub}</p>}
     </div>
   )
 }

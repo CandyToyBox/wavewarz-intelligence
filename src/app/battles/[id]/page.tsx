@@ -222,15 +222,15 @@ export default async function BattleDetailPage({ params }: Props) {
       <div className="flex flex-wrap items-start gap-4 justify-between">
         <div>
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <Badge style={{ backgroundColor: `${typeColor}20`, color: typeColor, borderColor: `${typeColor}40` }} className="border text-[10px] font-bold tracking-widest">
+            <Badge style={{ backgroundColor: `${typeColor}20`, color: typeColor, borderColor: `${typeColor}40` }} className="border text-[11px] font-bold tracking-widest">
               {typeLabel.toUpperCase()}
             </Badge>
             {isSplitTie ? (
-              <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/30 text-[10px] font-bold tracking-widest">SPLIT — TIE</Badge>
+              <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/30 text-[11px] font-bold tracking-widest">SPLIT — TIE</Badge>
             ) : isSettled ? (
-              <Badge className="bg-[#95fe7c]/20 text-[#95fe7c] border border-[#95fe7c]/40 text-[10px] font-bold tracking-widest">SETTLED</Badge>
+              <Badge className="bg-[#95fe7c]/20 text-[#95fe7c] border border-[#95fe7c]/40 text-[11px] font-bold tracking-widest">SETTLED</Badge>
             ) : (
-              <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/30 text-[10px] font-bold tracking-widest animate-pulse">LIVE</Badge>
+              <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/30 text-[11px] font-bold tracking-widest animate-pulse">LIVE</Badge>
             )}
           </div>
           <h1 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
@@ -243,7 +243,7 @@ export default async function BattleDetailPage({ params }: Props) {
         <div className="flex flex-wrap items-center gap-3">
           {durationSecs !== null && (
             <div className="text-right">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Duration</p>
+              <p className="text-[11px] text-muted-foreground uppercase tracking-widest">Duration</p>
               <p className="font-mono text-sm text-white">{fmtDuration(durationSecs)}</p>
             </div>
           )}
@@ -312,9 +312,9 @@ export default async function BattleDetailPage({ params }: Props) {
           <div className="flex sm:flex-col items-center justify-center gap-4 sm:gap-0 px-3 sm:px-5 py-3 sm:py-6 border-y sm:border-y-0 sm:border-x border-border bg-[#0c121c]">
             <span className="font-display font-bold text-2xl text-muted-foreground">VS</span>
             <div className="sm:mt-3 text-center">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Total Vol</p>
+              <p className="text-[11px] text-muted-foreground uppercase tracking-widest">Total Vol</p>
               <p className="font-mono text-xs text-white">{formatSol(totalVol)} SOL</p>
-              <p className="text-[10px] text-muted-foreground">{solToUsd(totalVol, solPrice)}</p>
+              <p className="text-[11px] text-muted-foreground">{solToUsd(totalVol, solPrice)}</p>
             </div>
           </div>
 
@@ -341,7 +341,7 @@ export default async function BattleDetailPage({ params }: Props) {
         {/* Volume bars */}
         {totalVol > 0 && (
           <div className="px-5 py-3 border-t border-border">
-            <div className="flex items-center gap-2 text-[10px] text-muted-foreground mb-1">
+            <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1">
               {/* Side A is wave blue, side B action green (same as the battles feed) */}
               <span className="text-[#7ec1fb]">{Math.round(vol1 / totalVol * 100)}%</span>
               <div className="flex-1 h-1.5 rounded-full bg-[#95fe7c] overflow-hidden">
@@ -352,7 +352,7 @@ export default async function BattleDetailPage({ params }: Props) {
               </div>
               <span className="text-[#95fe7c]">{Math.round(vol2 / totalVol * 100)}%</span>
             </div>
-            <p className="text-[10px] text-muted-foreground text-center">Volume distribution</p>
+            <p className="text-[11px] text-muted-foreground text-center">Volume distribution</p>
           </div>
         )}
       </div>
@@ -367,45 +367,45 @@ export default async function BattleDetailPage({ params }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {/* Poll */}
             <div className="rounded-lg border border-border bg-[#0c121c] p-3">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">Poll</p>
+              <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-2">Poll</p>
               {battle.poll_winner ? (
                 <>
                   <p className="font-display font-bold text-white text-sm">{factorLabel(battle.poll_winner)}</p>
                   {battle.poll_votes_a != null && battle.poll_votes_b != null && (
-                    <p className="text-[10px] text-muted-foreground mt-1 font-mono">
+                    <p className="text-[11px] text-muted-foreground mt-1 font-mono">
                       {battle.artist1_name}: {battle.poll_votes_a} · {battle.artist2_name}: {battle.poll_votes_b}
                     </p>
                   )}
                 </>
               ) : (
-                <p className="text-[10px] text-muted-foreground italic">No poll data</p>
+                <p className="text-[11px] text-muted-foreground italic">No poll data</p>
               )}
             </div>
             {/* Charts */}
             <div className="rounded-lg border border-border bg-[#0c121c] p-3">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">Charts (SOL)</p>
+              <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-2">Charts (SOL)</p>
               {/* Charts = the side with the bigger SOL pool, which is not always the overall winner */}
               <p className="font-display font-bold text-white text-sm">
                 {p1 > p2 ? battle.artist1_name : p2 > p1 ? battle.artist2_name : 'Tie'}
               </p>
-              <p className="text-[10px] text-muted-foreground mt-1 font-mono">
+              <p className="text-[11px] text-muted-foreground mt-1 font-mono">
                 {p1.toFixed(4)} vs {p2.toFixed(4)} SOL
               </p>
             </div>
             {/* DJ Wavy */}
             <div className="rounded-lg border border-border bg-[#0c121c] p-3">
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">DJ Wavy</p>
+              <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-2">DJ Wavy</p>
               {battle.dj_wavy_winner ? (
                 <>
                   <p className="font-display font-bold text-white text-sm">{factorLabel(battle.dj_wavy_winner)}</p>
                   {battle.dj_wavy_reasoning && (
-                    <p className="text-[10px] text-muted-foreground mt-1 leading-relaxed italic line-clamp-3">
+                    <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed italic line-clamp-3">
                       {battle.dj_wavy_reasoning}
                     </p>
                   )}
                 </>
               ) : (
-                <p className="text-[10px] text-muted-foreground italic">No DJ Wavy data</p>
+                <p className="text-[11px] text-muted-foreground italic">No DJ Wavy data</p>
               )}
             </div>
           </div>
@@ -421,9 +421,9 @@ export default async function BattleDetailPage({ params }: Props) {
             <SettleBox label="Losing Traders" sub="50% refund" value={settlement.losingTraders} solPrice={solPrice} color="#7ec1fb" />
             <SettleBox label="Winner Artist" sub="5% of loser pool" value={settlement.winningArtist} solPrice={solPrice} color="#95fe7c" />
             <SettleBox label="Loser Artist" sub="2% consolation" value={settlement.losingArtist} solPrice={solPrice} color="#7ec1fb" />
-            <SettleBox label="Platform" sub="3% of loser pool" value={settlement.platform} solPrice={solPrice} color="#989898" />
+            <SettleBox label="Platform" sub="3% of loser pool" value={settlement.platform} solPrice={solPrice} color="#f2a74b" />
           </div>
-          <p className="text-[10px] text-muted-foreground mt-3">
+          <p className="text-[11px] text-muted-foreground mt-3">
             Loser pool: <span className="text-white font-mono">{formatSol(loserPool)} SOL</span> · Winner pool: <span className="text-white font-mono">{formatSol(winnerPool)} SOL</span>
           </p>
         </div>
@@ -463,7 +463,7 @@ export default async function BattleDetailPage({ params }: Props) {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-lg border border-[#95fe7c]/20 bg-[#95fe7c]/5 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#95fe7c] mb-2">Winning Side Traders</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c] mb-2">Winning Side Traders</p>
               <p className="text-xs text-muted-foreground mb-3">
                 Each winner&apos;s payout = their proportional share of their own pool + 40% of the loser pool.
               </p>
@@ -477,12 +477,12 @@ export default async function BattleDetailPage({ params }: Props) {
                   <span className="font-mono text-[#95fe7c]">+{formatSol(settlement.winningTraders)} SOL</span>
                 </div>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-3">
+              <p className="text-[11px] text-muted-foreground mt-3">
                 Formula: <span className="font-mono text-white">(your tokens / total winner tokens) × (winner pool + bonus)</span>
               </p>
             </div>
             <div className="rounded-lg border border-[#7ec1fb]/20 bg-[#7ec1fb]/5 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#7ec1fb] mb-2">Losing Side Traders</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#7ec1fb] mb-2">Losing Side Traders</p>
               <p className="text-xs text-muted-foreground mb-3">
                 Losers get 50% of their invested value back as a risk refund.
               </p>
@@ -496,7 +496,7 @@ export default async function BattleDetailPage({ params }: Props) {
                   <span className="font-mono text-[#7ec1fb]">{formatSol(settlement.losingTraders)} SOL</span>
                 </div>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-3">
+              <p className="text-[11px] text-muted-foreground mt-3">
                 Formula: <span className="font-mono text-white">(your tokens / total loser tokens) × loser pool × 0.50</span>
               </p>
             </div>
@@ -549,7 +549,7 @@ export default async function BattleDetailPage({ params }: Props) {
         <div className="flex items-center gap-2 mb-4">
           <h2 className="font-display font-bold text-white text-lg tracking-wide">Onchain Contract</h2>
           <Tip text="Every account below is a deterministic PDA (Program Derived Address) — same seeds the WaveWarZ program itself uses. Nothing here is a guess; view any of them directly on Solscan to verify against the raw account data.">
-            <span className="text-[10px] text-muted-foreground border border-border rounded-full w-4 h-4 flex items-center justify-center cursor-help">?</span>
+            <span className="text-[11px] text-muted-foreground border border-border rounded-full w-4 h-4 flex items-center justify-center cursor-help">?</span>
           </Tip>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -602,9 +602,9 @@ function SidePanel({
   const profileHref = profile?.artist_id ? `/artist/${profile.artist_id}` : wallet ? `/artist/${wallet}` : null
 
   const avatar = artUrl
-    ? <ArtistAvatarImg imgSrc={artUrl} alt={name} initial={initial} containerClassName="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-[#1f2937] border border-border flex items-center justify-center overflow-hidden font-display font-bold text-3xl text-[#95fe7c]" imgClassName="w-full h-full rounded-lg object-cover" />
+    ? <ArtistAvatarImg imgSrc={artUrl} alt={name} initial={initial} containerClassName="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-[#0c121c] border border-border flex items-center justify-center overflow-hidden font-display font-bold text-3xl text-[#95fe7c]" imgClassName="w-full h-full rounded-lg object-cover" />
     : pfpUrl
-    ? <ArtistAvatarImg imgSrc={pfpUrl} alt={name} initial={initial} containerClassName="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1f2937] border-2 border-[#95fe7c]/30 flex items-center justify-center overflow-hidden" imgClassName="w-full h-full rounded-full object-cover" />
+    ? <ArtistAvatarImg imgSrc={pfpUrl} alt={name} initial={initial} containerClassName="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0c121c] border-2 border-[#95fe7c]/30 flex items-center justify-center overflow-hidden" imgClassName="w-full h-full rounded-full object-cover" />
     : null
 
   return (
@@ -613,7 +613,7 @@ function SidePanel({
       {avatar ? (
         profileHref && !artUrl ? <Link href={profileHref}>{avatar}</Link> : avatar
       ) : (
-        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1f2937] border-2 border-[#95fe7c]/20 flex items-center justify-center">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0c121c] border-2 border-[#95fe7c]/20 flex items-center justify-center">
           <span className="font-display font-bold text-3xl text-[#95fe7c]">{initial}</span>
         </div>
       )}
@@ -621,12 +621,12 @@ function SidePanel({
       {/* Name + winner badge */}
       <div className={`flex flex-col gap-1 ${align}`}>
         {settled && isWinner && (
-          <span className={`text-[9px] font-bold uppercase tracking-widest text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 px-2 py-0.5 rounded ${badgeSelf}`}>
+          <span className={`text-[11px] font-bold uppercase tracking-widest text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 px-2 py-0.5 rounded ${badgeSelf}`}>
             WINNER
           </span>
         )}
         {settled && isLoser && (
-          <span className={`text-[9px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 border border-border px-2 py-0.5 rounded ${badgeSelf}`}>
+          <span className={`text-[11px] font-bold uppercase tracking-widest text-muted-foreground bg-white/5 border border-border px-2 py-0.5 rounded ${badgeSelf}`}>
             RUNNER UP
           </span>
         )}
@@ -643,13 +643,13 @@ function SidePanel({
           <p className="font-display font-bold text-white text-lg sm:text-xl leading-tight">{name}</p>
         )}
         {genre && (
-          <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#7ec1fb]/10 text-[#7ec1fb] border border-[#7ec1fb]/20 self-start">
+          <span className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#7ec1fb]/10 text-[#7ec1fb] border border-[#7ec1fb]/20 self-start">
             {genre}
           </span>
         )}
         {wallet && (
           <div className="flex items-center gap-1.5">
-            <p className="font-mono text-[10px] text-muted-foreground">{wallet.slice(0, 6)}…{wallet.slice(-4)}</p>
+            <p className="font-mono text-[11px] text-muted-foreground">{wallet.slice(0, 6)}…{wallet.slice(-4)}</p>
             <SolscanLink address={wallet} />
           </div>
         )}
@@ -657,25 +657,25 @@ function SidePanel({
 
       {/* Pool / Volume stats */}
       <div className={`flex flex-col gap-1 ${align}`}>
-        <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Pool</p>
+        <p className="text-[11px] text-muted-foreground uppercase tracking-widest">Pool</p>
         <p className="font-mono text-sm text-white">{formatSol(pool)} <span className="text-muted-foreground text-xs">SOL</span></p>
-        <p className="text-[10px] text-muted-foreground">{solToUsd(pool, solPrice ?? 0)}</p>
+        <p className="text-[11px] text-muted-foreground">{solToUsd(pool, solPrice ?? 0)}</p>
       </div>
       <div className={`flex flex-col gap-1 ${align}`}>
-        <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Volume</p>
+        <p className="text-[11px] text-muted-foreground uppercase tracking-widest">Volume</p>
         <p className="font-mono text-sm text-white">{formatSol(volume)} <span className="text-muted-foreground text-xs">SOL</span></p>
-        <p className="text-[10px] text-muted-foreground">{solToUsd(volume, solPrice ?? 0)}</p>
+        <p className="text-[11px] text-muted-foreground">{solToUsd(volume, solPrice ?? 0)}</p>
       </div>
 
       {/* Artist earnings — line-item breakdown */}
       {earnings && (
         <div className={`flex flex-col gap-1.5 border-t border-border pt-3 ${align}`}>
-          <p className="text-[10px] text-muted-foreground uppercase tracking-widest">
+          <p className="text-[11px] text-muted-foreground uppercase tracking-widest">
             <Tip text="Paid automatically onchain. Includes 1% trading fee on all volume + settlement bonus from loser pool.">
               Artist Earned
             </Tip>
           </p>
-          <div className="flex flex-col gap-0.5 text-[10px] text-muted-foreground">
+          <div className="flex flex-col gap-0.5 text-[11px] text-muted-foreground">
             <div className="flex justify-between gap-3">
               <span>Trading fees (1%)</span>
               <span className="font-mono text-white">{formatSol(earnings.tradingFees)} SOL</span>
@@ -686,7 +686,7 @@ function SidePanel({
             </div>
           </div>
           <p className="font-mono text-sm text-[#95fe7c]">{formatSol(earnings.totalSol)} <span className="text-muted-foreground text-xs">SOL</span></p>
-          <p className="text-[10px] text-muted-foreground">{solToUsd(earnings.totalSol, solPrice ?? 0)}</p>
+          <p className="text-[11px] text-muted-foreground">{solToUsd(earnings.totalSol, solPrice ?? 0)}</p>
         </div>
       )}
     </div>
@@ -700,10 +700,10 @@ function SettleBox({
 }) {
   return (
     <div className="rounded-lg border border-border bg-[#0c121c] p-3">
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1 leading-tight">{label}</p>
+      <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-1 leading-tight">{label}</p>
       <p className="font-mono text-xs font-bold" style={{ color }}>{formatSol(value)} SOL</p>
-      <p className="text-[10px] text-muted-foreground">{solToUsd(value, solPrice ?? 0)}</p>
-      <p className="text-[9px] text-muted-foreground/60 mt-0.5">{sub}</p>
+      <p className="text-[11px] text-muted-foreground">{solToUsd(value, solPrice ?? 0)}</p>
+      <p className="text-[11px] text-muted-foreground mt-0.5">{sub}</p>
     </div>
   )
 }
@@ -715,9 +715,9 @@ function Stat({
 }) {
   return (
     <div>
-      <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
+      <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
       <p className={`font-mono text-sm font-bold ${highlight ? 'text-[#95fe7c]' : 'text-white'}`}>{value}</p>
-      {sub && <p className="text-[10px] text-muted-foreground">{sub}</p>}
+      {sub && <p className="text-[11px] text-muted-foreground">{sub}</p>}
     </div>
   )
 }
@@ -774,7 +774,7 @@ function ArtistProfileCard({
             return profileHref ? <Link href={profileHref}>{avatar}</Link> : avatar
           })()
         ) : (
-          <div className={`w-14 h-14 rounded-full flex items-center justify-center border-2 ${isWinner ? 'border-[#95fe7c]/40 bg-[#95fe7c]/10' : 'border-border bg-[#1f2937]'}`}>
+          <div className={`w-14 h-14 rounded-full flex items-center justify-center border-2 ${isWinner ? 'border-[#95fe7c]/40 bg-[#95fe7c]/10' : 'border-border bg-[#0c121c]'}`}>
             <span className="font-display font-bold text-2xl text-[#95fe7c]">{initial}</span>
           </div>
         )}
@@ -791,7 +791,7 @@ function ArtistProfileCard({
             <p className="font-display font-bold text-white text-base leading-tight">{displayName}</p>
           )}
           {isWinner && (
-            <span className="text-[9px] font-bold uppercase tracking-widest text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 px-1.5 py-0.5 rounded">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#95fe7c] bg-[#95fe7c]/10 border border-[#95fe7c]/30 px-1.5 py-0.5 rounded">
               WINNER
             </span>
           )}
@@ -805,13 +805,13 @@ function ArtistProfileCard({
         <div className="flex flex-wrap gap-2">
           {profile?.twitter_handle && (
             <a href={`https://x.com/${profile.twitter_handle}`} target="_blank" rel="noreferrer"
-              className="text-[10px] text-[#7ec1fb] hover:text-white transition-colors border border-[#7ec1fb]/20 rounded px-1.5 py-0.5">
+              className="text-[11px] text-[#7ec1fb] hover:text-white transition-colors border border-[#7ec1fb]/20 rounded px-1.5 py-0.5">
               @{profile.twitter_handle}
             </a>
           )}
           {profile?.audius_handle && (
             <a href={`https://audius.co/${profile.audius_handle}`} target="_blank" rel="noreferrer"
-              className="text-[10px] text-[#7ec1fb] hover:text-white transition-colors border border-[#7ec1fb]/20 rounded px-1.5 py-0.5">
+              className="text-[11px] text-[#7ec1fb] hover:text-white transition-colors border border-[#7ec1fb]/20 rounded px-1.5 py-0.5">
               Audius ↗
             </a>
           )}
@@ -819,7 +819,7 @@ function ArtistProfileCard({
 
         {wallet && !profile?.twitter_handle && !profile?.audius_handle && (
           <div className="flex items-center gap-1.5 mt-1">
-            <p className="font-mono text-[10px] text-muted-foreground">{wallet.slice(0, 8)}…{wallet.slice(-6)}</p>
+            <p className="font-mono text-[11px] text-muted-foreground">{wallet.slice(0, 8)}…{wallet.slice(-6)}</p>
             <SolscanLink address={wallet} />
           </div>
         )}

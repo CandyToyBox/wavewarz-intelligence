@@ -130,8 +130,8 @@ export default function TraderHoldings({ wallet }: { wallet: string }) {
             <>
               <div className="px-5 py-3 border-b border-border flex gap-2 flex-wrap">
                 <span className="text-xs text-muted-foreground">{holdings.length} holding{holdings.length !== 1 ? 's' : ''} found</span>
-                {wonCount > 0 && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-[#95fe7c]/10 text-[#95fe7c] border border-[#95fe7c]/30">{wonCount} claimable</span>}
-                {activeCount > 0 && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-[#f2a74b]/10 text-[#f2a74b] border border-[#f2a74b]/30 animate-pulse">{activeCount} live</span>}
+                {wonCount > 0 && <span className="text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-[#95fe7c]/10 text-[#95fe7c] border border-[#95fe7c]/30">{wonCount} claimable</span>}
+                {activeCount > 0 && <span className="text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-[#f2a74b]/10 text-[#f2a74b] border border-[#f2a74b]/30 animate-pulse">{activeCount} live</span>}
               </div>
               <div className="divide-y divide-border/50">
                 {holdings.map(h => {
@@ -146,7 +146,7 @@ export default function TraderHoldings({ wallet }: { wallet: string }) {
                   return (
                     <div key={`${h.battleId}-${h.side}`} className="px-5 py-4 flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${isActionable ? 'bg-[#95fe7c]/10' : 'bg-[#1f2937]'}`}>
+                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${isActionable ? 'bg-[#95fe7c]/10' : 'bg-[#0c121c]'}`}>
                           <WwIcon name="collect" size={20} />
                         </div>
                         <div className="min-w-0">
@@ -154,7 +154,7 @@ export default function TraderHoldings({ wallet }: { wallet: string }) {
                             <Link href={`/battles/${h.battleId}`} className="font-display font-bold text-white hover:text-[#7ec1fb] transition-colors text-sm">
                               Battle #{h.battleId}
                             </Link>
-                            <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
+                            <span className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
                               style={{ color: statusConfig.color, borderColor: `${statusConfig.color}30`, backgroundColor: `${statusConfig.color}10` }}>
                               {statusConfig.label}
                             </span>

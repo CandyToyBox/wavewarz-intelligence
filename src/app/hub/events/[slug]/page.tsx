@@ -144,7 +144,7 @@ function TaleOfTheTrack({
           {event.a.name}
           <HubAvatar name={event.a.name} pfpUrl={event.a.pfpUrl} twitterHandle={event.a.twitterHandle} size={28} />
         </span>
-        <span className="text-[10px] text-muted-foreground">VS</span>
+        <span className="text-[11px] text-muted-foreground">VS</span>
         <span className="flex items-center gap-2 font-display font-bold text-white">
           <HubAvatar name={event.b.name} pfpUrl={event.b.pfpUrl} twitterHandle={event.b.twitterHandle} size={28} />
           {event.b.name}

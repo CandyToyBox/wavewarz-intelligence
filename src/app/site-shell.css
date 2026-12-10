@@ -530,7 +530,7 @@ body { background: transparent !important; }
 @media (max-width: 1023px) { .ww-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ww-board { grid-column: span 1; } }
 @media (max-width: 640px) { .ww-boards { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ww-board { grid-column: auto; border-radius: 22px; padding: 20px 18px; } }
 
-.ww-note { padding: 14px 18px; border-radius: 18px; border: 1px solid rgba(216, 235, 252, .14); border-left: 3px solid var(--acc); background: rgba(7, 10, 16, .9); }
+.ww-note { padding: 14px 18px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); background: rgba(7, 10, 16, .9); }
 .ww-note .ww-bh-k { margin-bottom: 6px; }
 .ww-note p:last-child { margin: 0; font: 400 .85rem/1.6 'Outfit', sans-serif; color: #b6c3d1; }
 
@@ -744,8 +744,8 @@ body { background: transparent !important; }
 
 /* ── Battle Stage (battle page game area: src/components/battle-stage) ─────────────
    One toolbar, one stage. Live glow only on the live dot (Live Glow Rule). */
-.bs-wrap { display: grid; gap: 10px; }
-.bs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.bs-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.bs-bar { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .bs-views { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; padding: 2px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
 .bs-views::-webkit-scrollbar { display: none; }
 .bs-ctl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -818,3 +818,11 @@ a.ww-op-row { text-decoration: none; transition: background-color .2s ease; }
 .ww-legal ul { list-style: disc; } .ww-legal ol { list-style: decimal; }
 .ww-legal a { color: #95fe7c; text-decoration: underline; text-decoration-color: rgba(149, 254, 124, .4); text-underline-offset: 3px; }
 .ww-legal a:hover { text-decoration-color: #95fe7c; }
+
+/* Chrome rim (DESIGN.md) on the panels added for Hub, Admin and the legal pages. Same edge as .rounded-xl.bg-card. */
+.ww-op:not(.flush)::before, .ww-legal > section::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 2px; border-radius: 0 0 2px 2px; pointer-events: none; opacity: .7; background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); }
+.ww-legal > section { position: relative; }
+
+/* Phones: nothing scrolls the page sideways. Hover tips (Tip) and full-bleed bands can poke past the edge; clip them
+   (clip, not hidden, so the sticky nav keeps working). Chip rails and tables keep their own scrolling. */
+body { overflow-x: clip; }

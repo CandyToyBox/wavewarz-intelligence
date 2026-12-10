@@ -108,7 +108,7 @@ export default function CalendarClient({ events }: { events: CalendarEvent[] }) 
             </h2>
             <div className="flex items-center gap-2">
               <button onClick={goToday}
-                className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-white hover:border-white/40 transition-colors">
+                className="text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg border border-border text-muted-foreground hover:text-white hover:border-white/40 transition-colors">
                 Today
               </button>
               <button onClick={() => goToMonth(-1)} aria-label="Previous month"
@@ -123,7 +123,7 @@ export default function CalendarClient({ events }: { events: CalendarEvent[] }) 
           </div>
 
           {/* Legend */}
-          <div className="flex flex-wrap items-center gap-3 mb-4 text-[10px]">
+          <div className="flex flex-wrap items-center gap-3 mb-4 text-[11px]">
             {Object.entries(TYPE_CONFIG).map(([key, cfg]) => (
               <div key={key} className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full" style={{ background: cfg.color }} />
@@ -135,7 +135,7 @@ export default function CalendarClient({ events }: { events: CalendarEvent[] }) 
           {/* Weekday headers */}
           <div className="grid grid-cols-7 gap-1 mb-1">
             {WEEKDAYS.map(w => (
-              <div key={w} className="text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 py-1">
+              <div key={w} className="text-center text-[11px] font-bold uppercase tracking-widest text-muted-foreground py-1">
                 {w}
               </div>
             ))}
@@ -194,7 +194,7 @@ export default function CalendarClient({ events }: { events: CalendarEvent[] }) 
           ) : (
             <>
               <div className="rounded-xl border border-border bg-card p-5">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Up Next</p>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Up Next</p>
                 {upcoming.length === 0 ? (
                   <p className="text-xs text-muted-foreground">No upcoming events posted yet — check back soon.</p>
                 ) : (
@@ -204,18 +204,18 @@ export default function CalendarClient({ events }: { events: CalendarEvent[] }) 
                 )}
               </div>
               <div className="rounded-xl border border-border bg-card p-5">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Every Week</p>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-3">Every Week</p>
                 <div className="space-y-3">
                   {WEEKLY_SHOWS.map(show => {
                     const cfg = TYPE_CONFIG[show.event_type] ?? TYPE_CONFIG.OTHER
                     return (
                       <div key={show.key} className="rounded-lg border border-border/60 p-3">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
+                          <span className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
                             style={{ color: cfg.color, borderColor: `${cfg.color}30`, backgroundColor: `${cfg.color}10` }}>
                             {cfg.label}
                           </span>
-                          <span className="text-[10px] font-mono text-muted-foreground">{show.daysLabel} · {show.event_time}</span>
+                          <span className="text-[11px] font-mono text-muted-foreground">{show.daysLabel} · {show.event_time}</span>
                         </div>
                         <p className="text-sm font-bold text-white leading-tight">{show.title}</p>
                       </div>
@@ -239,11 +239,11 @@ function EventCard({ evt, compact = false }: { evt: CalendarEvent; compact?: boo
   return (
     <div className={`rounded-lg border border-border/60 p-3 ${evt.is_featured ? 'bg-[#95fe7c]/5 border-[#95fe7c]/25' : ''}`}>
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
+        <span className="text-[11px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded border"
           style={{ color: cfg.color, borderColor: `${cfg.color}30`, backgroundColor: `${cfg.color}10` }}>
           {cfg.label}
         </span>
-        <span className="text-[10px] font-mono text-muted-foreground">{dateFmt}{evt.event_time ? ` · ${evt.event_time}` : ''}</span>
+        <span className="text-[11px] font-mono text-muted-foreground">{dateFmt}{evt.event_time ? ` · ${evt.event_time}` : ''}</span>
       </div>
       <p className="text-sm font-bold text-white leading-tight">{evt.title}</p>
       {!compact && evt.description && (
@@ -251,11 +251,11 @@ function EventCard({ evt, compact = false }: { evt: CalendarEvent; compact?: boo
       )}
       {evt.location_or_link && (
         evt.location_or_link.startsWith('http') ? (
-          <a href={evt.location_or_link} target="_blank" rel="noreferrer" className="text-[10px] text-[#7ec1fb] hover:underline mt-1.5 inline-block">
+          <a href={evt.location_or_link} target="_blank" rel="noreferrer" className="text-[11px] text-[#7ec1fb] hover:underline mt-1.5 inline-block">
             Join / Details ↗
           </a>
         ) : (
-          <p className="text-[10px] text-muted-foreground mt-1.5">{evt.location_or_link}</p>
+          <p className="text-[11px] text-muted-foreground mt-1.5">{evt.location_or_link}</p>
         )
       )}
     </div>

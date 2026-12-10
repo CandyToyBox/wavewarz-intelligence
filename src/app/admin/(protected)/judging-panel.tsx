@@ -151,13 +151,13 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                       {battle.artist2_name}
                     </span>
                     {isSettled && !isOverride && (
-                      <span className="text-[10px] font-bold text-[#95fe7c] border border-[#95fe7c]/40 px-2 py-0.5 rounded">JUDGED</span>
+                      <span className="text-[11px] font-bold text-[#95fe7c] border border-[#95fe7c]/40 px-2 py-0.5 rounded">JUDGED</span>
                     )}
                     {isOverride && (
-                      <span className="text-[10px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 px-2 py-0.5 rounded animate-pulse">RE-JUDGING</span>
+                      <span className="text-[11px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 px-2 py-0.5 rounded animate-pulse">RE-JUDGING</span>
                     )}
                     {isLive && (
-                      <span className="text-[10px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 px-2 py-0.5 rounded animate-pulse">LIVE</span>
+                      <span className="text-[11px] font-bold text-[#f2a74b] border border-[#f2a74b]/40 px-2 py-0.5 rounded animate-pulse">LIVE</span>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground">#{battle.battle_id} · {date} · {time} EST</p>
@@ -168,7 +168,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                   <p className="text-sm font-display font-bold text-[#7ec1fb]">
                     {solVote === 'a' ? battle.artist1_name : battle.artist2_name}
                   </p>
-                  <p className="text-[10px] text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     {solVote === 'a'
                       ? `${(battle.artist1_pool ?? 0).toFixed(4)} vs ${(battle.artist2_pool ?? 0).toFixed(4)} SOL`
                       : `${(battle.artist2_pool ?? 0).toFixed(4)} vs ${(battle.artist1_pool ?? 0).toFixed(4)} SOL`}
@@ -206,7 +206,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                       <span className="font-display font-bold text-[#95fe7c] text-sm">
                         {projectedWinner === 'a' ? battle.artist1_name : battle.artist2_name}
                       </span>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-[11px] text-muted-foreground">
                         HJ:{state.humanJudge?.toUpperCase()} · XP:{state.xPoll?.toUpperCase()} · SOL:{solVote.toUpperCase()}
                       </span>
                     </div>
@@ -225,7 +225,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                       <button
                         onClick={() => handleSubmit(battle)}
                         disabled={isPending || !state.humanJudge || !state.xPoll}
-                        className="bg-[#95fe7c] hover:bg-[#7de066] disabled:opacity-40 text-[#0d1321] font-bold text-xs px-5 py-2 rounded-lg transition-colors font-display tracking-wide"
+                        className="bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-xs px-5 py-2 rounded-lg transition-colors font-display tracking-wide"
                       >
                         {isPending ? 'Saving…' : isOverride ? 'Update Result' : 'Save Judging Result'}
                       </button>
@@ -247,7 +247,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                   <span className="text-xs text-muted-foreground">Winner recorded in database.</span>
                   <button
                     onClick={() => toggleOverride(battle.battle_id)}
-                    className="text-[10px] font-bold text-[#f2a74b] border border-[#f2a74b]/30 hover:bg-[#f2a74b]/10 px-3 py-1 rounded transition-colors font-display tracking-wide"
+                    className="text-[11px] font-bold text-[#f2a74b] border border-[#f2a74b]/30 hover:bg-[#f2a74b]/10 px-3 py-1 rounded transition-colors font-display tracking-wide"
                   >
                     Re-judge
                   </button>

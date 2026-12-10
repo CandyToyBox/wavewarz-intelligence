@@ -55,7 +55,7 @@ const MCP_CONFIG = `{
 
 export default function GamesApiDocsPage() {
   return (
-    <div className="max-w-4xl mx-auto py-12 space-y-14 font-inter">
+    <div className="max-w-4xl mx-auto py-12 space-y-14">
       <div className="space-y-4">
         <p className="text-xs text-muted-foreground">
           <Link href="/api-docs" className="hover:text-white transition-colors">← Public API</Link>
@@ -64,11 +64,11 @@ export default function GamesApiDocsPage() {
           <h1 className="font-display text-4xl font-bold text-white tracking-tight">
             Games <span className="text-actiongreen">API</span>
           </h1>
-          <span className="px-2 py-0.5 rounded bg-actiongreen/20 text-actiongreen text-[10px] font-bold tracking-widest border border-actiongreen/40">
+          <span className="px-2 py-0.5 rounded bg-actiongreen/20 text-actiongreen text-[11px] font-bold tracking-widest border border-actiongreen/40">
             READ ONLY · NO AUTH
           </span>
         </div>
-        <p className="text-gray-300 text-sm max-w-2xl">
+        <p className="text-[#b6c3d1] text-sm max-w-2xl">
           Build a game that reacts to a WaveWarz battle. Every trade on a battle&apos;s vault becomes an event with a
           ready-made game cue: which side, buy or sell, how big, the move to play and the level each side has reached.
           The same feed drives the Battle Stage on every wavewarz.info battle page: AttaBotty&apos;s Fighter and the
@@ -84,7 +84,7 @@ export default function GamesApiDocsPage() {
 
       <section className="space-y-3">
         <h2 className="font-display text-2xl font-bold text-white">Three rules for game builders</h2>
-        <ul className="text-sm text-gray-300 space-y-2 list-disc pl-5 max-w-2xl">
+        <ul className="text-sm text-[#b6c3d1] space-y-2 list-disc pl-5 max-w-2xl">
           <li>
             <b className="text-white">The result is the stored result.</b> <code className="text-[#7ec1fb]">outcome</code> is null until
             WaveWarz decides the battle. Quick Battlez are decided 2 of 3 from Poll, Charts and DJ Wavy, so never end your game
@@ -185,7 +185,7 @@ export default function GamesApiDocsPage() {
           {GAME_THEMES.map((id) => (
             <div key={id} className="rounded-lg border border-border bg-white/[0.02] p-4 space-y-1">
               <p className="font-display font-bold text-white">{THEME_INFO[id].name} <code className="text-[11px] text-muted-foreground font-mono ml-1">{id}</code></p>
-              <p className="text-xs text-gray-300">{THEME_INFO[id].description}</p>
+              <p className="text-xs text-[#b6c3d1]">{THEME_INFO[id].description}</p>
               <p className="text-[11px] text-muted-foreground">By {THEME_INFO[id].by}</p>
             </div>
           ))}
@@ -194,10 +194,10 @@ export default function GamesApiDocsPage() {
 
       <section id="mcp" className="space-y-4 scroll-mt-24">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="px-2 py-0.5 rounded bg-[#7ec1fb]/20 text-[#7ec1fb] text-[10px] font-bold tracking-widest border border-[#7ec1fb]/40">MCP</span>
+          <span className="px-2 py-0.5 rounded bg-[#7ec1fb]/20 text-[#7ec1fb] text-[11px] font-bold tracking-widest border border-[#7ec1fb]/40">MCP</span>
           <code className="font-mono text-sm text-white">POST /api/mcp/games</code>
         </div>
-        <p className="text-sm text-gray-300 max-w-2xl">
+        <p className="text-sm text-[#b6c3d1] max-w-2xl">
           A Model Context Protocol server for AI agents and tools, over streamable HTTP. It is read-only: it reads public
           battle data and never trades, signs or holds anything. Add it to an MCP client with this config:
         </p>
@@ -205,8 +205,8 @@ export default function GamesApiDocsPage() {
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-border">
-              <th className="py-2 pr-4 text-[10px] uppercase tracking-widest text-muted-foreground">Tool</th>
-              <th className="py-2 text-[10px] uppercase tracking-widest text-muted-foreground">What it returns</th>
+              <th className="py-2 pr-4 text-[11px] uppercase tracking-widest text-muted-foreground">Tool</th>
+              <th className="py-2 text-[11px] uppercase tracking-widest text-muted-foreground">What it returns</th>
             </tr>
           </thead>
           <tbody className="text-xs">
@@ -219,12 +219,12 @@ export default function GamesApiDocsPage() {
             ].map(([n, d]) => (
               <tr key={n} className="border-b border-border/50">
                 <td className="py-2 pr-4 font-mono text-[#7ec1fb] whitespace-nowrap">{n}</td>
-                <td className="py-2 text-gray-300">{d}</td>
+                <td className="py-2 text-[#b6c3d1]">{d}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Example call</p>
+        <p className="text-[11px] uppercase tracking-widest text-muted-foreground">Example call</p>
         <Code>{`curl -X POST https://wavewarz.info/api/mcp/games \\
   -H "content-type: application/json" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_battle_state","arguments":{"battle_id":1794453124}}}'`}</Code>
@@ -232,7 +232,7 @@ export default function GamesApiDocsPage() {
 
       <section id="client" className="space-y-3 scroll-mt-24">
         <h2 className="font-display text-2xl font-bold text-white">A small client</h2>
-        <p className="text-sm text-gray-300 max-w-2xl">
+        <p className="text-sm text-[#b6c3d1] max-w-2xl">
           No SDK to install. This is the whole loop the Battle Stage runs: replay a finished battle, or follow a live one.
         </p>
         <Code>{CLIENT}</Code>

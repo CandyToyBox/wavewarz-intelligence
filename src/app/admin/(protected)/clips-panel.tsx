@@ -63,14 +63,14 @@ const PLATFORM_SHORT: Record<Platform, string> = {
 const PLATFORM_BADGE: Record<Platform, string> = {
   youtube:   'text-red-400 border-red-500/30',
   twitter:   'text-white border-white/20',
-  instagram: 'text-pink-400 border-pink-500/30',
+  instagram: 'text-[#76f3df] border-[#76f3df]/30',
   tiktok:    'text-cyan-400 border-cyan-500/30',
 }
 
 const PLATFORM_ACTIVE: Record<Platform, string> = {
   youtube:   'bg-red-500/20 border-red-500/50 text-red-300',
   twitter:   'bg-white/15 border-white/40 text-white',
-  instagram: 'bg-pink-500/20 border-pink-500/50 text-pink-300',
+  instagram: 'bg-[#76f3df]/15 border-[#76f3df]/50 text-[#76f3df]',
   tiktok:    'bg-cyan-500/20 border-cyan-500/50 text-cyan-300',
 }
 
@@ -292,10 +292,10 @@ function ClipCard({
             <span className="text-white text-sm font-semibold">
               {clip.submitter_name ?? `User ${clip.submitter_id}`}
             </span>
-            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${STATUS_COLORS[clip.status]}`}>
+            <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded border ${STATUS_COLORS[clip.status]}`}>
               {STATUS_LABELS[clip.status]}
             </span>
-            <span className="text-[10px] text-muted-foreground">{dateLabel}</span>
+            <span className="text-[11px] text-muted-foreground">{dateLabel}</span>
           </div>
           <p className="text-sm text-muted-foreground truncate mb-2">
             {(clip.caption ?? '(no caption)').slice(0, 120)}
@@ -309,7 +309,7 @@ function ClipCard({
             {(clip.pending_platforms ?? []).map(p => (
               <span
                 key={p}
-                className={`text-[10px] font-bold px-1.5 py-0.5 rounded border bg-transparent ${PLATFORM_BADGE[p]}`}
+                className={`text-[11px] font-bold px-1.5 py-0.5 rounded border bg-transparent ${PLATFORM_BADGE[p]}`}
               >
                 {PLATFORM_SHORT[p]}
               </span>
@@ -323,15 +323,15 @@ function ClipCard({
             <span className="text-[#95fe7c] text-sm font-bold font-display">
               +{clip.net_votes}
             </span>
-            <span className="text-[10px] text-muted-foreground">
-              ({clip.upvotes}↑ {clip.downvotes}↓)
+            <span className="text-[11px] text-muted-foreground">
+              ({clip.upvotes} up, {clip.downvotes} down)
             </span>
           </div>
           {scheduledLabel && (
-            <p className="text-[10px] text-[#95fe7c]">{scheduledLabel}</p>
+            <p className="text-[11px] text-[#95fe7c]">{scheduledLabel}</p>
           )}
           {clip.postiz_post_id && (
-            <p className="text-[10px] text-muted-foreground font-mono">Postiz <WwIcon name="ui-check" size={10} className="inline-block align-[-2px]" /></p>
+            <p className="text-[11px] text-muted-foreground font-mono">Postiz <WwIcon name="ui-check" size={10} className="inline-block align-[-2px]" /></p>
           )}
           {canManage && (
             <button
@@ -378,7 +378,7 @@ function ClipCard({
                 return (
                   <div key={p} className="grid grid-cols-[80px_1fr] gap-3 items-start">
                     <div className="pt-2 text-right">
-                      <span className={`text-[10px] font-bold ${PLATFORM_BADGE[p].split(' ')[0]}`}>
+                      <span className={`text-[11px] font-bold ${PLATFORM_BADGE[p].split(' ')[0]}`}>
                         {PLATFORM_LABELS[p]}
                       </span>
                     </div>
@@ -390,12 +390,12 @@ function ClipCard({
                         }
                         rows={p === 'twitter' ? 3 : 4}
                         placeholder={`${PLATFORM_LABELS[p]} caption…`}
-                        className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/40 focus:outline-none focus:border-[#7ec1fb]/40 resize-none transition-colors font-mono leading-relaxed"
+                        className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]/40 resize-none transition-colors font-mono leading-relaxed"
                       />
                       <div className="flex justify-end mt-0.5">
                         <span
-                          className={`text-[10px] font-mono ${
-                            over ? 'text-red-400' : 'text-muted-foreground/40'
+                          className={`text-[11px] font-mono ${
+                            over ? 'text-red-400' : 'text-muted-foreground'
                           }`}
                         >
                           {val.length.toLocaleString()} / {limit.toLocaleString()}
@@ -435,7 +435,7 @@ function ClipCard({
                 })}
               </div>
               {localPlatforms.length === 0 && (
-                <p className="text-[10px] text-red-400 mt-2">Select at least one platform.</p>
+                <p className="text-[11px] text-red-400 mt-2">Select at least one platform.</p>
               )}
             </div>
 
@@ -451,7 +451,7 @@ function ClipCard({
                 min={new Date().toISOString().slice(0, 16)}
                 className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#7ec1fb]/40 transition-colors"
               />
-              <p className="text-[10px] text-muted-foreground/40 mt-1.5">
+              <p className="text-[11px] text-muted-foreground mt-1.5">
                 Leave empty to schedule 1 hour from now.
               </p>
             </div>
@@ -464,7 +464,7 @@ function ClipCard({
                 <button
                   onClick={handleApprove}
                   disabled={isPending || localPlatforms.length === 0}
-                  className="flex-1 bg-[#95fe7c] hover:bg-[#7de066] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-2.5 transition-colors font-display tracking-wide"
+                  className="flex-1 bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-2.5 transition-colors font-display tracking-wide"
                 >
                   {isPending ? 'Processing…' : <><WwIcon name="ui-check" size={14} className="inline-block align-[-2px]" /> Approve &amp; Schedule</>}
                 </button>
@@ -496,7 +496,7 @@ function ClipCard({
             ) : null}
           </div>
 
-          <p className="text-[10px] text-muted-foreground/35 italic">
+          <p className="text-[11px] text-muted-foreground italic">
             Approval updates Supabase. Sir Clipz bot handles the actual Postiz post automatically.
           </p>
 

@@ -64,7 +64,7 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
                 name="spotify_monthly_streams"
                 defaultValue={stats.spotify_monthly_streams || ''}
                 min={0}
-                className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#1DB954]"
+                className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#1DB954]"
                 placeholder="e.g. 45000"
               />
             </div>
@@ -77,7 +77,7 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
                 name="spotify_total_streams"
                 defaultValue={stats.spotify_total_streams || ''}
                 min={0}
-                className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#1DB954]"
+                className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#1DB954]"
                 placeholder="e.g. 250000"
               />
             </div>
@@ -89,7 +89,7 @@ export function StatsPanel({ stats: initial }: { stats: PlatformStats }) {
                 type="url"
                 name="spotify_profile_url"
                 defaultValue={stats.spotify_profile_url ?? ''}
-                className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#1DB954]"
+                className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#1DB954]"
                 placeholder="https://open.spotify.com/artist/..."
               />
             </div>

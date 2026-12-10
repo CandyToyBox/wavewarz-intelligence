@@ -33,7 +33,7 @@ export function CommandCenterPanel({
           <p className="font-display font-bold text-white tracking-wide">League Hub →</p>
           <p className="text-xs text-muted-foreground">Artist Archives · Battle Theses · Storyline graph · Record Book · Sponsor Inventory</p>
         </div>
-        <span className="text-[10px] font-bold text-[#95fe7c] border border-[#95fe7c]/40 bg-[#95fe7c]/10 rounded px-2 py-0.5">ENTERTAINMENT OS</span>
+        <span className="text-[11px] font-bold text-[#95fe7c] border border-[#95fe7c]/40 bg-[#95fe7c]/10 rounded px-2 py-0.5">ENTERTAINMENT OS</span>
       </a>
 
       {/* ── KPI ROW (live from DB) ── */}
@@ -53,7 +53,7 @@ export function CommandCenterPanel({
       <Card title="Battle Category Breakdown">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-[10px] uppercase tracking-widest text-muted-foreground border-b border-border">
+            <tr className="text-[11px] uppercase tracking-widest text-muted-foreground border-b border-border">
               <th className="text-left py-2">Type</th>
               <th className="text-right py-2">Count</th>
             </tr>
@@ -104,7 +104,7 @@ export function CommandCenterPanel({
         <Card title="Social Accounts Status">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-[10px] uppercase tracking-widest text-muted-foreground border-b border-border">
+              <tr className="text-[11px] uppercase tracking-widest text-muted-foreground border-b border-border">
                 <th className="text-left py-2">Platform</th>
                 <th className="text-left py-2">Status</th>
                 <th className="text-left py-2">Primary Use</th>
@@ -140,7 +140,7 @@ function Kpi({ label, value, sub, dim }: { label: string; value: string; sub: st
     <div className={`rounded-xl border p-4 text-center ${dim ? 'border-border bg-card' : 'border-[#95fe7c]/20 bg-card'}`}>
       <p className="ww-op-k mb-2">{label}</p>
       <p className={`font-display font-bold text-2xl ${dim ? 'text-white' : 'text-[#95fe7c]'}`}>{value}</p>
-      <p className="text-[10px] text-muted-foreground mt-1">{sub}</p>
+      <p className="text-[11px] text-muted-foreground mt-1">{sub}</p>
     </div>
   )
 }
@@ -168,11 +168,11 @@ function TableRow({ label, value, green, bold }: { label: string; value: string;
 function ScheduleItem({ day, time, desc, badge }: { day: string; time: string; desc: string; badge?: string }) {
   return (
     <div className="rounded-lg border border-[#95fe7c]/20 bg-[#0c121c] p-4">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-white mb-1">{day}</p>
+      <p className="text-[11px] font-bold uppercase tracking-widest text-white mb-1">{day}</p>
       <p className="font-display font-bold text-xl text-[#95fe7c] mb-1">{time}</p>
       <p className="text-xs text-muted-foreground">{desc}</p>
       {badge && (
-        <span className="mt-2 inline-block text-[10px] font-bold px-2 py-0.5 rounded border text-[#95fe7c] border-[#95fe7c]/40 bg-[#95fe7c]/10">
+        <span className="mt-2 inline-block text-[11px] font-bold px-2 py-0.5 rounded border text-[#95fe7c] border-[#95fe7c]/40 bg-[#95fe7c]/10">
           {badge}
         </span>
       )}
@@ -188,7 +188,7 @@ function StatusBadge({ status, color }: { status: string; color: 'green' | 'yell
     muted: 'text-muted-foreground border-border bg-white/5',
   }
   return (
-    <span className={`text-[10px] font-bold px-2 py-0.5 rounded border whitespace-nowrap ${styles[color]}`}>
+    <span className={`text-[11px] font-bold px-2 py-0.5 rounded border whitespace-nowrap ${styles[color]}`}>
       {status}
     </span>
   )

@@ -71,8 +71,8 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
                 </p>
                 {b.one_line_identity && <p className="text-sm text-white/80 mt-1 italic max-w-xl">{b.one_line_identity}</p>}
                 <div className="flex items-center gap-2 mt-2">
-                  <Link href={`/artist/${id}`} className="text-[10px] text-[#7ec1fb] hover:underline">Public Player Card ↗</Link>
-                  {card.twitterHandle && <a href={`https://x.com/${card.twitterHandle}`} target="_blank" rel="noreferrer" className="text-[10px] text-muted-foreground hover:text-white">@{card.twitterHandle}</a>}
+                  <Link href={`/artist/${id}`} className="text-[11px] text-[#7ec1fb] hover:underline">Public Player Card ↗</Link>
+                  {card.twitterHandle && <a href={`https://x.com/${card.twitterHandle}`} target="_blank" rel="noreferrer" className="text-[11px] text-muted-foreground hover:text-white">@{card.twitterHandle}</a>}
                 </div>
               </div>
             </div>
@@ -142,7 +142,7 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
           <dl className="grid gap-2 sm:grid-cols-2">
             {extras.map(([k, val]) => (
               <div key={k} className="ww-op sm p-3">
-                <dt className="text-[10px] uppercase tracking-widest text-muted-foreground">{EXTRA_LABELS[k] ?? k}</dt>
+                <dt className="text-[11px] uppercase tracking-widest text-muted-foreground">{EXTRA_LABELS[k] ?? k}</dt>
                 <dd className="text-sm text-white whitespace-pre-wrap break-words mt-0.5">{val}</dd>
               </div>
             ))}
@@ -159,7 +159,7 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
               <Link key={s.id} href="/hub/storylines" className="ww-op sm hover:border-[#7ec1fb]/40 p-3 transition-colors">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-white">{s.title}</span>
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${s.status === 'open' ? 'text-[#95fe7c] bg-[#95fe7c]/10' : 'text-muted-foreground bg-white/5'}`}>
+                  <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded ${s.status === 'open' ? 'text-[#95fe7c] bg-[#95fe7c]/10' : 'text-muted-foreground bg-white/5'}`}>
                     {s.status}
                   </span>
                 </div>
@@ -226,7 +226,7 @@ function Metric({ label, value, sub, highlight, danger }: {
   return (
     <div className="text-center bg-[#0c121c] border border-border rounded-xl px-3 py-2 min-w-[64px]">
       <p className={`text-xl font-display font-bold ${danger ? 'text-red-400' : highlight ? 'text-[#95fe7c]' : 'text-white'}`}>{value}</p>
-      <p className="text-[9px] text-muted-foreground uppercase tracking-widest">{sub ? `${label} · ${sub}` : label}</p>
+      <p className="text-[11px] text-muted-foreground uppercase tracking-widest">{sub ? `${label} · ${sub}` : label}</p>
     </div>
   )
 }
@@ -235,7 +235,7 @@ function MiniField({ label, value }: { label: string; value: string | null }) {
   return (
     <div>
       <p className="ww-op-k mb-0.5">{label}</p>
-      <p className={`text-sm ${value ? 'text-white' : 'text-muted-foreground/40 italic'}`}>{value || 'not set'}</p>
+      <p className={`text-sm ${value ? 'text-white' : 'text-muted-foreground italic'}`}>{value || 'not set'}</p>
     </div>
   )
 }
