@@ -30,10 +30,10 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center">
       <div className="w-full max-w-sm">
-        <div className="rounded-2xl border border-border bg-[#111827] p-8">
+        <div className="rounded-2xl border border-border bg-card p-8">
           <div className="mb-6 text-center">
             <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2">WaveWarZ</p>
-            <h1 className="text-3xl font-rajdhani font-bold text-white tracking-wide">
+            <h1 className="text-3xl font-display font-bold text-white tracking-wide">
               Admin <span className="text-[#95fe7c]">Portal</span>
             </h1>
             <p className="text-xs text-muted-foreground mt-2">Internal access only</p>
@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
               value={secret}
               onChange={e => setSecret(e.target.value)}
               placeholder="Enter admin secret"
-              className="w-full bg-[#0d1321] border border-border rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 transition-colors"
+              className="w-full bg-[#0c121c] border border-border rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 transition-colors"
               autoFocus
             />
             {error && (
@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading || !secret}
-              className="w-full bg-[#95fe7c] hover:bg-[#7de066] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-3 transition-colors font-rajdhani tracking-wide"
+              className="w-full bg-[#95fe7c] hover:bg-[#7de066] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-3 transition-colors font-display tracking-wide"
             >
               {loading ? 'Verifying…' : 'Enter Portal'}
             </button>

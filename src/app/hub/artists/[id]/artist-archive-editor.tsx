@@ -108,9 +108,9 @@ export function ArtistArchiveEditor({ artistId, bible, fields }: {
   }
 
   return (
-    <div className="rounded-lg border border-border bg-[#0d1321]/40">
+    <div className="rounded-lg border border-border bg-[#0c121c]/40">
       <div className="flex items-center justify-between px-4 py-2 border-b border-border">
-        <h4 className="font-rajdhani font-bold text-white tracking-wide text-sm">Artist Archive fields</h4>
+        <h4 className="font-display font-bold text-white tracking-wide text-sm">Artist Archive fields</h4>
         {editing ? (
           <div className="flex items-center gap-2 shrink-0">
             {err && <span className="text-xs text-red-400">{err}</span>}
@@ -136,7 +136,7 @@ export function ArtistArchiveEditor({ artistId, bible, fields }: {
         {names.map(name => {
           const f = FIELD_DEFS[name]
           const val = flat[name] ?? ''
-          const cls = 'w-full rounded-md bg-[#0d1321] border border-border px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]'
+          const cls = 'w-full rounded-md bg-[#0c121c] border border-border px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]'
           return (
             <div key={name} className={f.ta ? 'md:col-span-2' : ''}>
               <label className="block text-[10px] uppercase tracking-widest text-muted-foreground mb-1">{f.label}</label>
@@ -170,7 +170,7 @@ export function NeedsReviewToggle({ artistId, needsReview }: { artistId: string;
       disabled={pending}
       className={`text-[10px] font-bold rounded px-2 py-1 border transition-colors ${
         needsReview
-          ? 'text-amber-400 border-amber-500/40 bg-amber-500/10'
+          ? 'text-[#f2a74b] border-[#f2a74b]/40 bg-[#f2a74b]/10'
           : 'text-muted-foreground border-border hover:text-white'
       }`}
     >
@@ -207,7 +207,7 @@ export function RolloutControl({ artistId, founding, batch }: { artistId: string
           value={b}
           onChange={e => setB(e.target.value.replace(/\D/g, ''))}
           onBlur={() => save(founding, b)}
-          className="w-10 rounded bg-[#0d1321] border border-border px-1.5 py-0.5 text-white"
+          className="w-10 rounded bg-[#0c121c] border border-border px-1.5 py-0.5 text-white"
         />
       </label>
     </div>

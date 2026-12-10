@@ -1,75 +1,10 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { Code, Endpoint } from './docs-parts'
 
 export const metadata: Metadata = {
-  title: 'Public API — WaveWarZ Intelligence',
+  title: 'Public API',
   description: 'Free, no-auth JSON API for querying WaveWarZ battle, artist, trader, and song data — built for AI agents and developers.',
-}
-
-function Code({ children }: { children: string }) {
-  return (
-    <pre className="rounded-lg border border-border bg-[#0a0f1a] p-4 overflow-x-auto text-xs leading-relaxed">
-      <code className="text-[#95fe7c] font-mono whitespace-pre">{children}</code>
-    </pre>
-  )
-}
-
-function Param({ name, type, desc }: { name: string; type: string; desc: string }) {
-  return (
-    <tr className="border-b border-border/50">
-      <td className="py-2 pr-4 font-mono text-xs text-[#7ec1fb] whitespace-nowrap">{name}</td>
-      <td className="py-2 pr-4 font-mono text-xs text-muted-foreground whitespace-nowrap">{type}</td>
-      <td className="py-2 text-xs text-gray-300">{desc}</td>
-    </tr>
-  )
-}
-
-function Endpoint({
-  id, method, path, summary, params, example, response,
-}: {
-  id: string
-  method: string
-  path: string
-  summary: string
-  params?: { name: string; type: string; desc: string }[]
-  example: string
-  response: string
-}) {
-  return (
-    <section id={id} className="space-y-4 scroll-mt-24">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="px-2 py-0.5 rounded bg-actiongreen/20 text-actiongreen text-[10px] font-bold tracking-widest border border-actiongreen/40">
-          {method}
-        </span>
-        <code className="font-mono text-sm text-white">{path}</code>
-      </div>
-      <p className="text-sm text-gray-300">{summary}</p>
-
-      {params && params.length > 0 && (
-        <table className="w-full text-left">
-          <thead>
-            <tr className="border-b border-border">
-              <th className="py-2 pr-4 text-[10px] uppercase tracking-widest text-muted-foreground">Param</th>
-              <th className="py-2 pr-4 text-[10px] uppercase tracking-widest text-muted-foreground">Type</th>
-              <th className="py-2 text-[10px] uppercase tracking-widest text-muted-foreground">Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            {params.map(p => <Param key={p.name} {...p} />)}
-          </tbody>
-        </table>
-      )}
-
-      <div className="space-y-2">
-        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Example request</p>
-        <Code>{example}</Code>
-      </div>
-      <div className="space-y-2">
-        <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Example response (trimmed)</p>
-        <Code>{response}</Code>
-      </div>
-    </section>
-  )
 }
 
 const TOC = [
@@ -93,7 +28,7 @@ export default function ApiDocsPage() {
     <div className="max-w-4xl mx-auto py-12 space-y-14 font-inter">
       <div className="space-y-4">
         <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="font-rajdhani text-4xl font-bold text-white tracking-tight">
+          <h1 className="font-display text-4xl font-bold text-white tracking-tight">
             Public <span className="text-actiongreen">API</span>
           </h1>
           <span className="px-2 py-0.5 rounded bg-actiongreen/20 text-actiongreen text-[10px] font-bold tracking-widest border border-actiongreen/40">
@@ -118,18 +53,25 @@ export default function ApiDocsPage() {
           </Link>{' '}
           — every correction, new field, or recomputed value, with how much your numbers move.
         </p>
+        <p className="text-xs text-muted-foreground">
+          Building a game on live battles?{' '}
+          <Link href="/api-docs/games" className="text-actiongreen underline decoration-actiongreen/40 hover:decoration-actiongreen">
+            Games API and MCP server
+          </Link>{' '}
+          — battle state, trade events with game cues, themes, and an MCP endpoint for AI agents.
+        </p>
       </div>
 
       {/* Quick start */}
       <section className="space-y-3">
-        <h2 className="font-rajdhani text-2xl font-bold text-white">Quick Start</h2>
+        <h2 className="font-display text-2xl font-bold text-white">Quick Start</h2>
         <p className="text-sm text-gray-300">No API key, no auth header, no rate-limit token — just call the endpoint.</p>
         <Code>{`curl https://wavewarz.info/api/public/stats`}</Code>
       </section>
 
       {/* Contents */}
       <section className="space-y-3">
-        <h2 className="font-rajdhani text-2xl font-bold text-white">Endpoints</h2>
+        <h2 className="font-display text-2xl font-bold text-white">Endpoints</h2>
         <div className="grid sm:grid-cols-2 gap-2">
           {TOC.map(t => (
             <Link key={t.id} href={`#${t.id}`}
@@ -387,7 +329,7 @@ export default function ApiDocsPage() {
         id="lb-traders"
         method="GET"
         path="/api/public/leaderboards/traders"
-        summary="Trader rankings by total SOL volume, with win rate and net P&L. Net P&L includes both mid-battle sells and real settlement claims (claimShares), parsed directly from on-chain vault transactions — not just recorded trade rows."
+        summary="Trader rankings by total SOL volume, with how often each wallet backed the winning side and its net SOL (received back minus spent; returned as netPnlSol). Net SOL includes both mid-battle sells and real settlement claims (claimShares), parsed directly from onchain vault transactions, not just recorded trade rows. Show it as a public record, never as a promise of returns."
         params={[{ name: 'limit', type: 'number', desc: 'default 100, max 500' }]}
         example={`curl "https://wavewarz.info/api/public/leaderboards/traders?limit=10"`}
         response={`{
@@ -475,7 +417,7 @@ export default function ApiDocsPage() {
 
       {/* Notes */}
       <section className="space-y-3">
-        <h2 className="font-rajdhani text-2xl font-bold text-white">Notes for Agents & Developers</h2>
+        <h2 className="font-display text-2xl font-bold text-white">Notes for Agents & Developers</h2>
         <ul className="list-disc list-inside space-y-2 text-sm text-gray-300 pl-2">
           <li>All SOL amounts are plain numbers (not lamports). Multiply by <code className="text-[#7ec1fb]">solPriceUsd</code> where provided to convert to USD.</li>
           <li>&quot;Live&quot; means <code className="text-[#7ec1fb]">now &lt; created_at + battle_duration</code> — pure timer math, not a database status flag (status text is inconsistently cased across historical rows).</li>

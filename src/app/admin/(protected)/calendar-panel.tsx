@@ -20,7 +20,7 @@ const EVENT_TYPES = ['BATTLE', 'SPACES', 'COMMUNITY', 'OTHER']
 const TYPE_COLORS: Record<string, string> = {
   BATTLE: '#95fe7c',
   SPACES: '#7ec1fb',
-  COMMUNITY: '#f59e0b',
+  COMMUNITY: '#f2a74b',
   OTHER: '#989898',
 }
 
@@ -70,7 +70,7 @@ function EventForm({
             name="title"
             defaultValue={initial?.title ?? ''}
             required
-            className="w-full bg-[#0d1321] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
             placeholder="e.g. Main Event — IKE vs Rival"
           />
         </div>
@@ -79,7 +79,7 @@ function EventForm({
           <select
             name="event_type"
             defaultValue={initial?.event_type ?? 'BATTLE'}
-            className="w-full bg-[#0d1321] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
           >
             {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
           </select>
@@ -91,7 +91,7 @@ function EventForm({
             name="event_date"
             defaultValue={initial?.event_date ?? ''}
             required
-            className="w-full bg-[#0d1321] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
           />
         </div>
         <div>
@@ -99,7 +99,7 @@ function EventForm({
           <input
             name="event_time"
             defaultValue={initial?.event_time ?? ''}
-            className="w-full bg-[#0d1321] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
             placeholder="8:00 PM EST"
           />
         </div>
@@ -108,7 +108,7 @@ function EventForm({
           <input
             name="location_or_link"
             defaultValue={initial?.location_or_link ?? ''}
-            className="w-full bg-[#0d1321] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb]"
             placeholder="https://x.com/wavewarz or IRL address"
           />
         </div>
@@ -118,7 +118,7 @@ function EventForm({
             name="description"
             defaultValue={initial?.description ?? ''}
             rows={2}
-            className="w-full bg-[#0d1321] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb] resize-none"
+            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground/50 focus:outline-none focus:border-[#7ec1fb] resize-none"
             placeholder="Optional event description"
           />
         </div>
@@ -271,8 +271,8 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
       {error && <p className="text-xs text-red-400 bg-red-400/10 border border-red-400/30 rounded-lg px-3 py-2">{error}</p>}
 
       {showAdd && (
-        <div className="rounded-xl border border-[#95fe7c]/30 bg-[#111827] p-5">
-          <p className="text-sm font-rajdhani font-bold text-white mb-4">New Event</p>
+        <div className="rounded-xl border border-[#95fe7c]/30 bg-card p-5">
+          <p className="text-sm font-display font-bold text-white mb-4">New Event</p>
           <EventForm onSubmit={handleAdd} onCancel={() => setShowAdd(false)} loading={isPending} />
         </div>
       )}
@@ -288,8 +288,8 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
 
           if (editId === evt.id) {
             return (
-              <div key={evt.id} className="rounded-xl border border-[#7ec1fb]/30 bg-[#111827] p-5">
-                <p className="text-sm font-rajdhani font-bold text-white mb-4">Edit Event</p>
+              <div key={evt.id} className="rounded-xl border border-[#7ec1fb]/30 bg-card p-5">
+                <p className="text-sm font-display font-bold text-white mb-4">Edit Event</p>
                 <EventForm
                   initial={evt}
                   onSubmit={fd => handleEdit(evt.id, fd)}
@@ -303,7 +303,7 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
           return (
             <div
               key={evt.id}
-              className={`rounded-xl border p-4 flex items-start justify-between gap-4 ${evt.is_featured ? 'border-[#95fe7c]/20 bg-[#95fe7c]/5' : 'border-border bg-[#111827]'} ${!evt.is_active ? 'opacity-50' : ''}`}
+              className={`rounded-xl border p-4 flex items-start justify-between gap-4 ${evt.is_featured ? 'border-[#95fe7c]/20 bg-[#95fe7c]/5' : 'border-border bg-card'} ${!evt.is_active ? 'opacity-50' : ''}`}
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
@@ -316,7 +316,7 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
                   {evt.is_featured && <span className="text-[9px] font-bold uppercase tracking-widest text-[#95fe7c]">Featured</span>}
                   {!evt.is_active && <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Hidden</span>}
                 </div>
-                <p className="font-rajdhani font-bold text-white text-sm">{evt.title}</p>
+                <p className="font-display font-bold text-white text-sm">{evt.title}</p>
                 <p className="text-[10px] font-mono text-muted-foreground">
                   {dateFmt}{evt.event_time ? ` · ${evt.event_time}` : ''}
                 </p>

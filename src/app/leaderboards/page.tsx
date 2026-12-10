@@ -1,150 +1,157 @@
 import Link from 'next/link'
-import { Badge } from '@/components/ui/badge'
+import type { CSSProperties, ReactNode } from 'react'
 import type { Metadata } from 'next'
-import { TrophyIcon, EqualizerIcon, PeopleIcon, TrendIcon, ClapperboardIcon } from './leaderboard-icons'
+import { RANK_ICONS } from '@/components/rank-icons'
+import { RankPanel, RankRow, RankEmpty } from '@/components/rank-list'
+import { formatSol } from '@/lib/wavewarz-math'
+import { solToUsd } from '@/lib/coingecko'
+import { getArtistLeaderboard } from '@/lib/leaderboards/artists'
+import { getSongLeaderboard } from '@/lib/leaderboards/songs'
+import { getTraderLeaderboard } from '@/lib/leaderboards/traders'
+import { getCommunityLeaderboard } from '@/lib/leaderboards/community'
+import { getClipperLeaderboard } from '@/lib/leaderboards/clippers'
+import { getGlobalStats } from '@/lib/global-stats'
+import { getLiveSolPrice } from '@/lib/coingecko'
+import { PlatformStats } from '@/components/platform-stats'
+import { DjWavyCard } from '@/components/dj-wavy-card'
+import { rankSongs } from '@/lib/leaderboards/song-rank'
+import { songRow } from './songs/song-row'
+import { BOARDS, board, type BoardKey } from './boards'
 
 export const metadata: Metadata = {
-  title: 'Leaderboards — WaveWarZ Intelligence',
-  description: 'Artist, Song, Community, Trader, Clipper and Partner Arena leaderboards for WaveWarZ battles on Solana.',
+  title: 'Leaderboards',
+  description: 'The top five of every WaveWarZ leaderboard: artists, songs, community, traders and clippers.',
 }
 
-const BOARDS = [
-  {
-    href: '/leaderboards/artists',
-    badge: 'MAIN EVENTS',
-    badgeColor: 'bg-[#95fe7c]/20 text-[#95fe7c] border-[#95fe7c]/40',
-    borderColor: 'border-[#95fe7c]/20 hover:border-[#95fe7c]/50',
-    accentColor: 'text-[#95fe7c]',
-    hex: '#95fe7c',
-    Icon: TrophyIcon,
-    title: 'Artist Rankings',
-    desc: 'Main event competitors ranked by wins, volume, and onchain earnings.',
-    stats: ['Win / Loss record by Main Event', 'Total SOL traded by fans', 'Artist earnings: 1% fees + settlement bonus', 'Win rate %'],
-  },
-  {
-    href: '/leaderboards/songs',
-    badge: 'QUICK BATTLES',
-    badgeColor: 'bg-[#7ec1fb]/20 text-[#7ec1fb] border-[#7ec1fb]/40',
-    borderColor: 'border-[#7ec1fb]/20 hover:border-[#7ec1fb]/50',
-    accentColor: 'text-[#7ec1fb]',
-    hex: '#7ec1fb',
-    Icon: EqualizerIcon,
-    title: 'Song Charts',
-    desc: 'Tracks ranked by quick battle performance. Album art from Audius. Winner: 2-of-3 (Poll + Charts + DJ Wavy AI Judge).',
-    stats: ['Trending score: velocity × recency × engagement', 'Win / Loss record', 'Total SOL volume', 'Battle count & unique traders'],
-  },
-  {
-    href: '/leaderboards/community',
-    badge: 'COMMUNITY',
-    badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/40',
-    borderColor: 'border-amber-500/20 hover:border-amber-500/50',
-    accentColor: 'text-amber-400',
-    hex: '#fbbf24',
-    Icon: PeopleIcon,
-    title: 'Community Rankings',
-    desc: 'Community battle competitors ranked by wins and trading volume. Battle artwork shown per entry.',
-    stats: ['Win / Loss record', 'Total SOL traded', 'Win rate %', 'Battle count'],
-  },
-  {
-    href: '/leaderboards/traders',
-    badge: 'TRADERS',
-    badgeColor: 'bg-[#f59e0b]/20 text-[#f59e0b] border-[#f59e0b]/40',
-    borderColor: 'border-[#f59e0b]/20 hover:border-[#f59e0b]/50',
-    accentColor: 'text-[#f59e0b]',
-    hex: '#f59e0b',
-    Icon: TrendIcon,
-    title: 'Trader Rankings',
-    desc: 'Fans and speculators ranked by trading volume, win rate, and net P&L. Click any wallet to scan onchain.',
-    stats: ['Total SOL traded across all battles', 'Battle win rate', 'Net P&L (payout − invested)', 'Live onchain scan per wallet'],
-  },
-  {
-    href: '/leaderboards/clippers',
-    badge: 'COMMUNITY CLIPS',
-    badgeColor: 'bg-orange-500/20 text-orange-400 border-orange-500/40',
-    borderColor: 'border-orange-500/20 hover:border-orange-500/50',
-    accentColor: 'text-orange-400',
-    hex: '#fb923c',
-    Icon: ClapperboardIcon,
-    title: 'Clipper Rankings',
-    desc: 'Community contributors ranked by clip submissions, approvals, and points. Many are also active battle artists.',
-    stats: ['Clips submitted → approved → posted', 'Points earned', 'Battle record (if they compete)', 'SOL wallet for future rewards'],
-  },
-  {
-    href: '/leaderboards/partners',
-    badge: 'PARTNERS',
-    badgeColor: 'bg-teal-400/20 text-teal-300 border-teal-400/40',
-    borderColor: 'border-teal-400/20 hover:border-teal-400/50',
-    accentColor: 'text-teal-300',
-    hex: '#2dd4bf',
-    Icon: TrophyIcon,
-    title: 'Partner Arenas',
-    desc: 'Arenas that run battles on the WaveWarZ program, ranked by battles and SOL paid out onchain.',
-    stats: ['Battles per arena', 'SOL paid out at settlement', 'How each arena is listed', 'Newest partner battles'],
-  },
-]
+const TOP = 5
 
-export default function LeaderboardsHub() {
+// One board's slice of the page. A board that fails to load shows a line instead of taking the page down.
+async function load<T>(run: () => Promise<T>): Promise<T | null> {
+  try { return await run() } catch { return null }
+}
+
+// "All rankings" link, shown in each panel's header. The board's colour comes from boards.ts.
+function More({ k }: { k: BoardKey }) {
+  const b = board(k)
+  return (
+    <Link href={b.href} className="ww-chip ww-hub-more" style={{ '--acc': b.accent } as CSSProperties} aria-label={`All ${b.tab.toLowerCase()} rankings`}>
+      All rankings <span aria-hidden="true">→</span>
+    </Link>
+  )
+}
+
+function Unavailable() {
+  return <RankEmpty>This board could not load right now. Open it from the link above to try again.</RankEmpty>
+}
+
+// Hub: the top five of each board, in the same panels the boards themselves use.
+// Every row comes from the same function its own board page calls, so the numbers cannot drift.
+export default async function LeaderboardsHub() {
+  const [artists, songs, community, traders, clippers, stats, solPrice] = await Promise.all([
+    load(getArtistLeaderboard),
+    load(getSongLeaderboard),
+    load(getCommunityLeaderboard),
+    load(getTraderLeaderboard),
+    load(getClipperLeaderboard),
+    load(getGlobalStats),
+    getLiveSolPrice().catch(() => 0),
+  ])
+
+  const panels: Partial<Record<BoardKey, ReactNode>> = {
+    artists: (
+      <RankPanel key="artists" icon={RANK_ICONS.artists} title="Top artists" sub="Main Events · most wins" aside={<More k="artists" />}>
+        {!artists ? <Unavailable /> : artists.rows.slice(0, TOP).map((a, i) => {
+          const pic = a.pfpUrl ?? (a.twitterHandle ? `https://unavatar.io/twitter/${a.twitterHandle}` : null)
+          const record = `${a.wins}W ${a.losses}L${a.draws > 0 ? ` ${a.draws}D` : ''}`
+          return (
+            <RankRow
+              key={a.wallet} rank={i + 1} art={pic} href={`/artist/${a.wallet}`} title={a.name}
+              sub={`${record} · ${a.winRate}% win rate · ${a.battles} ${a.battles === 1 ? 'event' : 'events'}`}
+              extras={[{ k: 'Traded', v: `${a.totalVolumeSol} SOL` }]}
+              stat={`${a.totalEarningsSol} SOL`} small="Earned"
+            />
+          )
+        })}
+        {artists && artists.rows.length === 0 && <RankEmpty>No Main Event data yet.</RankEmpty>}
+      </RankPanel>
+    ),
+    songs: (
+      <RankPanel key="songs" icon={RANK_ICONS.songs} title="Top songs" sub="Quick Battles · trending this week" aside={<More k="songs" />}>
+        {!songs ? <Unavailable /> : (() => {
+          const { rankedSongs, maxScore } = rankSongs(songs.songs, 'trending', 'week')
+          return rankedSongs.length === 0
+            ? <RankEmpty>No Quick Battles this week yet. Open the board for a longer time.</RankEmpty>
+            : rankedSongs.slice(0, TOP).map((s, i) => songRow(s, i + 1, 'trending', maxScore))
+        })()}
+      </RankPanel>
+    ),
+    community: (
+      <RankPanel key="community" icon={RANK_ICONS.community} title="Top community competitors" sub="Community battles · most wins" aside={<More k="community" />}>
+        {!community ? <Unavailable /> : community.rows.slice(0, TOP).map((c, i) => (
+          <RankRow
+            key={c.wallet} rank={i + 1} art={c.imageUrl} href={`/artist/${c.wallet}`} title={c.name}
+            sub={`${c.wins}W ${c.losses}L · ${c.winRate}% win rate · ${c.wallet.slice(0, 4)}…${c.wallet.slice(-4)}`}
+            extras={[{ k: 'Traded', v: `${formatSol(c.totalVolume)} SOL` }, { k: 'USD', v: solToUsd(c.totalVolume, community.solPrice) }]}
+            stat={`${c.battles} ${c.battles === 1 ? 'battle' : 'battles'}`} small="Played"
+          />
+        ))}
+        {community && community.rows.length === 0 && <RankEmpty>No community battle data yet.</RankEmpty>}
+      </RankPanel>
+    ),
+    traders: (
+      <RankPanel key="traders" icon={RANK_ICONS.traders} title="Top traders" sub="All battles · most SOL traded" aside={<More k="traders" />}>
+        {!traders ? <Unavailable /> : traders.rows.slice(0, TOP).map((r, i) => (
+          <RankRow
+            key={r.wallet} rank={i + 1} art={null} href={`/trader/${r.wallet}`}
+            title={<span className="font-mono">{r.wallet.slice(0, 6)}…{r.wallet.slice(-4)}</span>}
+            sub={`${r.tradeCount} trades · ${r.battleCount} battles · ${r.wins + r.losses > 0 ? `backed the winner ${r.wins} of ${r.wins + r.losses}` : 'no settled battles'}`}
+            extras={[{ k: 'Net SOL', v: !r.dataComplete ? 'unverified' : r.netPnlSol !== 0 ? `${r.netPnlPositive ? '+' : '-'}${r.netPnlFmt}` : '—' }]}
+            stat={`${r.totalVolumeSolFmt} SOL`} small="Traded"
+          />
+        ))}
+        {traders && traders.rows.length === 0 && <RankEmpty>No trade data yet.</RankEmpty>}
+      </RankPanel>
+    ),
+    clippers: (
+      <RankPanel key="clippers" icon={RANK_ICONS.clippers} title="Top clippers" sub="Community clips · most points" aside={<More k="clippers" />}>
+        {!clippers ? <Unavailable /> : clippers.rows.slice(0, TOP).map((r, i) => (
+          <RankRow
+            key={r.telegramId} rank={i + 1} art={r.pfpUrl} href={`/contributor/${r.telegramId}`} title={r.displayName}
+            sub={`${r.isArtist && r.artistName ? `Artist · ${r.artistName}` : r.solWallet ? `${r.solWallet.slice(0, 4)}…${r.solWallet.slice(-4)}` : 'No wallet linked'}${r.isArtist && r.totalBattles > 0 ? ` · ${r.battlesWon}W ${r.totalBattles - r.battlesWon}L` : ''}`}
+            extras={[{ k: 'Sent · OK · Posted', v: `${r.clipsSubmitted} · ${r.clipsApproved} · ${r.clipsPosted}` }, { k: 'Approved', v: r.approvalRate }]}
+            stat={r.points.toLocaleString('en-US')} small="Points"
+          />
+        ))}
+        {clippers && clippers.rows.length === 0 && <RankEmpty>No clipper data yet.</RankEmpty>}
+      </RankPanel>
+    ),
+  }
+
   return (
     <div className="space-y-8">
-      <header>
-        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">WaveWarZ Intelligence</p>
-        <h1 className="text-5xl font-rajdhani font-bold tracking-tight text-white">
-          <span className="text-[#95fe7c]">Leader</span>boards
-        </h1>
-        <p className="text-muted-foreground mt-2 max-w-lg">
-          Six ranking boards — choose one below. All stats derived from onchain data. Test battles and charity events excluded.
-        </p>
+      <header className="ww-bh" style={{ '--acc': '#95fe7c' } as CSSProperties}>
+        <div className="ww-bh-main">
+          <p className="ww-bh-k"><i aria-hidden="true" />WaveWarZ Statz</p>
+          <h1><span>Leader</span>boards</h1>
+          <p className="ww-bh-d">Platform totals and DJ Wavy, then the top five of every board. Open a board for the full list. All stats derived from onchain data. Test battles and charity events excluded.</p>
+        </div>
       </header>
 
-      {/* Quick nav strip */}
-      <div className="flex flex-wrap gap-2">
-        {BOARDS.map(b => (
-          <Link
-            key={b.href}
-            href={b.href}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${b.borderColor} text-xs font-mono uppercase tracking-widest transition-all hover:scale-[1.02]`}
-          >
-            <b.Icon color={b.hex} className="w-3.5 h-3.5 shrink-0" />
-            <span className="text-white">{b.title}</span>
-            <Badge className={`${b.badgeColor} border text-[9px] font-bold tracking-widest ml-1 hidden sm:inline-flex`}>{b.badge}</Badge>
-          </Link>
-        ))}
+      {stats && <PlatformStats stats={stats} solPrice={solPrice} />}
+
+      <DjWavyCard />
+
+      <div className="ww-hub-panels">
+        {BOARDS.map(b => panels[b.key])}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {BOARDS.map(b => (
-          <Link
-            key={b.href}
-            href={b.href}
-            className={`group rounded-xl border ${b.borderColor} bg-card p-5 flex flex-col transition-all hover:scale-[1.01]`}
-          >
-            <div className="flex items-start justify-between mb-3">
-              <div
-                className="w-12 h-12 rounded-lg border flex items-center justify-center shrink-0"
-                style={{ backgroundColor: `${b.hex}18`, borderColor: `${b.hex}40` }}
-              >
-                <b.Icon color={b.hex} className="w-6 h-6" />
-              </div>
-              <Badge className={`${b.badgeColor} border text-[9px] font-bold tracking-widest`}>{b.badge}</Badge>
-            </div>
-            <h2 className={`text-xl font-rajdhani font-bold text-white mb-1.5 tracking-wide group-hover:${b.accentColor} transition-colors`}>
-              {b.title}
-            </h2>
-            <p className="text-xs text-muted-foreground leading-relaxed mb-4 flex-1">{b.desc}</p>
-            <ul className="space-y-1 mb-4">
-              {b.stats.map(s => (
-                <li key={s} className="flex items-start gap-2 text-xs text-muted-foreground">
-                  <span className={`w-1 h-1 rounded-full mt-1.5 ${b.accentColor} bg-current shrink-0`} />
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <span className={`text-xs font-rajdhani font-bold ${b.accentColor} group-hover:underline`}>
-              View Rankings →
-            </span>
-          </Link>
-        ))}
-      </div>
+      <section className="ww-note" style={{ '--acc': board('partners').accent } as CSSProperties}>
+        <p className="ww-bh-k"><i aria-hidden="true" />Partner Arenas</p>
+        <p>
+          For the WaveWarZ protocol, which will be open to every platform when it goes live.{' '}
+          <Link href="/leaderboards/partners" className="underline text-white">See the partner board and join the beta list</Link>
+        </p>
+      </section>
     </div>
   )
 }

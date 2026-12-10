@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { fetchAll } from '@/lib/supabase/fetch-all'
 import { canonicalSongKey } from '@/lib/song-identity'
 import { isBattleLive } from '@/lib/battle-metrics'
-import type { SongData, SongBattle } from '@/app/leaderboards/songs/SongChartsClient'
+import type { SongData, SongBattle } from '@/lib/leaderboards/song-rank'
 
 /** Shared song/quick-battle leaderboard computation — used by both the leaderboard page and the public API. */
 
