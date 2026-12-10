@@ -807,3 +807,14 @@ a.ww-op-row { text-decoration: none; transition: background-color .2s ease; }
 .ww-ops-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .ww-field { width: 100%; border-radius: 12px; border: 1px solid rgba(216, 235, 252, .16); background: rgba(5, 8, 13, .7); padding: 9px 12px; font: 400 .9rem 'Outfit', sans-serif; color: #fff; }
 .ww-field:focus-visible { outline: 2px solid rgba(149, 254, 124, .6); outline-offset: 1px; }
+
+/* Legal and plain-text pages (Privacy, Terms, Data deletion): shared header, then each numbered part as one panel. */
+.ww-legal { max-width: 46rem; margin: 0 auto; padding: 28px 0 72px; display: grid; gap: 20px; font: 400 .95rem/1.7 'Outfit', sans-serif; color: #b6c3d1; }
+.ww-legal .ww-bh { margin-bottom: 8px; }
+.ww-legal > section { background: #070a10; border: 1px solid rgba(216, 235, 252, .12); border-radius: 14px; padding: 20px 24px; display: grid; gap: 10px; }
+.ww-legal h2 { margin: 0; font: 600 1.05rem 'Space Grotesk', sans-serif; letter-spacing: -.005em; color: #fff; }
+.ww-legal p, .ww-legal ul, .ww-legal ol { margin: 0; }
+.ww-legal ul, .ww-legal ol { padding-left: 1.25rem; display: grid; gap: 4px; }
+.ww-legal ul { list-style: disc; } .ww-legal ol { list-style: decimal; }
+.ww-legal a { color: #95fe7c; text-decoration: underline; text-decoration-color: rgba(149, 254, 124, .4); text-underline-offset: 3px; }
+.ww-legal a:hover { text-decoration-color: #95fe7c; }
