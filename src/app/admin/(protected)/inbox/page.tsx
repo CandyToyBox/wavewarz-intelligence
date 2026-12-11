@@ -60,7 +60,8 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
           <Link
             key={k.id}
             href={k.id === 'all' ? '/admin/inbox' : `/admin/inbox?kind=${k.id}`}
-            className={`rounded-full border px-3 py-1 text-xs ${kind === k.id ? 'border-[#95fe7c]/60 bg-[#95fe7c]/10 text-[#95fe7c]' : 'border-border text-muted-foreground hover:text-white'}`}
+            className="ww-chip sm"
+            aria-current={kind === k.id ? 'page' : undefined}
           >
             {k.label}
           </Link>

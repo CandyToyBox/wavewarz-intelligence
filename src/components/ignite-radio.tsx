@@ -22,10 +22,10 @@ export function IgniteRadio() {
           <WwIcon name="ui-close" size={12} />
         </button>
         <iframe
-          src="https://harmonyhub.love/embed/ignite-radio-mini.html"
-          title="Ignite Radio — Live Mix"
+          src="https://igniteradio.xyz/embed/?skin=dark&accent=%2395fe7c&radius=none&size=compact"
+          title="Ignite Radio Player"
           width="100%"
-          height="96"
+          height="120"
           loading="lazy"
           allow="autoplay; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"

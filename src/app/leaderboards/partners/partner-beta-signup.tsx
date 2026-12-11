@@ -44,12 +44,12 @@ export function PartnerBetaSignup() {
         <label className="sr-only" htmlFor="pb-email">Email address</label>
         <input
           id="pb-email" name="email" type="email" required autoComplete="email" placeholder="you@yourplatform.com"
-          className="flex-1 min-h-[44px] rounded-full border border-border bg-black/30 px-4 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#2dd4bf]"
+          className="flex-1 min-h-[44px] rounded-full border border-border bg-[#080b11] px-4 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#2dd4bf]"
         />
         <label className="sr-only" htmlFor="pb-interest">I am interested as</label>
         <select
           id="pb-interest" name="interest" defaultValue="protocol-beta"
-          className="min-h-[44px] rounded-full border border-border bg-black/30 px-4 text-sm text-white focus:outline-none focus:border-[#2dd4bf]"
+          className="min-h-[44px] rounded-full border border-border bg-[#080b11] px-4 text-sm text-white focus:outline-none focus:border-[#2dd4bf]"
         >
           <option value="protocol-beta">Tell me when the beta opens</option>
           <option value="protocol-early-beta">I want to be in the early beta</option>
