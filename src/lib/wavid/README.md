@@ -1,7 +1,7 @@
 # WavID (vendored)
 
 Copy of Quan's WavID Browser Studio modules, MIT licensed (see `LICENSE`,
-`THIRD_PARTY_NOTICES.md`): github.com/0xQuan93/WavID at 08f67aa.
+`THIRD_PARTY_NOTICES.md`): github.com/0xQuan93/WavID at 7307c4e.
 
 - `core/` is `studio/src/core/`, unchanged.
 - `renderer/` is `studio/src/renderer/` minus `frame.worker.ts`. Import
