@@ -41,10 +41,10 @@ export default function ApiDocsPage() {
           dashboards, bots, and anyone who wants live WaveWarZ data in JSON. Free, read-only, no API key.
         </p>
         <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-          <span className="px-2 py-1 rounded bg-white/5 border border-border">Base URL: <code className="text-white">https://wavewarz.info</code></span>
-          <span className="px-2 py-1 rounded bg-white/5 border border-border">Format: JSON</span>
-          <span className="px-2 py-1 rounded bg-white/5 border border-border">CORS: open (*)</span>
-          <span className="px-2 py-1 rounded bg-white/5 border border-border">Cache: 30–60s</span>
+          <span className="px-2 py-1 rounded bg-[#080b11] border border-border">Base URL: <code className="text-white">https://wavewarz.info</code></span>
+          <span className="px-2 py-1 rounded bg-[#080b11] border border-border">Format: JSON</span>
+          <span className="px-2 py-1 rounded bg-[#080b11] border border-border">CORS: open (*)</span>
+          <span className="px-2 py-1 rounded bg-[#080b11] border border-border">Cache: 30–60s</span>
         </div>
         <p className="text-xs text-muted-foreground">
           Building on this data?{' '}
@@ -75,7 +75,7 @@ export default function ApiDocsPage() {
         <div className="grid sm:grid-cols-2 gap-2">
           {TOC.map(t => (
             <Link key={t.id} href={`#${t.id}`}
-              className="px-3 py-2 rounded-lg border border-border bg-white/[0.02] hover:bg-white/5 transition-colors font-mono text-xs text-[#7ec1fb]">
+              className="px-3 py-2 rounded-lg border border-border bg-[#080b11] hover:border-white/30 transition-colors font-mono text-xs text-[#7ec1fb]">
               {t.label}
             </Link>
           ))}
