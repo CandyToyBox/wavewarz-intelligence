@@ -38,29 +38,45 @@ export const viewport: Viewport = {
   themeColor: '#000000',
 }
 
+const SITE_TITLE = 'WaveWarz Stats | Battle results, trading volume and artist payouts'
+const SITE_DESC = 'Every WaveWarz battle by the numbers: results, trading volume and artist payouts, read from Solana and open to everyone, with a free public API.'
+const OG_ALT = 'WaveWarz Stats: every battle, by the numbers. Results, trading volume and artist payouts.'
+
+// Social kit (wavewarz-social-kit): wave mark favicons on a transparent background, the on-brand 1200x630 share image
+// as the fallback for every page. Battle, artist and home pages override the image with their own share card.
 export const metadata: Metadata = {
   metadataBase: new URL('https://wavewarz.info'),
   title: {
-    default: 'WaveWarZ Statz',
-    template: '%s | WaveWarZ Statz',
+    default: SITE_TITLE,
+    template: '%s | WaveWarz Stats',
   },
-  description: 'Every battle. Every number. ONCHAIN. Verifiable analytics for WaveWarZ — decentralized music battles on Solana.',
+  description: SITE_DESC,
   alternates: { canonical: '/' },
-  keywords: ['WaveWarZ', 'music battles', 'Solana', 'onchain analytics', 'music trading', 'Audius', 'quick battles'],
+  keywords: ['WaveWarz', 'music battles', 'Solana', 'onchain analytics', 'music trading', 'Audius', 'quick battles'],
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  manifest: '/site.webmanifest',
   openGraph: {
-    title: 'WaveWarZ Statz',
-    description: 'Every battle. Every number. ONCHAIN.',
-    siteName: 'WaveWarZ Statz',
-    url: 'https://wavewarz.info',
+    title: SITE_TITLE,
+    description: SITE_DESC,
+    siteName: 'WaveWarz Stats',
+    url: 'https://wavewarz.info/',
     type: 'website',
-    images: [{ url: '/og-card.png', width: 1200, height: 630, alt: 'WaveWarZ' }],
+    locale: 'en_US',
+    images: [{ url: '/og-image.jpg', secureUrl: 'https://wavewarz.info/og-image.jpg', type: 'image/jpeg', width: 1200, height: 630, alt: OG_ALT }],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@wavewarz',
-    title: 'WaveWarZ Statz',
-    description: 'Every battle. Every number. ONCHAIN.',
-    images: ['/og-card.png'],
+    title: 'WaveWarz Stats | Every battle by the numbers',
+    description: 'Battle results, trading volume and artist payouts. ONCHAIN and open.',
+    images: [{ url: '/og-image.jpg', alt: OG_ALT }],
   },
 }
 
@@ -73,7 +89,8 @@ const jsonLd = {
       '@id': 'https://wavewarz.info/#org',
       name: 'WaveWarZ',
       url: 'https://wavewarz.com',
-      logo: 'https://wavewarz.info/og-card.png',
+      logo: { '@type': 'ImageObject', url: 'https://wavewarz.info/wavewarz-logo.png', width: 1400, height: 613 },
+      image: 'https://wavewarz.info/og-image.jpg',
       sameAs: ['https://x.com/wavewarz', 'https://wavewarz.com', 'https://wavewarz.info'],
       description:
         'Decentralized music battle platform on Solana. Artists go head-to-head in timed battles while fans trade on who they think will win. Artists earn from trading volume the moment a battle settles — all onchain.',

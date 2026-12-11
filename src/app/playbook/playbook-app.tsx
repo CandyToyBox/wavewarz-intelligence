@@ -248,7 +248,7 @@ export function PlaybookApp({ artistId, displayName, initial }: { artistId: stri
     <div className="pb">
       <div className="bar">
         <div className="bar-in">
-          <Image src="/wavewarz-logo.png" alt="WaveWarZ" width={700} height={326} priority />
+          <Image src="/wavewarz-logo.png" alt="WaveWarZ" width={700} height={306} priority />
           <div className="track" aria-hidden="true"><i style={{ width: `${Math.round((submittedCount / MODULES.length) * 100)}%` }} /></div>
           <small>{submittedCount} of {MODULES.length} modules submitted</small>
           <span className="sync" data-s={sync} role="status">{SYNC_TEXT[sync]}</span>
