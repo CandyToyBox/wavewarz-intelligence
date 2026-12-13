@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T23:34:09.594234+00:00",
-  "title": "Design System: WaveWarZ Statz",
+  "generatedAt": "2026-12-13T10:06:22.487632+00:00",
+  "title": "Design System: WaveWarZ",
   "extensions": {
     "colorMeta": {
       "action-green": {
@@ -9,14 +9,14 @@
         "displayName": "Action Green",
         "canonical": "#95fe7c",
         "tonalRamp": [
-          "#162613",
-          "#2d4c25",
-          "#4a7f3e",
-          "#68b257",
+          "#001300",
+          "#003400",
+          "#006200",
+          "#1d8d00",
+          "#4bb32d",
+          "#6cd452",
           "#95fe7c",
-          "#b5fea3",
-          "#cfffc4",
-          "#eaffe5"
+          "#c9ffbc"
         ]
       },
       "wave-blue": {
@@ -24,29 +24,14 @@
         "displayName": "Wave Blue",
         "canonical": "#7ec1fb",
         "tonalRamp": [
-          "#131d26",
-          "#263a4b",
-          "#3f607e",
-          "#5887b0",
+          "#000b22",
+          "#0b2b44",
+          "#005183",
+          "#377aaf",
+          "#5c9ed7",
           "#7ec1fb",
-          "#a5d4fc",
-          "#c5e3fd",
-          "#e5f3fe"
-        ]
-      },
-      "wave-aqua": {
-        "role": "tertiary",
-        "displayName": "Wave Aqua",
-        "canonical": "#76f3df",
-        "tonalRamp": [
-          "#122421",
-          "#234943",
-          "#3b7a70",
-          "#53aa9c",
-          "#76f3df",
-          "#9ff7e9",
-          "#c1faf1",
-          "#e4fdf9"
+          "#b8dcfd",
+          "#cff3ff"
         ]
       },
       "oxide-amber": {
@@ -54,44 +39,14 @@
         "displayName": "Oxide Amber",
         "canonical": "#f2a74b",
         "tonalRamp": [
-          "#24190b",
-          "#493216",
-          "#795426",
-          "#a97534",
+          "#1e0200",
+          "#402000",
+          "#7b3800",
+          "#a76200",
+          "#cf8622",
           "#f2a74b",
-          "#f6c181",
-          "#f9d7ae",
-          "#fceddb"
-        ]
-      },
-      "sodium": {
-        "role": "tertiary",
-        "displayName": "Sodium",
-        "canonical": "#e5c25a",
-        "tonalRamp": [
-          "#221d0e",
-          "#453a1b",
-          "#72612d",
-          "#a0883f",
-          "#e5c25a",
-          "#edd48c",
-          "#f3e4b5",
-          "#faf3de"
-        ]
-      },
-      "ice": {
-        "role": "neutral",
-        "displayName": "Ice",
-        "canonical": "#daecfd",
-        "tonalRamp": [
-          "#212326",
-          "#41474c",
-          "#6d767e",
-          "#99a5b1",
-          "#daecfd",
-          "#e5f2fe",
-          "#eef6fe",
-          "#f8fbff"
+          "#f9cfa2",
+          "#ffe6b8"
         ]
       },
       "stage-black": {
@@ -100,13 +55,13 @@
         "canonical": "#000000",
         "tonalRamp": [
           "#000000",
+          "#0a0a0a",
+          "#141414",
+          "#1f1f1f",
           "#000000",
-          "#000000",
-          "#000000",
-          "#000000",
-          "#4c4c4c",
-          "#8c8c8c",
-          "#cccccc"
+          "#3a3a3a",
+          "#5c5c5c",
+          "#8a8a8a"
         ]
       },
       "smoked-panel": {
@@ -114,29 +69,14 @@
         "displayName": "Smoked Panel",
         "canonical": "#070a10",
         "tonalRamp": [
-          "#010202",
-          "#020305",
-          "#040508",
-          "#05070b",
           "#070a10",
-          "#515458",
-          "#8f9193",
-          "#cdcecf"
-        ]
-      },
-      "panel-inset": {
-        "role": "neutral",
-        "displayName": "Panel Inset",
-        "canonical": "#0c121c",
-        "tonalRamp": [
-          "#020304",
-          "#040508",
-          "#06090e",
-          "#080d14",
-          "#0c121c",
-          "#555960",
-          "#929499",
-          "#ced0d2"
+          "#27292d",
+          "#494d55",
+          "#70757d",
+          "#9398a1",
+          "#b2b8c1",
+          "#d5d8dd",
+          "#eceff4"
         ]
       },
       "deep-navy": {
@@ -144,163 +84,180 @@
         "displayName": "Deep Navy",
         "canonical": "#0d1321",
         "tonalRamp": [
-          "#020305",
-          "#04060a",
-          "#060a10",
-          "#090d17",
           "#0d1321",
-          "#565a64",
-          "#92959b",
-          "#cfd0d3"
+          "#252931",
+          "#454d5e",
+          "#6c7487",
+          "#8f98ac",
+          "#aeb7cb",
+          "#d2d7e3",
+          "#e9effa"
         ]
       },
-      "ink": {
+      "ice": {
         "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#e8f1fb",
+        "displayName": "Ice",
+        "canonical": "#d8ebfc",
         "tonalRamp": [
-          "#232426",
-          "#46484b",
-          "#74787e",
-          "#a2a9b0",
-          "#e8f1fb",
-          "#eff5fc",
-          "#f5f9fd",
-          "#fafcfe"
+          "#060c12",
+          "#222a31",
+          "#3f4f5d",
+          "#667786",
+          "#899baa",
+          "#a8baca",
+          "#cfd9e2",
+          "#d8ebfc"
         ]
       },
-      "ink-soft": {
-        "role": "neutral",
-        "displayName": "Ink Soft",
-        "canonical": "#b6c3d1",
+      "living-aqua": {
+        "role": "wave-id",
+        "displayName": "Living Aqua",
+        "canonical": "#76f3df",
         "tonalRamp": [
-          "#1b1d1f",
-          "#373a3f",
-          "#5b6268",
-          "#7f8892",
-          "#b6c3d1",
-          "#ccd5df",
-          "#dee4ea",
-          "#f0f3f6"
+          "#00130d",
+          "#00332b",
+          "#006051",
+          "#008a79",
+          "#20af9d",
+          "#4fcfbc",
+          "#76f3df",
+          "#c0fdf1"
         ]
       },
-      "ink-muted": {
-        "role": "neutral",
-        "displayName": "Ink Muted",
-        "canonical": "#8d9bb0",
+      "cerulean-static": {
+        "role": "wave-id",
+        "displayName": "Cerulean Static",
+        "canonical": "#62b8df",
         "tonalRamp": [
-          "#15171a",
-          "#2a2e35",
-          "#464e58",
-          "#636c7b",
-          "#8d9bb0",
-          "#afb9c8",
-          "#ccd2db",
-          "#e8ebef"
+          "#000e1d",
+          "#002d3f",
+          "#005679",
+          "#217fa4",
+          "#4da4ca",
+          "#62b8df",
+          "#b3dff5",
+          "#c9f6ff"
         ]
       },
-      "on-accent": {
-        "role": "neutral",
-        "displayName": "On Accent",
-        "canonical": "#06090f",
+      "sodium-ghost": {
+        "role": "wave-id",
+        "displayName": "Sodium Ghost",
+        "canonical": "#e5c25a",
         "tonalRamp": [
-          "#010102",
-          "#020304",
-          "#030408",
-          "#04060a",
-          "#06090f",
-          "#515357",
-          "#8f9093",
-          "#cdcecf"
+          "#160800",
+          "#362600",
+          "#674700",
+          "#917000",
+          "#b69423",
+          "#e5c25a",
+          "#e9d6a2",
+          "#ffedb9"
         ]
       },
-      "alert-red": {
-        "role": "error",
-        "displayName": "Alert Red",
-        "canonical": "#ef4444",
+      "chrome-300": {
+        "role": "chrome",
+        "displayName": "Chrome 300",
+        "canonical": "#aebccb",
         "tonalRamp": [
-          "#240a0a",
-          "#481414",
-          "#782222",
-          "#a73030",
-          "#ef4444",
-          "#f47c7c",
-          "#f8abab",
-          "#fcdada"
+          "#070c11",
+          "#242a30",
+          "#424e5b",
+          "#697684",
+          "#8c9aa8",
+          "#aebccb",
+          "#d1d8e1",
+          "#e7eff8"
+        ]
+      },
+      "danger-coral": {
+        "role": "functional",
+        "displayName": "Danger Coral",
+        "canonical": "#ff8a7a",
+        "tonalRamp": [
+          "#240000",
+          "#491510",
+          "#8b1f17",
+          "#ba4c40",
+          "#e47163",
+          "#ff8a7a",
+          "#ffc4ba",
+          "#ffdbd0"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page titles in the board header."
+        "purpose": "One per page: the hero line."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Battle result line."
+        "purpose": "Section titles."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Song, artist and card names."
+        "purpose": "Card, panel and dialog titles."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Descriptions and explainers."
+        "purpose": "Sentences, about 65 characters per line."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase kickers, stat and row labels."
+        "purpose": "Eyebrows, timers, counts, chips, field names. Uppercase mono, never under 11px."
       },
-      "number": {
-        "displayName": "Number",
-        "purpose": "SOL amounts, counts and votes, tabular."
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Stats strip numbers and pool amounts, tabular figures."
       }
     },
     "shadows": [
       {
-        "name": "panel",
-        "value": "0 24px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08)",
-        "purpose": "Cards and panels."
+        "name": "arcade-ledge-side-a",
+        "value": "0 5px 0 rgb(28,68,108)",
+        "purpose": "Hard ledge under the side A tip button; the button presses 4px into it."
       },
       {
-        "name": "object",
-        "value": "0 14px 28px rgba(0, 0, 0, .5)",
-        "purpose": "Album covers and flyers."
+        "name": "arcade-ledge-side-b",
+        "value": "0 5px 0 rgb(32,90,38)",
+        "purpose": "Hard ledge under the side B tip button."
       },
       {
-        "name": "ring",
-        "value": "0 8px 18px rgba(0, 0, 0, .55)",
-        "purpose": "Avatars, Wave ID rings, badges."
+        "name": "arcade-ledge-platform",
+        "value": "0 5px 0 #8f5200",
+        "purpose": "Hard ledge under the Donate to WaveWarZ button."
       },
       {
-        "name": "button-solid",
-        "value": "inset 0 1px 0 rgba(255, 255, 255, .5), 0 8px 22px rgba(0, 0, 0, .45)",
-        "purpose": "Solid green button."
+        "name": "lift",
+        "value": "0 12px 32px rgba(0,0,0,.4)",
+        "purpose": "Sticky docks and menus floating over content."
       },
       {
-        "name": "ops-panel",
-        "value": "inset 0 1px 0 rgba(255, 255, 255, .07)",
-        "purpose": "Ops, admin and legal panels: no drop shadow, the chrome rim carries the edge."
+        "name": "hairline",
+        "value": "0 0 0 1px rgba(216,235,252,.12)",
+        "purpose": "Structure: one-pixel edge instead of a box."
       }
     ],
-    "chrome": {
-      "value": "linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%)",
-      "purpose": "2px top rim on every panel; ring around avatars and Wave ID badges."
-    },
-    "panelSurface": {
-      "value": "linear-gradient(180deg, rgba(14, 21, 34, .92), rgba(7, 10, 16, .95))",
-      "purpose": "Smoked panel body."
-    },
     "motion": [
       {
-        "name": "ease-out-strong",
-        "value": "cubic-bezier(.23, 1, .32, 1)",
-        "purpose": "Press feedback (scale .97, 160ms)."
+        "name": "spring-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrivals and the live takeover."
       },
       {
-        "name": "state",
-        "value": "ease 150-200ms",
-        "purpose": "Color, border and background changes on hover."
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "State changes."
+      },
+      {
+        "name": "wave-id-loop",
+        "value": "8s, 30fps, 240 frames, poster frame 88",
+        "purpose": "Quan material-v1 loop; paused until played; still under reduced motion."
+      },
+      {
+        "name": "confetti",
+        "value": "3800ms",
+        "purpose": "Battle-alerts thank-you only."
       }
     ],
     "breakpoints": [
@@ -310,159 +267,144 @@
       },
       {
         "name": "tablet",
-        "value": "900px"
+        "value": "1100px"
       },
       {
-        "name": "content-max",
+        "name": "page-max",
         "value": "1320px"
       }
     ]
   },
   "components": [
     {
-      "name": "Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Filter and section chip; leads with a set icon when one fits.",
-      "html": "<div class=\"ds-row\"><button class=\"ds-chip\" aria-pressed=\"true\">Main Events</button><button class=\"ds-chip\">Quick Battles</button></div>",
-      "css": ".ds-row{display:flex;gap:8px;padding:16px;background:#000} .ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(216,235,252,.16);background:rgba(255,255,255,.03);color:#daecfd;font:500 .88rem Outfit,sans-serif;cursor:pointer;transition:color .2s ease,border-color .2s ease,background-color .2s ease,transform 160ms cubic-bezier(.23,1,.32,1)} .ds-chip:hover{border-color:rgba(149,254,124,.5);color:#fff} .ds-chip:active{transform:scale(.97)} .ds-chip:focus-visible{outline:2px solid #95fe7c;outline-offset:2px} .ds-chip[aria-pressed=true]{background:rgba(149,254,124,.12);border-color:rgba(149,254,124,.55);color:#95fe7c}"
-    },
-    {
-      "name": "Solid Button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-solid",
-      "description": "Primary action.",
-      "html": "<div class=\"ds-row\"><a class=\"ds-btn\" href=\"#\">Connect wallet</a></div>",
-      "css": ".ds-row{padding:16px;background:#000} .ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#95fe7c;color:#06090f;border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.45);font:700 .84rem/1 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s ease,transform .16s ease} .ds-btn:hover{background:#b6ffa4;transform:translateY(-1px)} .ds-btn:active{transform:scale(.97)} .ds-btn:focus-visible{outline:2px solid #95fe7c;outline-offset:2px}"
+      "refersTo": "button-primary",
+      "description": "Green pill. One per view.",
+      "html": "<button class=\"ds-btn-primary\">Connect wallet</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#95fe7c;color:#06090f;border:1px solid rgba(255,255,255,.38);font:700 .84rem/1 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background .2s,transform .2s}.ds-btn-primary:hover{background:#b6ffa4;transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:2px solid #95fe7c;outline-offset:3px}.ds-btn-primary:active{transform:translateY(0)}"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Secondary action.",
-      "html": "<div class=\"ds-row\"><a class=\"ds-ghost\" href=\"#\">View rankings</a></div>",
-      "css": ".ds-row{padding:16px;background:#000} .ds-ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.03);color:#fff;border:1px solid rgba(216,235,252,.3);font:700 .84rem/1 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:border-color .2s ease,background .2s ease} .ds-ghost:hover{border-color:#95fe7c;background:rgba(149,254,124,.08)} .ds-ghost:focus-visible{outline:2px solid #95fe7c;outline-offset:2px}"
+      "description": "Secondary pill on the dark panel.",
+      "html": "<button class=\"ds-btn-ghost\">How it works</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#070a10;color:#fff;border:1px solid rgba(216,235,252,.3);font:700 .84rem/1 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}.ds-btn-ghost:hover{border-color:#95fe7c;background:rgba(149,254,124,.08);transform:translateY(-1px)}.ds-btn-ghost:focus-visible{outline:2px solid #95fe7c;outline-offset:3px}"
     },
     {
-      "name": "Wallet Input",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Lookup field for wallets and IDs.",
-      "html": "<div class=\"ds-row\"><input class=\"ds-in\" placeholder=\"Paste a wallet address\"></div>",
-      "css": ".ds-row{padding:16px;background:#000} .ds-in{width:320px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid rgba(216,235,252,.18);background:rgba(255,255,255,.03);color:#fff;font:500 .9rem 'JetBrains Mono',monospace} .ds-in::placeholder{color:#8d9bb0} .ds-in:focus{outline:none;border-color:rgba(149,254,124,.6)}"
+      "name": "Arcade Tip, Side A",
+      "kind": "button",
+      "refersTo": "button-tip-side-a",
+      "description": "Video game button: lit face, hard ledge, presses down. Word stays TIP.",
+      "html": "<button class=\"ds-tip-a\">Tip</button>",
+      "css": ".ds-tip-a{min-height:46px;padding:0 28px;border:0;border-radius:12px;background:linear-gradient(#a6d5fd,#74b4ee 55%,#62a2e0);color:#0b2a4a;font:700 .9rem/1 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.08em;box-shadow:0 5px 0 rgb(28,68,108);cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-tip-a:hover{filter:brightness(1.06)}.ds-tip-a:active{transform:translateY(4px);box-shadow:0 1px 0 rgb(28,68,108)}.ds-tip-a:focus-visible{outline:2px solid #95fe7c;outline-offset:3px}"
     },
     {
-      "name": "Panel Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Smoked panel with the chrome rim.",
-      "html": "<div class=\"ds-stage\"><article class=\"ds-card\"><p class=\"ds-k\">Artist earned</p><b class=\"ds-n\">◎0.0054</b><small class=\"ds-u\">$0.37</small></article></div>",
-      "css": ".ds-stage{padding:24px;background:#000} .ds-card{position:relative;display:grid;gap:2px;width:260px;padding:20px;border-radius:18px;border:1px solid rgba(216,235,252,.16);background:linear-gradient(180deg, rgba(14, 21, 34, .92), rgba(7, 10, 16, .95));box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)} .ds-card::before{content:'';position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:0 0 2px 2px;opacity:.7;background:linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%)} .ds-k{margin:0;font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8d9bb0} .ds-n{font:700 1.25rem 'JetBrains Mono',monospace;color:#95fe7c;font-variant-numeric:tabular-nums} .ds-u{font:400 .78rem 'JetBrains Mono',monospace;color:#8d9bb0}"
+      "name": "Arcade Tip, Side B",
+      "kind": "button",
+      "refersTo": "button-tip-side-b",
+      "description": "Same button in side B green.",
+      "html": "<button class=\"ds-tip-b\">Tip</button>",
+      "css": ".ds-tip-b{min-height:46px;padding:0 28px;border:0;border-radius:12px;background:linear-gradient(#b8ffa6,#84e86a 55%,#6fd458);color:#0e3412;font:700 .9rem/1 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.08em;box-shadow:0 5px 0 rgb(32,90,38);cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-tip-b:hover{filter:brightness(1.06)}.ds-tip-b:active{transform:translateY(4px);box-shadow:0 1px 0 rgb(32,90,38)}.ds-tip-b:focus-visible{outline:2px solid #95fe7c;outline-offset:3px}"
     },
     {
-      "name": "Receipt",
-      "kind": "custom",
-      "refersTo": "receipt",
-      "description": "Onchain receipt link that closes every battle card.",
-      "html": "<div class=\"ds-row\"><span class=\"ds-rk\">Receipts</span><a class=\"ds-r\" href=\"#\">Verify Onchain</a><a class=\"ds-r\" href=\"#\">Battle account</a></div>",
-      "css": ".ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px;background:#070a10} .ds-rk{font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8d9bb0} .ds-r{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(126,193,251,.28);color:#7ec1fb;font:500 .8rem Outfit,sans-serif;text-decoration:none;transition:background-color .15s ease,border-color .15s ease} .ds-r:hover{background:rgba(126,193,251,.1);border-color:rgba(126,193,251,.5)} .ds-r:focus-visible{outline:2px solid #95fe7c;outline-offset:2px}"
+      "name": "Donate to WaveWarZ",
+      "kind": "button",
+      "refersTo": "button-donate-platform",
+      "description": "Platform amber arcade button, always in the footer.",
+      "html": "<button class=\"ds-donate\">Donate to WaveWarZ</button>",
+      "css": ".ds-donate{min-height:46px;padding:0 26px;border:0;border-radius:999px;background:linear-gradient(#ffd08a,#f2a74b 55%,#e39630);color:#2b1700;font:700 .86rem/1 'Space Grotesk',sans-serif;letter-spacing:.04em;box-shadow:0 5px 0 #8f5200;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-donate:hover{filter:brightness(1.06)}.ds-donate:active{transform:translateY(4px);box-shadow:0 1px 0 #8f5200}.ds-donate:focus-visible{outline:2px solid #fff;outline-offset:3px}"
     },
     {
-      "name": "Battle Result",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "Result line and factor rows from the battle scoreboard.",
-      "html": "<div class=\"ds-stage\"><p class=\"ds-v\"><b>circles</b><span>wins <em>2–1</em></span></p><ul class=\"ds-f\"><li style=\"--s:#95fe7c\"><span>Charts</span><i></i>Power to the People</li><li style=\"--s:#7ec1fb\"><span>Poll</span><i></i>circles</li><li style=\"--s:#7ec1fb\"><span>DJ Wavy</span><i></i>circles</li></ul></div>",
-      "css": ".ds-stage{display:grid;gap:12px;width:260px;padding:20px;background:#070a10;text-align:center} .ds-v{margin:0;display:grid;font:400 .9rem Outfit,sans-serif;color:#b6c3d1} .ds-v b{font:700 1.3rem 'Space Grotesk',sans-serif;color:#7ec1fb} .ds-v em{font:700 1.05rem 'JetBrains Mono',monospace;font-style:normal;color:#fff} .ds-f{list-style:none;margin:0;padding:0;display:grid;gap:6px} .ds-f li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(216,235,252,.08);font:600 .85rem Outfit,sans-serif;color:var(--s)} .ds-f span{flex:1;text-align:left;font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8d9bb0} .ds-f i{width:8px;height:8px;border-radius:50%;background:var(--s)}"
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill",
+      "description": "Floating pill: logo, links, wallet button.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">WAVEWARZ</span><a class=\"cur\" href=\"#\">Schedule</a><a href=\"#\">How it works</a><a href=\"#\">Queue</a><a href=\"#\">Statz</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;padding:12px 24px;border-radius:999px;background:#000;border:1px solid rgba(216,235,252,.12);font:600 .92rem 'Outfit',sans-serif}.ds-nav-logo{font:700 1rem 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#d8ebfc}.ds-nav a{color:#d8ebfc;text-decoration:none;transition:color .2s}.ds-nav a:hover,.ds-nav a.cur{color:#95fe7c}.ds-nav a:focus-visible{outline:2px solid #95fe7c;outline-offset:3px}"
     },
     {
-      "name": "Page Head",
-      "kind": "custom",
-      "description": "Header at the top of every plain page (legal, Playbook, ops): mono kicker with a status dot, display title with a coloured second word, one line under it.",
-      "html": "<header class=\"ds-bh\"><p class=\"ds-bhk\"><i></i>Legal</p><h1>Privacy <span>Policy</span></h1><p class=\"ds-bhd\">Last updated: December 2026</p></header>",
-      "css": ".ds-bh{--acc:#95fe7c;padding:24px;background:#000;max-width:520px} .ds-bhk{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)} .ds-bhk i{width:7px;height:7px;border-radius:50%;background:currentColor} .ds-bh h1{margin:0;font:700 clamp(2.4rem,5vw,3.6rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#fff} .ds-bh h1 span{color:var(--acc)} .ds-bhd{margin:12px 0 0;font:400 1rem/1.55 Outfit,sans-serif;color:#b6c3d1}"
-    },
-    {
-      "name": "Ops Panel",
-      "kind": "card",
-      "description": "Smoked panel for admin, Hub and legal content. Border colour carries state (green hero, blue link, amber attention); the chrome rim sits on top.",
-      "html": "<div class=\"ds-stage\"><section class=\"ds-op\"><p class=\"ds-opk\">Queue</p><h2 class=\"ds-oph\">Clips awaiting review</h2><b class=\"ds-opn\">12</b></section><section class=\"ds-op amber\"><p class=\"ds-opk\">Attention</p><h2 class=\"ds-oph\">Schedule gap on Sunday</h2></section></div>",
-      "css": ".ds-stage{display:grid;gap:12px;padding:24px;background:#000;width:300px} .ds-op{position:relative;display:grid;gap:4px;padding:16px;border-radius:18px;border:1px solid rgba(216,235,252,.14);background:linear-gradient(180deg,rgba(14,21,34,.9),rgba(8,12,19,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)} .ds-op.amber{border-color:rgba(242,167,75,.38)} .ds-op::before{content:'';position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:0 0 2px 2px;opacity:.7;background:linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%)} .ds-opk{margin:0;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8d9bb0} .ds-oph{margin:0;font:700 1.2rem/1.2 'Space Grotesk',sans-serif;color:#fff} .ds-opn{font:700 1.9rem/1.1 'Space Grotesk',sans-serif;color:#95fe7c;font-variant-numeric:tabular-nums}"
-    },
-    {
-      "name": "Tag",
+      "name": "Filter Chip",
       "kind": "chip",
-      "description": "Small status label on ops rows (Live, Draft, Needs review). Colour says state; it is never a button.",
-      "html": "<div class=\"ds-row\"><span class=\"ds-tg\">Draft</span><span class=\"ds-tg green\">Live</span><span class=\"ds-tg blue\">Scheduled</span><span class=\"ds-tg amber\">Needs review</span></div>",
-      "css": ".ds-row{display:flex;flex-wrap:wrap;gap:8px;padding:16px;background:#070a10} .ds-tg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid rgba(216,235,252,.22);background:rgba(255,255,255,.04);font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#b6c3d1;white-space:nowrap} .ds-tg.green{color:#95fe7c;border-color:rgba(149,254,124,.45);background:rgba(149,254,124,.1)} .ds-tg.blue{color:#7ec1fb;border-color:rgba(126,193,251,.45);background:rgba(126,193,251,.1)} .ds-tg.amber{color:#f2a74b;border-color:rgba(242,167,75,.45);background:rgba(242,167,75,.1)}"
+      "refersTo": "chip",
+      "description": "Pill filter; selected = 2px green outline.",
+      "html": "<span class=\"ds-chip\">Most wins</span> <span class=\"ds-chip sel\">Best win rate</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:#070a10;color:#d8ebfc;border:1px solid rgba(216,235,252,.12);font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.ds-chip:hover{border-color:#95fe7c}.ds-chip.sel{outline:2px solid #95fe7c;color:#fff}"
+    },
+    {
+      "name": "Floating Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "The one surface that floats.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-eyebrow\">Both pools</p><p class=\"ds-fig\">42.85 SOL</p></div>",
+      "css": ".ds-panel{padding:24px;border-radius:18px;background:#070a10;color:#d8ebfc;border:1px solid rgba(216,235,252,.12);box-shadow:0 12px 32px rgba(0,0,0,.4)}.ds-eyebrow{margin:0 0 8px;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#909090}.ds-fig{margin:0;font:700 2rem/1 'Space Grotesk',sans-serif;color:#fff;font-variant-numeric:tabular-nums}"
     }
   ],
   "narrative": {
     "northStar": "The Night Broadcast",
-    "overview": "WaveWarZ Statz looks like a live music show at night. The stage is black, a slow field of thin Wave ID strands drifts behind everything, and the hardware (panels, the nav shell, the logo) is smoked glass with polished chrome edges. The only real color comes from the artists themselves: Wave ID accents, album art, battle flyers. Numbers are set like a broadcast scoreboard, in tabular mono, big where they answer a question and quiet where they support one.\n\nThe system is dense but ranked. This is a record people read for results and earnings, so the hierarchy does the work: one result line, two big numbers per side, everything else in smaller rows that are present but never competing. Cards feel like hardware: thick smoked panels, a strong chrome rim, confident blue and green accents on the parts that matter (the winner in their side color, the selected filter, the earned total).\n\nThe look rejects the old v1 brand (Rajdhani, Inter, navy with orange) and neon. Light comes from color and chrome, not from glowing halos. The one exception is something happening live right now.",
+    "overview": "**Creative North Star: \"The Night Broadcast\"**\n\nWaveWarZ is a live music battle you watch, trade, tip and tap, on a stream, in a Space and on a phone. The whole site is one dark broadcast stage. Pages sit on true black. The only light on that stage comes from Quan's Wave ID orbs, the slow strands behind the page, and the one pulsing live dot. Everything physical that the brand owns is chrome: the logo, the CD cases, the timer ring, the nav edge. Everything interactive is flat, pill-shaped and plain, with one color for one meaning.\n\nColor carries meaning, never decoration. Side A is wave blue and always on the left. Side B is action green and always on the right. The platform is oxide amber. Chrome is steel, never tinted. There is no purple and no pink in brand chrome; the two exceptions are DJ Wavy's royal purple jacket (character art, never recolored) and an artist's own Wave ID, which keeps whatever colorway their record produced.\n\nThe system serves two kinds of screen at once: a phone in someone's hand, and a 1920x1080 scene that the host screen-shares into the livestream. If a page works as a broadcast scene it works everywhere. wavewarz.com (home, battle, setup, queue) and wavewarz.info (Statz: calendar, leaderboards, battles, WavID, blog, API) are one site in two buildings and follow this one file.",
     "keyCharacteristics": [
-      "Black stage with a drifting Wave ID strand background and a soft vignette.",
-      "Smoked panels with a chrome top edge; pill-shaped controls everywhere.",
-      "Side A is always wave blue, side B always action green, the platform always oxide amber.",
-      "Numbers in JetBrains Mono with tabular figures; labels in small uppercase mono.",
-      "The WaveWarZ icon set beside labels, never emoji or unicode glyphs."
+      "True-black stage, living background strands, no boxes: structure comes from space, one-pixel hairlines and type scale.",
+      "Wave ID orbs are the light of the brand; artist faces and album art always stay the main picture.",
+      "Chrome for objects (logo, CD cases, timer ring, nav edge), flat color for controls.",
+      "Side A blue left, side B green right, platform amber, everywhere, never reversed.",
+      "Plain language, ONCHAIN is one word, no emojis, no betting words, no promised money.",
+      "Three typefaces with three jobs. Nothing else."
     ],
     "rules": [
       {
-        "name": "The Fixed Sides Rule",
-        "body": "Side A is wave blue and side B is action green on every card, chart and table, whatever the song or artist. Color follows the side, never a hash of the name.",
+        "name": "The Side Rule",
+        "body": "Side A is wave blue and sits on the left. Side B is action green and sits on the right. The platform is amber. This holds on every surface: the live deck, battle panels, chart lines, pool split bar, trade and tip buttons, setup slots, the stats feed, ledgers. Color follows the side, never the song, the artist or a hash of the name. In copy say \"Side A\" and \"Side B\", or name the song.",
         "section": "colors"
       },
       {
-        "name": "The Artist Is The Light Rule",
-        "body": "Saturated color belongs to Wave IDs, artwork and the side accents. Backgrounds, panels and body text stay neutral.",
+        "name": "The Zero Purple Rule",
+        "body": "No purple and no pink in brand chrome. DJ Wavy's jacket and an artist's own Wave ID are the only exceptions, and both are shown exactly as made.",
         "section": "colors"
       },
       {
-        "name": "The No Purple Rule",
-        "body": "No purple, violet or pink in any UI element. Artwork supplied by artists or partners is content and stays as it is.",
+        "name": "The One Voice Rule",
+        "body": "One accent means one thing. Green is action and side B. Blue is side A and links. Amber is the platform. If a color is doing a fourth job, it is wrong.",
         "section": "colors"
       },
       {
-        "name": "The Three Faces Rule",
-        "body": "Space Grotesk, Outfit and JetBrains Mono only. Rajdhani, Inter and Geist are retired everywhere, including share images and embedded pages.",
+        "name": "The Real Weight Rule",
+        "body": "Only weights the font really has. Space Grotesk 700 is the heaviest.",
         "section": "typography"
       },
       {
-        "name": "The Readout Rule",
-        "body": "Every number uses tabular figures, and every SOL amount carries the ◎ sign once, never \"◎0.15 SOL\".",
+        "name": "The 11px Floor Rule",
+        "body": "No functional text under 11px; inputs on touch screens stay at 16px or iOS zooms the page.",
         "section": "typography"
       },
       {
-        "name": "The Receipt Last Rule",
-        "body": "Every battle card ends with a wrapping row of receipts (Verify Onchain, Battle account, battle page). They are never hidden in a header where a phone can clip them.",
-        "section": "layout"
-      },
-      {
-        "name": "The Chrome Rim Rule",
-        "body": "Every panel carries a 2px chrome edge along its top, inset 20px from each side: `linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%)`. Avatars and Wave ID badges sit in a chrome ring of the same gradient.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Live Glow Rule",
-        "body": "A colored glow is allowed only on something happening live right now (a battle in progress, the live mix). Finished battles, winners and buttons never glow; they use a solid accent border instead.",
+        "name": "The Light Rule",
+        "body": "Light comes from the Wave IDs, not from the interface. If a new element needs to glow to be noticed, fix its hierarchy instead.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep side A wave blue and side B action green on every card, table and chart.",
-      "Do put the WaveWarZ set icon beside a label wherever one fits (filters, types, factors, row labels, receipts).",
-      "Do show every number, ranked: tier-1 figures at 1.1–1.3rem mono in the side color, supporting figures at 0.8–0.9rem, dollars underneath in ink muted.",
-      "Do end every battle with its receipts row and give every wallet its owner's name, a Solscan link and a copy button.",
-      "Do use the chrome rim on panels and chrome rings on avatars."
+      "**Do** start every page on Stage Black (#000000) with the living background strands, and use Smoked Panel (#070a10) only for the one surface that must float.",
+      "**Do** put side A in wave blue on the left and side B in action green on the right, on every surface.",
+      "**Do** use Space Grotesk 700 for headlines and numbers, Outfit for sentences, JetBrains Mono for labels, timers and counts, with tabular figures on any number that changes.",
+      "**Do** show money USD first with the SOL amount in fine print beneath, and state the risk once where money is involved: \"You can lose what you put in. WaveWarz does not promise outcomes or returns.\"",
+      "**Do** write brand display as WaveWarZ and Quick BattleZ (logo, headlines, product names, social, share cards), and write WaveWarz and Quick Battlez in running sentences, the FAQ, legal text, error and wallet text, form labels, alt text, titles, meta descriptions and JSON-LD. Never mix both inside one sentence or heading. Handles and links stay as they are.",
+      "**Do** write ONCHAIN as one word, plain language, sentence case for body and buttons. After a battle, traders \"tap Withdraw to collect\"; artists are paid automatically.",
+      "**Do** give every data block a loading, an empty and an error state before it ships, and label sample data \"Sample\".",
+      "**Do** respect `prefers-reduced-motion`: everything holds still and the page still works.",
+      "**Do** follow `design-system/SITE-STANDARDS.md` on every page: the favicon, titles, descriptions, canonical URL, share images, headings, alt text and structured data."
     ],
     "donts": [
-      "Don't use Rajdhani, Inter, Geist or any font beyond the three faces.",
-      "Don't use purple, pink or violet, or the old Tailwind orange and yellow; use oxide amber.",
-      "Don't add colored glows or halos to finished content; glows are for live moments only.",
-      "Don't use emoji or unicode check, cross and tree characters as icons.",
-      "Don't set functional text below 11px or fade labels with opacity until they fail contrast.",
-      "Don't describe a pool size as why someone won; the result line states the decided result."
+      "**Don't** use purple or pink in brand chrome (only DJ Wavy's jacket and an artist's own Wave ID).",
+      "**Don't** add new glow, neon, colored drop shadows, gradient text, frosted glass, grid lines or colored blobs.",
+      "**Don't** wrap every group in a card or a border. Use space, hairlines and type.",
+      "**Don't** use Rajdhani or Inter, or any fourth typeface, anywhere, including share images.",
+      "**Don't** recolor the logo, an icon, a partner mark, a Wave ID or DJ Wavy.",
+      "**Don't** write bet, wager, guaranteed, winnings, passive income, or \"get paid for being right\"; don't promise a dollar figure to anyone; don't use emojis.",
+      "**Don't** let a Wave ID replace an artist's face or album art, or pile permanent labels on an orb.",
+      "**Don't** use hover as the only way to reach information, or text under 11px for anything functional.",
+      "**Don't** treat anything as final until Candy marks the page FINISHED AND FINAL; named, targeted changes only, never a bulk restyle of AttaBotty's work."
     ]
   }
 }
