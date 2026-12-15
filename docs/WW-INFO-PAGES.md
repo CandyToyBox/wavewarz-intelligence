@@ -1,6 +1,6 @@
-# The four wavewarz.com-linked pages served from here (`public/ww/pages/`)
+# The wavewarz.com-linked pages served from here (`public/ww/pages/`)
 
-The redesigned wavewarz.com links to four pages that live on this site (Candy's decision, 2026-12-14): Getting started, Guides, Build your own arena and the share card.
+The redesigned wavewarz.com links to four pages that live on this site (Candy's decision, 2026-12-14): Getting started, Guides, Build your own arena and the share card. A fifth, the Donate to WaveWarZ page, is a copy of the page wavewarz.com will have, so the footer Donate button never lands on a missing page.
 
 | Address | File | What |
 |---|---|---|
@@ -8,8 +8,9 @@ The redesigned wavewarz.com links to four pages that live on this site (Candy's 
 | `/tutorials` | `public/ww/pages/tutorials.html` | Guides: how a battle works, six steps with videos |
 | `/arena` | `public/ww/pages/arena.html` | Build your own arena |
 | `/share-module` | `public/ww/pages/share-module.html` | The share card (wavewarz.com shows it in a frame) |
+| `/donate-to-wavewarz` | `public/ww/pages/donate.html` | Donate to WaveWarZ. Same page and address as the one planned for wavewarz.com; when that exists, Hurricane decides whether this copy stays. Until the donate hook is connected it shows a preview note and sends nothing. |
 
-`next.config.ts` rewrites the four addresses to the files. They are static pages with their own header and footer (the redesigned wavewarz.com ones), not Next.js pages.
+`next.config.ts` rewrites these addresses to the files. They are static pages with their own header and footer (the redesigned wavewarz.com ones), not Next.js pages.
 
 ## Where the files come from
 
@@ -19,7 +20,7 @@ Candy's redesign folder and the `wavewarz-redesign-handoff` repo. **Do not edit 
 python3 tools/make-info-pages.py <path to this checkout>
 ```
 
-It copies the four pages and the shared files they need into `public/ww/` (`ww-base.css`, `ww-v2.css`, `ww-v2.js`, `ww-shell.js`, `ww-cd.css`, `ww-cd.js`, `ww-celebrate.js`, `ww-heavy.js`, the logo, `icons/`, `brand/`, `djwavy/`, `tutorials/` and the Wave ID stills) and changes only three things in the pages: asset paths become `/ww/...`, a line before `ww-shell.js` says the page is on wavewarz.info (`window.WW_SITE = 'info'`), and the temporary review panel is removed. The Wave ID loop and `djwavy.glb` were already here (`WW-HEAVY-ASSETS.md`).
+It copies the five pages and the shared files they need into `public/ww/` (`ww-base.css`, `ww-v2.css`, `ww-v2.js`, `ww-shell.js`, `ww-cd.css`, `ww-cd.js`, `ww-celebrate.js`, `ww-heavy.js`, the logo, `icons/`, `brand/`, `djwavy/`, `tutorials/` and the Wave ID stills) and changes only four things in the pages: asset paths become `/ww/...`, a line before `ww-shell.js` says the page is on wavewarz.info (`window.WW_SITE = 'info'`), the temporary review panel is removed, and the Donate page names its own wavewarz.info address as canonical. The Wave ID loop and `djwavy.glb` were already here (`WW-HEAVY-ASSETS.md`).
 
 ## Links across the two sites
 
