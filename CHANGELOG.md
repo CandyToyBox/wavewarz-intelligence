@@ -12,6 +12,8 @@ buried here.
 
 ---
 
+2026-12-15 · Pages and shared look · `/tutorials` (Guides), `/onboarding` (Getting started), `/arena` (Build your own arena) and `/share-module` (the share card) now exist on this site; the redesigned wavewarz.com links to them. Song covers on the Battles feed, the artist page, claim cards and rank lists are the shared platinum CD (jewel case, platinum disc, Wave ID behind it), the same as wavewarz.com. The footer has the platinum Donate to WaveWarZ button on every page. The Statz link goes to Leaderboards, as on wavewarz.com. · branch `candy/info-unify-2026-12-15`
+
 ## 2026-11-16
 
 **Wave ID studio updated to Quan's Nov 4 version (WavID #12).** On a Wave ID card

@@ -1,0 +1,130 @@
+/* WaveWarZ shared base. Loaded by every page after its own styles, so these few rules hold everywhere.
+   It only covers what each page used to leave to browser defaults, plus the site nav and footer for the flow pages
+   (body.ww-flow) that are not generated from the homepage. Page designs stay in each page. */
+
+:root { color-scheme: dark; }
+
+/* Real weights only. Space Grotesk stops at 700: asking for 800 or 900 made the browser smear the letters into a fake
+   bold, which is what read as chunky. With synthesis off, those headings render the real 700. */
+html { font-synthesis-weight: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Phones: no gray flash on tap (every control has its own :active), no 300 ms wait, no text selection on long-press of a control */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"], summary, label { touch-action: manipulation; }
+button, [role="button"], summary { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* iOS zooms into any field under 16px and never zooms back: amounts, search and forms stay at 16px on touch screens */
+@media (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }
+
+/* Controls take the page's type instead of the system font */
+button, input, select, textarea { font-family: inherit; }
+
+/* Browser surfaces in the palette */
+::selection { background: rgba(149, 254, 124, .3); color: #fff; }
+input, textarea, [contenteditable="true"] { caret-color: #95fe7c; }
+a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid #95fe7c; outline-offset: 3px; }
+:focus:not(:focus-visible) { outline: none; }
+
+html { scrollbar-width: thin; scrollbar-color: rgba(216, 235, 252, .24) #06090f; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #06090f; }
+::-webkit-scrollbar-thumb { background: rgba(216, 235, 252, .2); border-radius: 999px; border: 2px solid #06090f; }
+::-webkit-scrollbar-thumb:hover { background: rgba(216, 235, 252, .36); }
+
+/* Numbers that change in place keep their width */
+[role="timer"], table, time { font-variant-numeric: tabular-nums; }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* ---------------- Site nav and footer for the flow pages (setup, Audius connect) ----------------
+   Same look as the homepage navbar: a floating pill with the logo, the main links, and the wallet button. */
+body.ww-flow .nav-wrapper { position: fixed; top: 18px; left: 0; right: 0; z-index: 100; display: flex; justify-content: center; padding: 0 20px; pointer-events: none; }
+body.ww-flow .navbar { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; max-width: 1320px; padding: 12px 24px; border-radius: 999px; background: rgba(0, 0, 0, .82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid rgba(126, 193, 251, .22); box-shadow: 0 20px 50px rgba(0, 0, 0, .8), 0 0 25px rgba(126, 193, 251, .12); }
+body.ww-flow .nav-logo { display: block; height: 50px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6)); transition: transform .3s ease; }
+body.ww-flow .nav-logo:hover { transform: scale(1.07) rotate(-1.5deg); }
+body.ww-flow .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
+body.ww-flow .nav-links a { color: #daecfd; text-decoration: none; font: 600 .92rem 'Outfit', sans-serif; transition: color .2s ease; }
+body.ww-flow .nav-links a:hover, body.ww-flow .nav-links a[aria-current="page"] { color: #95fe7c; }
+body.ww-flow .nav-actions { display: flex; align-items: center; gap: 10px; }
+body.ww-flow .ww-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border-radius: 999px; font: 700 .84rem/1 'Space Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
+body.ww-flow .ww-btn.solid { background: #95fe7c; color: #06090f; border: 1px solid rgba(255, 255, 255, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 8px 22px rgba(0, 0, 0, .45); }
+body.ww-flow .ww-btn.solid:hover { background: #b6ffa4; transform: translateY(-1px); }
+body.ww-flow .ww-btn.ghost { background:#080b11; color: #fff; border: 1px solid rgba(216, 235, 252, .3); }
+body.ww-flow .ww-btn.ghost:hover { border-color: #95fe7c; background: rgba(149, 254, 124, .08); transform: translateY(-1px); }
+body.ww-flow .ww-btn:active { transform: translateY(0); }
+body.ww-flow .ww-btn svg { flex: none; }
+body.ww-flow .ww-under-nav { padding-top: 112px; }
+body.ww-flow footer.ww-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 64px; padding: 22px 0 28px; border-top: 1px solid rgba(216, 235, 252, .12); font: 400 .72rem/1.6 'JetBrains Mono', monospace; letter-spacing: .04em; color: #8d9bb0; }
+body.ww-flow footer.ww-foot a { color: #daecfd; text-decoration: none; } body.ww-flow footer.ww-foot a:hover { color: #95fe7c; }
+body.ww-flow footer.ww-foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+body.ww-flow .cp-watch { position: relative; display: inline-block; }
+body.ww-flow .cp-watch > summary { list-style: none; cursor: pointer; color: #daecfd; font: 600 .92rem 'Outfit', sans-serif; } body.ww-flow .cp-watch > summary::-webkit-details-marker { display: none; } body.ww-flow .cp-watch > summary:hover { color: #95fe7c; }
+body.ww-flow .cp-chev { display: inline-block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); margin-left: 8px; }
+body.ww-flow .cp-watch[open] .cp-chev { transform: translateY(1px) rotate(-135deg); }
+body.ww-flow .cp-watch-menu { position: absolute; z-index: 300; top: calc(100% + 10px); left: 0; min-width: 250px; background: rgba(7, 10, 16, .97); border: 1px solid rgba(126, 193, 251, .28); border-radius: 18px; padding: 8px; box-shadow: 0 20px 50px rgba(0, 0, 0, .8); }
+body.ww-flow .cp-watch-menu a { display: block; padding: 11px 14px; border-radius: 12px; color: #fff; font: 600 .92rem 'Outfit', sans-serif; }
+body.ww-flow .cp-watch-menu a:hover { background: rgba(149, 254, 124, .12); color: #95fe7c; }
+body.ww-flow .cp-watch-menu p { margin: 6px 14px 8px; font: 400 .72rem/1.5 'JetBrains Mono', monospace; color: #8d9bb0; }
+@media (max-width: 1100px) { body.ww-flow .nav-links { display: none; } }
+@media (max-width: 640px) {
+  body.ww-flow .nav-wrapper { top: 10px; padding: 0 10px; }
+  body.ww-flow .navbar { padding: 8px 10px 8px 16px; gap: 10px; }
+  body.ww-flow .nav-logo { height: 38px; }
+  body.ww-flow .ww-btn { min-height: 40px; padding: 0 14px; font-size: .74rem; }
+  body.ww-flow .ww-btn.ghost .lbl { display: none; } body.ww-flow .ww-btn.ghost { width: 40px; padding: 0; }
+  body.ww-flow .ww-under-nav { padding-top: 84px; }
+}
+/* With viewport-fit=cover the floating nav clears the notch on its own */
+.nav-wrapper, body.ww-flow .nav-wrapper { top: calc(18px + env(safe-area-inset-top, 0px)); }
+
+/* Every page's nav sizes the same on a phone, so the wallet button never wraps */
+.nav-actions .btn-primary { white-space: nowrap; }
+@media (max-width: 640px) {
+  .nav-wrapper, body.ww-flow .nav-wrapper { top: calc(10px + env(safe-area-inset-top, 0px)); padding: 0 10px; }
+  .navbar { padding: 8px 10px 8px 16px; gap: 10px; }
+  .nav-logo { height: 38px; }
+  .nav-actions .btn-primary { min-height: 40px; padding: 0 14px; font-size: .74rem; }
+}
+@media (prefers-reduced-motion: reduce) { body.ww-flow .nav-logo, body.ww-flow .ww-btn { transition: none; } body.ww-flow .nav-logo:hover, body.ww-flow .ww-btn:hover { transform: none; } }
+
+/* Donate to WaveWarZ: always in the footer of every page, a platinum arcade button. It opens /donate (or, on a battle page, the same
+   donate window the artist Tip button opens). Platinum is the metal of the music objects; this one pays the platform. */
+.ft-donate { display: inline-flex; align-items: center; justify-content: center; gap: 11px; margin: 6px 0 0; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 0; color: #06090f; cursor: pointer; text-decoration: none; font: 700 .95rem 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%) no-repeat -160% 0 / 240% 100%, repeating-linear-gradient(100deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px), linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #7d8da0 40%, #dbe6ef 57%, #8c9cae 76%, #4a5868 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(0,0,0,.28), 0 5px 0 #222c38, 0 5px 0 1px rgba(0,0,0,.55), 0 14px 18px -4px rgba(0,0,0,.6);
+  transition: transform .12s cubic-bezier(.23,1,.32,1), box-shadow .12s cubic-bezier(.23,1,.32,1), background-position .7s cubic-bezier(.16,1,.3,1); }
+.ft-donate .coin { width: 26px; height: 26px; flex: none; color: #e9f2fa; filter: drop-shadow(0 2px 0 rgba(0,0,0,.3)); }
+.ft-donate:focus-visible { outline: 2px solid #95fe7c; outline-offset: 4px; }
+.ft-donate:active { transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.28), 0 1px 0 #222c38, 0 1px 0 1px rgba(0,0,0,.55); }
+@media (hover: hover) and (pointer: fine) {
+  .ft-donate:hover { color: #06090f; transform: translateY(-2px); background-position: 160% 0, 0 0, 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(0,0,0,.28), 0 7px 0 #222c38, 0 7px 0 1px rgba(0,0,0,.55), 0 18px 22px -4px rgba(0,0,0,.6); }
+  .ft-donate:hover .coin { animation: ftCoin .9s linear infinite; }
+}
+@keyframes ftCoin { 0%, 100% { transform: scaleX(1); } 25% { transform: scaleX(.12); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(.12); } }
+.cp-foot .ft-note { margin: 14px 0 0; font: 400 .85rem 'Outfit', sans-serif; color: #8d99a8; }
+/* in the slim footer on the smaller pages the same button sits at the end of the links */
+footer.ww-foot .ft-donate { min-height: 40px; padding: 0 16px; gap: 9px; font-size: .74rem; margin: 0; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(0,0,0,.28), 0 3px 0 #222c38, 0 3px 0 1px rgba(0,0,0,.55); }
+footer.ww-foot .ft-donate .coin { width: 20px; height: 20px; }
+body.ww-flow footer.ww-foot a.ft-donate, body.ww-flow footer.ww-foot a.ft-donate:hover { color: #06090f; }
+footer.ww-foot nav { align-items: center; }
+@media (prefers-reduced-motion: reduce) { .ft-donate { transition: none; } .ft-donate:hover .coin { animation: none; } }
+
+/* ===== Sign-up forms: chrome checkbox, thank-you screen ===== */
+#wwForm .wf-ck input { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 6px; border: 2px solid #f2a74b; cursor: pointer; display: grid; place-items: center; flex: none;
+  background: linear-gradient(145deg, #7d8b9b 0%, #4b5a6b 40%, #2c3746 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.5); transition: background .15s ease, box-shadow .15s ease; }
+#wwForm .wf-ck input:checked { background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,.8), 0 0 0 3px rgba(242,167,75,.22), 0 2px 6px rgba(0,0,0,.5); }
+#wwForm .wf-ck input:checked::after { content: ""; width: 11px; height: 6px; border-left: 3px solid #0d1321; border-bottom: 3px solid #0d1321; transform: translateY(-1px) rotate(-45deg); }
+#wwForm .wf-ck input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#wwForm .wf-ck.bad input { border-color: #ffb4a8; }
+#wwForm .wf-done .btn-secondary { min-height: 46px; padding: 0 26px; border-radius: 999px; border: 2px solid #f2a74b; color: #0d1321; font-weight: 700;
+  background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #8497ab 40%, #dbe6ef 57%, #9aabbd 76%, #5a6b7e 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,.85), 0 8px 18px rgba(0,0,0,.5); }
+@media (hover: hover) and (pointer: fine) { #wwForm .wf-done .btn-secondary:hover { border-color: #ffd9a0; box-shadow: inset 0 1px 2px rgba(255,255,255,.9), 0 0 0 3px rgba(242,167,75,.25), 0 8px 18px rgba(0,0,0,.5); color: #0d1321; } }
+#wwForm .wf-done .btn-secondary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#wwForm .wf-wavy { display: block; width: 140px; height: 140px; margin: 0 auto 4px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #aebccb, 0 0 0 5px rgba(242,167,75,.7), 0 14px 30px rgba(0,0,0,.55); animation: wfWavy .7s cubic-bezier(.34,1.56,.64,1) both; }
+#wwForm .wf-wavy[hidden], #wwForm .wf-more[hidden], #wwForm .wf-x-link[hidden] { display: none; }
+@keyframes wfWavy { from { transform: scale(.4) rotate(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+#wwForm .wf-done p strong { color: #fff; font-weight: 700; font-size: 1.1rem; }
+#wwForm .wf-more { margin: 0 auto 20px; padding: 14px 18px; max-width: 46ch; border-radius: 14px; border: 1px solid rgba(242,167,75,.6); background: rgba(242,167,75,.07); color: #daecfd; font: 400 .95rem/1.6 'Outfit', sans-serif; text-align: center; }
+#wwForm .wf-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { #wwForm .wf-wavy { animation: none; } }

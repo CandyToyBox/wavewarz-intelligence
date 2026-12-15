@@ -3,7 +3,8 @@
 // A Quick Battle as a two-side scoreboard: song A (blue) on the left, song B (green) on the right, the decided
 // result and its three factors in the middle, then every money number in one ledger and the onchain receipts.
 // Winner logic is unchanged (decided 2-of-3 from page.tsx); this file only presents it. Styles: .bt-* in site-shell.css.
-import { useState, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
+import { Cd } from '@/components/cd'
 import { Tip } from '@/components/tip'
 import { Pfp } from '@/components/wavid/pfp'
 import { Ledger, Receipts, Rcpt, solscan, SIDE_A, SIDE_B, PLATFORM } from './battle-parts'
@@ -199,14 +200,10 @@ function Side({ side, title, art, wavid, pfp, handle, link, win, pool, earned }:
   handle: string | null; link: string | null; win: boolean; pool: [string, string]; earned: [string, string]
 }) {
   const color = side === 'a' ? SIDE_A : SIDE_B
-  const [bad, setBad] = useState(false)
   return (
     <section className={`bt-side ${side}${win ? ' win' : ''}`} style={{ '--side': color } as CSSProperties} aria-label={`${title}${win ? ', winner' : ''}`}>
       <div className="bt-cover">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {art && !bad ? <img src={art} alt={`${title} cover art`} loading="lazy" onError={() => setBad(true)} /> : <b aria-hidden="true">{title.charAt(0).toUpperCase()}</b>}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {wavid && <img className="bt-cover-wid" src={wavid} alt={handle ? `@${handle}'s Wave ID` : 'Wave ID'} loading="lazy" />}
+        <Cd side={side} art={art} name={title} alt={`${title} cover art`} cdw="112px" orbSrc={wavid} />
       </div>
       <div className="bt-side-txt">
         {win && <span className="bt-win"><WwIcon name="trophy" size={14} />Winner</span>}
