@@ -15,6 +15,20 @@ const nextConfig: NextConfig = {
     // Share cards draw with the brand fonts and logo read from disk
     '/api/share-card': ['./src/assets/share-fonts/**', './public/wavewarz-logo.png'],
   },
+  // Heavy media for the redesigned wavewarz.com pages (games, DJ Wavy model, Wave ID loop) is served from
+  // /ww/ on this site so it is not stored in or served by wavewarz.com. Public static files, read by another origin.
+  async headers() {
+    return [
+      {
+        source: "/ww/:path*",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/events", destination: "/benefits", permanent: true },
