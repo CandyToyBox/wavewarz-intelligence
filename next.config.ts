@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
       { source: "/onboarding", destination: "/ww/pages/onboarding.html" },
       { source: "/arena", destination: "/ww/pages/arena.html" },
       { source: "/share-module", destination: "/ww/pages/share-module.html" },
+      { source: "/donate-to-wavewarz", destination: "/ww/pages/donate.html" },
     ];
   },
   async redirects() {

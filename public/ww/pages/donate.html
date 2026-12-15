@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script>window.WW_SITE='info';window.WW_PRODUCTION=true;window.WW_ASSET_BASE='/ww/';window.WW_HEAVY_BASE='/ww/';</script><script src="/ww/ww-shell.js"></script><meta name="description" content="Send SOL straight to WaveWarz. No fees from us. Your wallet opens to approve."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>Donate to WaveWarz</title><link rel="canonical" href="https://wavewarz.info/donate-to-wavewarz">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;color:#daecfd;font:400 17px/1.6 'Outfit',sans-serif}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 40px}
+.dn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center;padding:clamp(24px,5vw,64px) 0 24px}
+.k{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#95fe7c}
+h1{font:700 clamp(40px,5.6vw,72px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:12px 0 16px;color:#fff}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#b4c3d4;margin:0 0 28px;max-width:46ch}
+.box{border:9px solid transparent;border-radius:22px;background:linear-gradient(#05080d,#05080d) padding-box,linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%) border-box;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -20px #000}
+.amt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
+.amt button{min-height:52px;border-radius:12px;border:1px solid rgba(218,236,253,.22);background:#080b11;color:#fff;font:600 1rem 'JetBrains Mono',monospace;cursor:pointer;transition:border-color .16s,background .16s,color .16s}
+.amt button:hover{border-color:rgba(218,236,253,.5)}
+.amt button[aria-pressed="true"]{background:linear-gradient(145deg,#f6fbff,#aebccb 45%,#8c9cae);color:#06090f;border-color:#dbe6ef}
+.inp{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid rgba(218,236,253,.22);background:#080b11}
+.inp:focus-within{border-color:#95fe7c}
+.inp input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 1rem 'JetBrains Mono',monospace}
+.inp span{font:500 .8rem 'JetBrains Mono',monospace;letter-spacing:.12em;color:#8d99a8}
+.rows{display:grid;gap:0;margin:18px 0}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(218,236,253,.12)}
+.rows span{color:#8d99a8;font-size:.95rem}.rows b{font-weight:600;color:#fff}
+.go{display:block;width:100%;min-height:58px;border:0;border-radius:14px;cursor:pointer;background:#95fe7c;color:#06090f;font:700 1rem 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:transform .12s,box-shadow .12s}
+.go:hover:not(:disabled){background:#b6ffa4}.go:active:not(:disabled){transform:scale(.99)}.go:disabled{opacity:.45;cursor:not-allowed}
+.fine{margin:12px 0 0;font-size:.9rem;color:#8d99a8}
+.err{margin:12px 0 0;color:#ffb4a8;font-size:.95rem;min-height:0}.err:empty{display:none}
+.done{text-align:center;padding:10px 0}.done h2{font:700 1.6rem 'Space Grotesk',sans-serif;color:#fff;margin:0 0 8px}.done p{margin:0 0 18px;color:#b4c3d4}
+.done a,.again{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(218,236,253,.3);background:none;color:#fff;font:600 .95rem 'Outfit',sans-serif;text-decoration:none;cursor:pointer}
+.stage{position:relative;display:grid;place-items:center;min-height:320px}
+.stage .wwcd{--cdw:min(70vw,340px);--cr:149,254,124}
+.stage .wwcd-orb{width:190%;opacity:.8}
+.stage .wwcd-blank i::before{width:58%;height:58%;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:#e9f2fa}
+.stage .wwcd-blank i::after{display:none}
+.stage .wwcd.blank{cursor:default}
+.ben{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:28px 0 8px;padding:20px 24px;border-radius:16px;border:1px solid rgba(218,236,253,.16);background:rgba(7,10,16,.8)}
+.ben p{margin:0;color:#b4c3d4}.ben b{display:block;color:#fff;font:700 1.15rem 'Space Grotesk',sans-serif;margin-bottom:2px}
+.ben a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #aebccb;color:#fff;text-decoration:none;font:600 .95rem 'Outfit',sans-serif;white-space:nowrap}
+.ben a:hover{background:rgba(255,255,255,.08)}
+@media (max-width:860px){.dn{grid-template-columns:1fr}.stage{order:-1;min-height:240px}.stage .wwcd{--cdw:min(56vw,230px)}}
+@media (prefers-reduced-motion:reduce){.go,.amt button{transition:none}}
+</style>
+<link rel="stylesheet" href="/ww/ww-base.css?v=7"><link rel="stylesheet" href="/ww/ww-v2.css?v=6"><link rel="stylesheet" href="/ww/ww-cd.css?v=2"><script src="/ww/ww-v2.js?v=4" defer></script><script src="/ww/ww-celebrate.js?v=2" defer></script><script src="/ww/ww-cd.js?v=2"></script>
+<!-- ww-social-head:start -->
+  <!-- Social kit: wave mark favicons (transparent), share image, Open Graph and X tags. Go live: set og:image / twitter:image to https://www.wavewarz.com/og-image.jpg -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wavewarz.info/donate-to-wavewarz" />
+  <meta property="og:site_name" content="WaveWarz" />
+  <meta property="og:title" content="Donate to WaveWarz" />
+  <meta property="og:description" content="Send SOL straight to WaveWarz. No fees from us. Your wallet opens to approve." />
+  <meta property="og:image" content="https://wavewarz.info/share/wavewarz-com-og.jpg" />
+  <meta property="og:image:secure_url" content="https://wavewarz.info/share/wavewarz-com-og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WaveWarz logo with the line: Live music battles you can trade. Hear both songs. Trade the one you believe in. Every trade pays the artist." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Donate to WaveWarz" />
+  <meta name="twitter:description" content="Send SOL straight to WaveWarz. No fees from us. Your wallet opens to approve." />
+  <meta name="twitter:image" content="https://wavewarz.info/share/wavewarz-com-og.jpg" />
+  <meta name="twitter:image:alt" content="WaveWarz logo with the line: Live music battles you can trade. Hear both songs. Trade the one you believe in. Every trade pays the artist." />
+  <!-- ww-social-head:end -->
+</head><body class="ww-flow">
+<div class="nav-wrapper"><nav class="navbar" aria-label="Main"><a href="index.html" aria-label="WaveWarz home"><img src="/ww/wavewarz-logo.svg?v=4" alt="WaveWarz" class="nav-logo" width="114" height="50"></a><ul class="nav-links"><li><details class="cp-watch"><summary class="">Watch live<span class="cp-chev" aria-hidden="true"></span></summary><div class="cp-watch-menu"><a href="https://x.com/wavewarz" target="_blank" rel="noopener">Watch on X</a><a href="https://kick.com/wavewarz" target="_blank" rel="noopener">Watch on Kick</a><a href="https://www.twitch.tv/wavewarzofficial" target="_blank" rel="noopener">Watch on Twitch</a><p>No wallet needed to watch. YouTube is replays only; current livestreams are on X, Kick, and Twitch.</p></div></details></li><li><a href="index.html#tonight">Schedule</a></li><li><a href="index.html#how-it-works">How it works</a></li><li><a href="index.html#for-artists">For Artists</a></li><li><a href="quick-battles.html">Queue</a></li><li><a href="https://wavewarz.info/leaderboards">Statz</a></li><li><a href="https://merch.wavewarz.info" target="_blank" rel="noopener">Merch</a></li></ul><div class="nav-actions"><button class="ww-btn solid" id="wallet" type="button" data-ww-shell>Connect wallet</button></div></nav></div>
+<div class="page ww-under-nav"><main id="main">
+<div class="dn">
+<div>
+<div class="k">Support the platform</div>
+<h1>Donate to WaveWarZ</h1>
+<p class="lead">Send SOL straight to WaveWarz. No fees from us. Your wallet opens so you approve every donation yourself.</p>
+<div class="box" id="box"></div>
+</div>
+<div class="stage" id="stage" aria-hidden="true"></div>
+</div>
+<div class="ben"><p><b>Benefit battle, December 16</b>The benefit battle has its own page.</p><a href="https://donate.wavewarz.info" target="_blank" rel="noopener">Open donate.wavewarz.info</a></div>
+</main><footer class="ww-foot"><span>&copy; 2026 WaveWarZ. Live music battles on Solana.</span><nav aria-label="Footer"><a href="index.html">Home</a><a href="quick-battles.html">Queue</a><a href="https://wavewarz.info/leaderboards">Statz</a><a href="https://www.wavewarz.com/terms">Terms</a><a href="https://www.wavewarz.com/docs">Docs</a><a class="ft-donate" href="donate.html" aria-current="page"><svg class="coin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="#0b1018" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><path d="M12 6.6l1.5 3.9 3.9 1.5-3.9 1.5L12 17.4l-1.5-3.9L6.6 12l3.9-1.5z" fill="currentColor"/></svg><span>Donate to WaveWarZ</span></a></nav></footer></div>
+<script>
+(function(){
+  'use strict';
+  var W=window.WW=window.WW||{},box=document.getElementById('box'),amt=0.1,busy=false;
+  /* the platinum coin: a blank platinum disc with a star in the hub, Wave ID green behind it */
+  document.getElementById('stage').innerHTML=WWCd.blank({side:'b'});
+  /* donate hook: WW.donate(null, 'wavewarz', amountSol). On the live site Hurricane's code sends SOL from the connected wallet to the WaveWarz wallet. */
+  function draw(){
+    var live=typeof W.donate==='function'&&!W.donate.stub;
+    box.innerHTML='<div class="amt" role="group" aria-label="Amount">'+[0.05,0.1,0.25].map(function(v){return '<button type="button" data-v="'+v+'" aria-pressed="'+(v===amt)+'">'+v.toFixed(2)+' SOL</button>';}).join('')+'</div>'+
+      '<label class="inp"><input id="own" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Other amount in SOL" placeholder="Other amount"><span>SOL</span></label>'+
+      '<div class="rows"><div><span>Goes to</span><b>WaveWarZ</b></div><div><span>Fees</span><b>None</b></div></div>'+
+      '<p class="err" id="err" role="alert"></p><button class="go" type="button" id="go"></button><p class="fine">'+(live?'Your wallet opens to approve. Only the network fee is extra.':'Preview. Nothing is sent from this page yet.')+'</p>';
+    var go=document.getElementById('go'),own=document.getElementById('own');
+    function label(){go.textContent='Donate '+(amt>0?(+amt.toFixed(4))+' SOL':'');go.disabled=!(amt>0);}
+    label();
+    box.querySelector('.amt').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;amt=+b.dataset.v;own.value='';Array.prototype.forEach.call(box.querySelectorAll('[data-v]'),function(x){x.setAttribute('aria-pressed',String(x===b));});label();});
+    own.addEventListener('input',function(){var n=parseFloat(this.value.replace(',','.'));amt=isFinite(n)&&n>0?n:0;Array.prototype.forEach.call(box.querySelectorAll('[data-v]'),function(x){x.setAttribute('aria-pressed','false');});label();});
+    go.addEventListener('click',function(){
+      if(busy||!(amt>0))return;busy=true;var sent=amt,was=go.textContent,er=document.getElementById('err');go.disabled=true;go.textContent='Waiting for your wallet\u2026';er.textContent='';
+      Promise.resolve(live?W.donate(null,'wavewarz',sent):new Promise(function(r){setTimeout(r,900);})).then(function(){
+        box.innerHTML='<div class="done" role="status"><h2>'+(live?'Donation sent.':'Preview complete.')+'</h2><p>'+(live?(+sent.toFixed(4))+' SOL went straight to WaveWarZ. Thank you.':'This was a preview. No wallet opened and nothing was sent.')+'</p><button class="again" type="button" id="again">Donate again</button></div>';
+        document.getElementById('again').addEventListener('click',draw);
+        if(live&&window.WWCelebrate)window.WWCelebrate('wave');
+      }).catch(function(e){go.disabled=false;go.textContent=was;er.textContent=(e&&e.userMessage)||'That did not go through. Check your wallet before trying again.';}).then(function(){busy=false;});
+    });
+  }
+  draw();
+})();
+</script>
+</body></html>

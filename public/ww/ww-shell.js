@@ -31,7 +31,7 @@
     if (file === 'dj-wavy.html' && id) { path = '/dj-wavy/' + id; q.delete('id'); }
     q.delete('demo');
     var s = q.toString();
-    if (site === 'info') { if (path.indexOf(INFO) === 0) path = path.slice(INFO.length); else if (path.charAt(0) === '/') path = COM + path; }
+    if (site === 'info') { if (path.indexOf(INFO) === 0) path = path.slice(INFO.length); else if (path.charAt(0) === '/' && file !== 'donate.html') path = COM + path; }   /* the Donate page is also served on wavewarz.info, so its footer button stays on the same site */
     return path + (s ? '?' + s : '') + hash;
   }
 
