@@ -24,6 +24,7 @@ input, textarea, [contenteditable="true"] { caret-color: #95fe7c; }
 a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2px solid #95fe7c; outline-offset: 3px; }
 :focus:not(:focus-visible) { outline: none; }
+video:focus-visible, model-viewer:focus-visible, iframe:focus-visible { outline: 2px solid #95fe7c; outline-offset: 3px; }
 
 html { scrollbar-width: thin; scrollbar-color: rgba(216, 235, 252, .24) #06090f; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -109,6 +110,10 @@ footer.ww-foot .ft-donate { min-height: 40px; padding: 0 16px; gap: 9px; font-si
 footer.ww-foot .ft-donate .coin { width: 20px; height: 20px; }
 body.ww-flow footer.ww-foot a.ft-donate, body.ww-flow footer.ww-foot a.ft-donate:hover { color: #06090f; }
 footer.ww-foot nav { align-items: center; }
+/* pointer targets of at least 24px (WCAG 2.2, 2.5.8) for small text links: padding grows the hit area, the negative margin keeps the layout where it was */
+body.ww-flow footer.ww-foot nav a, .cp-foot a:not(.ft-donate), .cp-foot button[data-form], .cp-foot .cp-so, .cp-watch > summary, a.qp-all, a.dwb-l, a.rv-skip, a.cp-link, .tw-key a, button.cp-inline, details.spotlight-card > summary, .artistbar a, .artistbar button { padding-block: 5px !important; margin-block: -5px; }
+a.qp-all, .tw-key a { padding-block: 6px; margin-block: -6px; }
+.cp-foot .cp-so, body.ww-flow footer.ww-foot nav a { box-sizing: content-box; }
 @media (prefers-reduced-motion: reduce) { .ft-donate { transition: none; } .ft-donate:hover .coin { animation: none; } }
 
 /* ===== Sign-up forms: chrome checkbox, thank-you screen ===== */

@@ -62,7 +62,7 @@
 .wwcd:hover .jc-sheen, .wwcd.on .jc-sheen { transform: translateX(38%); }
 
 /* Song A / Song B tag and the play button sit on the art: tag top left, platinum play button bottom right */
-.wwcd-tag { position: absolute; left: 15%; top: 7%; z-index: 4; padding: 5px 10px; border-radius: 999px; background: #05070b; border: 1px solid rgba(218, 236, 253, .22); font: 500 .66rem/1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.wwcd-tag { position: absolute; left: 15%; top: 7%; z-index: 4; padding: 5px 10px; border-radius: 999px; background: #05070b; border: 1px solid rgba(218, 236, 253, .22); font: 500 .6875rem/1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
 .wwcd-play { position: absolute; right: 6%; bottom: 6%; z-index: 4; width: clamp(40px, calc(var(--cdw) * .2), 60px); aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; text-decoration: none; background: var(--platinum-grain), var(--platinum); box-shadow: inset 0 2px 3px rgba(255, 255, 255, .85), inset 0 -3px 6px rgba(0, 0, 0, .45), 0 8px 18px rgba(0, 0, 0, .6); transition: transform .16s cubic-bezier(.2, .8, .2, 1); touch-action: manipulation; }
 .wwcd-play:hover { transform: scale(1.06); } .wwcd-play:active { transform: scale(.94); }
 .wwcd-play svg { width: 44%; height: 44%; fill: #06090f; }
