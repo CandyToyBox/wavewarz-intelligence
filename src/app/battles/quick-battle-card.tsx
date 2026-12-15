@@ -203,7 +203,9 @@ function Side({ side, title, art, wavid, pfp, handle, link, win, pool, earned }:
   return (
     <section className={`bt-side ${side}${win ? ' win' : ''}`} style={{ '--side': color } as CSSProperties} aria-label={`${title}${win ? ', winner' : ''}`}>
       <div className="bt-cover">
-        <Cd side={side} art={art} name={title} alt={`${title} cover art`} cdw="112px" orbSrc={wavid} />
+        <Cd side={side} art={art} name={title} alt={`${title} cover art`} cdw="112px" orb={false} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {wavid && <img className="bt-cover-wid" src={wavid} alt={handle ? `@${handle}'s Wave ID` : 'Wave ID'} loading="lazy" />}
       </div>
       <div className="bt-side-txt">
         {win && <span className="bt-win"><WwIcon name="trophy" size={14} />Winner</span>}
