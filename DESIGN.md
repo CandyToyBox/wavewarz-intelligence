@@ -102,9 +102,9 @@ components:
     rounded: "{rounded.chip}"
     height: "46px"
   button-donate-platform:
-    backgroundColor: "{colors.oxide-amber}"
+    backgroundColor: "{colors.chrome-300}"
     textColor: "{colors.on-accent}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.chip}"
     height: "46px"
   nav-pill:
     backgroundColor: "{colors.stage-black}"
@@ -160,7 +160,7 @@ A near-monochrome black stage with two voices, blue and green, a single amber fo
 - **Wave Blue** (#7ec1fb): side A of every battle, links, and the second voice. Never the reverse of green.
 
 ### Secondary
-- **Oxide Amber** (#f2a74b): the WaveWarZ platform. Donate to WaveWarZ, the platform's share in ledgers and charts, pending states on wavewarz.info, and the outline on the chrome checkbox. Replaces every older orange and yellow.
+- **Oxide Amber** (#f2a74b): the WaveWarZ platform: the platform's share in ledgers and charts, pending states on wavewarz.info, and the outline on the chrome checkbox. Replaces every older orange and yellow.
 - **Deep Blue** (#106efd): the brand guide's saturated blue (16/110/253). Reserved for rare accents in artwork and share cards, not for UI controls.
 
 ### Neutral
@@ -186,6 +186,10 @@ These come from Quan's production definition (`0xQuan93/WavID`, `studio/src/core
 
 ### Chrome
 Brushed-metal steel, shaded in one direction: **Chrome 100** (#f6fbff) highlight, **Chrome 200** (#dbe6ef) light band, **Chrome 300** (#aebccb) mid steel and the quiet border of a chrome-framed panel, **Chrome 400** (#5a6b7e) shadow band, **Chrome 500** (#2c3746) deep edge. The standard sweep is `linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%)`. Chrome is neutral steel: never tinted green or blue, never neon.
+
+**Platinum** is Candy's name for the same metal when it is on music: the rim of a CD, the disc, the play button and the ring around an orb. It is the chrome sweep above, exposed as `--platinum`. Say platinum for music objects and chrome for the logo, the timer ring and the nav edge; the gradient never changes.
+
+Platinum has a **texture**, not just a color. Solid platinum surfaces (a case rim, a disc, a play button, the donate button, an orb ring) lay a fine brushed grain over the sweep (`--platinum-grain`, hairlines at 100 degrees, 11% white). A disc face adds a thin-film shimmer (`--platinum-film`, a conic sweep of white with a trace of wave blue and action green, never purple). The round chip uses spun-metal grain, hairlines that radiate from the center (`.wwchip`). Rings drawn with a transparent border and `border-box` use the plain sweep with no grain.
 
 ### Named Rules
 **The Side Rule.** Side A is wave blue and sits on the left. Side B is action green and sits on the right. The platform is amber. This holds on every surface: the live deck, battle panels, chart lines, pool split bar, trade and tip buttons, setup slots, the stats feed, ledgers. Color follows the side, never the song, the artist or a hash of the name. In copy say "Side A" and "Side B", or name the song.
@@ -219,7 +223,7 @@ Brushed-metal steel, shaded in one direction: **Chrome 100** (#f6fbff) highlight
 
 One centered column on a black stage, at most 1320px wide with a 20px phone gutter, and two breakpoints: phone (640px) and tablet (1100px). The nav is a floating pill 18px from the top; flow pages (setup, connect) start 112px under it. Sections breathe with 64px between them. Dense data (leaderboards, calendar, ledgers) uses the same tokens with smaller steps; it is never a different look.
 
-When a battle is live, the live deck jumps above the hero and takes the whole first section: two large chrome CD cases with the album art, a timer ring between them, one tip button and one trade button under each. The hero with the featured artist cutouts sits under it. The stats strip is bare numbers on the stage, USD first with the SOL amount in fine print beneath and the SOL price as one quiet line.
+When a battle is live, the live deck jumps above the hero and takes the whole first section: two platinum CDs with the album art and the Wave ID behind them, an equalizer under each, a timer ring between them, one tip button and one trade button under each. The hero with the featured artist cutouts sits under it. The stats strip is bare numbers on the stage, USD first with the SOL amount in fine print beneath and the SOL price as one quiet line.
 
 Every page must also work as a 1920x1080 broadcast scene: no hover-only information, readable at stream compression, nothing important under 14px at that size.
 
@@ -236,7 +240,7 @@ The one structural shadow is physical: arcade buttons sit on a hard ledge (`box-
 
 ## Shapes
 
-Round and pill-like for things you press, softly squared for things you read. Buttons, chips, the nav and the live-deck counters are full pills (999px). Panels are 18px; cards 16px; art slots 14px; small chips 12px; the live deck and the tilted artist cards are 28px. Outlines are one pixel, `rgba(216,235,252,.12)` for structure and 2px solid green or blue for a side being picked. Chrome frames use the steel gradient as a 1px to 3px rim. Never a thick colored border as decoration.
+Round and pill-like for things you press, softly squared for things you read. Buttons, chips, the nav and the live-deck counters are full pills (999px); the physical arcade buttons (Tip and Donate to WaveWarZ) are 12px rounded rectangles that sit on a ledge. Panels are 18px; cards 16px; art slots 14px; small chips 12px; the live deck and the tilted artist cards are 28px. Outlines are one pixel, `rgba(216,235,252,.12)` for structure and 2px solid green or blue for a side being picked. Chrome frames use the steel gradient as a 1px to 3px rim. Never a thick colored border as decoration.
 
 ## Components
 
@@ -245,7 +249,7 @@ Round and pill-like for things you press, softly squared for things you read. Bu
 - **Primary:** fill Action Green (#95fe7c), text On Accent (#06090f), 1px translucent white edge. Hover lifts 1px and lightens to #b6ffa4. One per view.
 - **Ghost:** fill Smoked Panel, white text, 1px ice-tinted border; hover turns the border green with an 8% green wash.
 - **Arcade Tip (the video game button):** keeps the single word TIP, with the coin mark. Face is a solid lit gradient in the side's color (side A blue, side B green), dark embossed text, a hard ledge `0 5px 0` in a darker shade, and a pressed state that drops 4px into the ledge. Hover shows a tooltip, "Donate directly to NAME" over "No fees". Tip and Donate are one action: the artist's wallet. Vote always stays beside Tip on the battle page.
-- **Donate to WaveWarZ:** the same arcade construction in platform amber, always present in the footer of every page.
+- **Donate to WaveWarZ:** the same arcade construction in platinum (brushed grain, a sheen that sweeps on hover, the coin mark, a dark ledge). Always present in the footer of every page on both sites (`.ft-donate`). On a battle page it opens the same donate window as the artist Tip button; everywhere else it opens the Donate to WaveWarZ page.
 - **Focus:** 2px solid green ring, 3px offset, on every interactive element.
 
 ### Chips and filters
@@ -263,8 +267,21 @@ A floating pill on a black glass edge: logo left, six links (Watch live with a c
 ### Wave ID orb (signature component)
 The light of the brand, drawn by Quan's renderer from an artist's public WaveWarZ record (see the Wave ID section below for the full spec). Placement: a soft ring behind each album art in the live deck and battle page (blue behind side A, green behind side B); a ring behind each song on the setup page; small rings around artist photos in leaderboards; one explainer section on the homepage; the artist's full orb as the largest thing on the Artist Statz page; thin strand lines as section dividers; the background strands. Always on the stage with a screen blend so only the lines show.
 
-### Chrome CD case (signature component)
-The jewel case used in the live deck, the battle page and the setup page: a chrome case with a spine, the album art as the label, a crease and a sheen, with the Wave ID aura at roughly twice the case size behind it so the orb shows around the case. The playing side's disc slides out and spins and its equalizer pulses.
+### Platinum CD (signature component)
+One CD everywhere there is a song: the live deck, the battle page, the setup page, the queue and the shelves. It has three parts, drawn by `ww-cd.css` and `ww-cd.js` (`WWCd.html`), and no page draws its own.
+- **The case**: a jewel case in a platinum rim, with a dark spine, the album art as the label, shrink-wrap with a fold seam, a crease and a light streak that moves on hover and while the song plays. "Song A" tag top left, platinum play button bottom right.
+- **The disc**: a platinum-rimmed disc with grooves and a platinum hub, like the discs in the queue. It peeks out of the outer side of the case (left for side A, right for side B), slides further out and spins while its song plays.
+- **The Wave ID**: Quan's orb at about twice the case, behind both, so it shows on every side of the case. It brightens while the song plays.
+A CD has one size, set by one variable (`--cdw`), and nothing inside it depends on the title, so both sides of a battle always match. **Titles are never cut off.** A title wraps onto as many lines as it needs and steps down in size as it gets longer (the page sets `data-len` s, m, l or xl by length); the block reserves room for three lines so both sides stay level.
+- **An empty side** is a blank platinum disc with a plus in the hub in the side's color and Wave ID behind it (`WWCd.blank`). It spins slowly, faster while that side is the one being picked.
+- **The setup page** gives the art the most room: the case is about 310px, the disc sits well out of it, and a platinum "Hear 5 sec" pill straddles the case's bottom edge. While the preview plays the pill fills with green left to right, the disc slides out and spins, and the equalizer moves.
+- **The platinum chip** (`.wwchip`) is the round ring with a dark face: the live deck's battle timer and the setup page's song count are the same chip. On the battle page the Wave ID also fills the whole side panel, clipped by the panel, brighter on the side that is playing.
+
+### Equalizer (signature component)
+One equalizer everywhere: a single row of bars that move up and down from a baseline (`WWEq.html`, `ww-cd.css`). It sits directly under its CD, as wide as the CD, in the side's color (blue for A, green for B). It is flat and dim until the song plays and moves only while it plays: on the battle page when the song starts (it starts by itself), on the homepage deck for the side whose turn it is, on the setup page during the 5 second preview. The audio comes from Audius on another site, which the browser will not let a page analyse, so the motion is a steady beat-shaped pattern; `WWEq.feed` takes real frequency data if Hurricane's player ever exposes it. Under reduced motion the bars hold at half height. No page keeps its own bars.
+
+### Orb plate (signature component)
+How an orb is framed when it is the main picture, as on R3Plic4nt's Statz page: a platinum ring all the way round, black inside, the slow-turning Wave ID, up to three callouts with a mono green label, an Outfit value and a mono detail line, pale leader lines to dots on the part of the orb they describe. Callouts come from Quan's song-to-band ledger and appear on every plate: the artist page, the homepage explainer and the setup page's Wave ID side. Quan's studio draws his own card in Inter; the site uses its three families and adds no fourth.
 
 ### Live deck
 The first section of the homepage while a battle is live: two jewel cases, a chrome timer ring between them, song A plays the first half of the timer and song B the second, a split bar of the two pools, one TIP and one trade button per side. The live dot is the only pulsing element.
@@ -304,7 +321,7 @@ Source of truth: `github.com/0xQuan93/WavID`, studio 0.2. Latest upstream change
 - **Do** write ONCHAIN as one word, plain language, sentence case for body and buttons. After a battle, traders "tap Withdraw to collect"; artists are paid automatically.
 - **Do** give every data block a loading, an empty and an error state before it ships, and label sample data "Sample".
 - **Do** respect `prefers-reduced-motion`: everything holds still and the page still works.
-- **Do** follow `docs/SITE-STANDARDS.md` on every page: the favicon, titles, descriptions, canonical URL, share images, headings, alt text and structured data.
+- **Do** follow `design-system/SITE-STANDARDS.md` on every page: the favicon, titles, descriptions, canonical URL, share images, headings, alt text and structured data.
 
 ### Don't:
 - **Don't** use purple or pink in brand chrome (only DJ Wavy's jacket and an artist's own Wave ID).
