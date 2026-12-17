@@ -84,9 +84,18 @@
 .wwcd-blank i::before { width: 44%; height: 6%; } .wwcd-blank i::after { width: 6%; height: 44%; }
 .wwcd.blank:hover .wwcd-blank { transform: scale(1.025); }
 
-/* the platinum chip: the live deck's timer ring and the setup page's song count. A spun-metal ring around a dark face. */
-.wwchip { --bw: 9px; position: relative; border: var(--bw) solid transparent; border-radius: 50%; background: radial-gradient(closest-side, #070a10, #020202) padding-box, var(--platinum) border-box; box-shadow: 0 14px 34px rgba(0, 0, 0, .65), 0 0 44px rgba(149, 254, 124, .14); }
+/* the platinum chip: the live deck's timer and the setup page's song count. One solid platinum button, ring and face together:
+   brushed grain, a domed face lit from above, a dark groove round the edge that the green progress arc runs in, dark engraved type. */
+.wwchip { --bw: 9px; --chip-glow: 0 0 44px rgba(149, 254, 124, .14); position: relative; border: var(--bw) solid transparent; border-radius: 50%; color: #0b1018;
+  background: var(--platinum-grain) padding-box, radial-gradient(circle at 50% 26%, #f6f9fd 0%, #d3dde8 26%, #a9b8c9 60%, #7a8ba0 100%) padding-box, var(--platinum) border-box;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .65), var(--chip-glow), inset 0 0 0 1px rgba(7, 10, 16, .55), inset 0 3px 5px rgba(255, 255, 255, .8), inset 0 -9px 16px rgba(38, 52, 72, .42); }
 .wwchip::before { content: ""; position: absolute; inset: calc(var(--bw) * -1); border-radius: 50%; pointer-events: none; background: repeating-conic-gradient(rgba(255, 255, 255, .16) 0 .5deg, rgba(0, 0, 0, .08) .5deg 1deg, transparent 1deg 2.5deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--bw)), #000 calc(100% - var(--bw) + 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - var(--bw)), #000 calc(100% - var(--bw) + 1px)); }
+/* a soft sheen on the top half of the face, under the type */
+.wwchip::after { content: ""; position: absolute; left: 14%; right: 14%; top: 4%; height: 36%; border-radius: 50%; pointer-events: none; background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)); }
+.wwchip svg { z-index: 1; }
+.wwchip svg circle:first-child { stroke: rgba(8, 13, 22, .78); stroke-width: 6; }
+.wwchip .ld-time, .wwchip .time { position: relative; z-index: 1; color: #0b1018; text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
+.wwchip .ld-time small, .wwchip .time small { color: #1b2838 !important; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
 
 /* small CDs (shelves, lists): drop the tag, keep everything else */
 .wwcd.sm .wwcd-tag, .wwcd.sm .wwcd-play { display: none; }
