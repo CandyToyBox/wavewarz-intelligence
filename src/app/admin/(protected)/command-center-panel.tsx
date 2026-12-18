@@ -167,7 +167,7 @@ function TableRow({ label, value, green, bold }: { label: string; value: string;
 
 function ScheduleItem({ day, time, desc, badge }: { day: string; time: string; desc: string; badge?: string }) {
   return (
-    <div className="rounded-lg border border-[#95fe7c]/20 bg-[#0c121c] p-4">
+    <div className="rounded-lg border border-[#95fe7c]/20 bg-[#070a10] p-4">
       <p className="text-[11px] font-bold uppercase tracking-widest text-white mb-1">{day}</p>
       <p className="font-display font-bold text-xl text-[#95fe7c] mb-1">{time}</p>
       <p className="text-xs text-muted-foreground">{desc}</p>
@@ -184,7 +184,7 @@ function StatusBadge({ status, color }: { status: string; color: 'green' | 'yell
   const styles = {
     green: 'text-[#95fe7c] border-[#95fe7c]/40 bg-[#95fe7c]/10',
     yellow: 'text-[#f2a74b] border-[#f2a74b]/40 bg-[#f2a74b]/10',
-    red: 'text-red-400 border-red-500/40 bg-red-500/10',
+    red: 'text-[#ff8a7a] border-[#ff8a7a]/40 bg-[#ff8a7a]/10',
     muted: 'text-muted-foreground border-border bg-white/5',
   }
   return (

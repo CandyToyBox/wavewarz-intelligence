@@ -26,6 +26,7 @@
     var m = /^(?:\.\/)?([a-z0-9-]+\.html)(\?[^#]*)?(#.*)?$/i.exec(String(href || ''));
     if (!m || !ROUTES[m[1]]) return href;
     var file = m[1], q = new URLSearchParams((m[2] || '').slice(1)), hash = m[3] || '', path = ROUTES[file];
+    if (site === 'info' && hash === '#tonight' && (file === 'index-v2.html' || file === 'index.html')) return '/calendar';   /* Schedule is the calendar on wavewarz.info; on wavewarz.com it scrolls to This week */
     var id = (q.get('id') || '').replace(/[^A-Za-z0-9_-]/g, '');
     if (file === 'battle.html') { if (!id) return '/quick-battles'; path += '/' + id; q.delete('id'); }
     if (file === 'dj-wavy.html' && id) { path = '/dj-wavy/' + id; q.delete('id'); }

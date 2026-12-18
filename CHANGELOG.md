@@ -12,6 +12,8 @@ buried here.
 
 ---
 
+2026-12-17 · Menu, readability and admin · Schedule in the menu opens `/calendar` (the separate Calendar chip is gone), the Voter guide chip is gone from the Statz bar (the page stays at `/voter-guide` and is linked from Guides), and the Statz bar now stays pinned under the menu while you scroll. Text on every page now sits on a soft shade in the background strands so a moving line never runs through words. The home page schedule and upcoming events sections end in a View the full calendar button. Admin colors and the login field follow the design system. PR #53.
+
 2026-12-15 · Pages and shared look · `/tutorials` (Guides), `/onboarding` (Getting started), `/arena` (Build your own arena) and `/share-module` (the share card) now exist on this site; the redesigned wavewarz.com links to them. Song covers on the Battles feed, the artist page, claim cards and rank lists are the shared platinum CD (jewel case, platinum disc, Wave ID behind it), the same as wavewarz.com. The footer has the platinum Donate to WaveWarZ button on every page. The Statz link goes to Leaderboards, as on wavewarz.com. · branch `candy/info-unify-2026-12-15`
 
 ## 2026-11-16

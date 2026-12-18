@@ -42,8 +42,8 @@ const STATUS_COLORS: Record<ClipStatus, string> = {
   voting:           'text-[#f2a74b] border-[#f2a74b]/40 bg-[#f2a74b]/10',
   pending_approval: 'text-[#7ec1fb] border-[#7ec1fb]/40 bg-[#7ec1fb]/10',
   approved:         'text-[#95fe7c] border-[#95fe7c]/40 bg-[#95fe7c]/10',
-  rejected:         'text-red-400 border-red-500/40 bg-red-500/10',
-  posted:           'text-emerald-400 border-emerald-500/40 bg-emerald-500/10',
+  rejected:         'text-[#ff8a7a] border-[#ff8a7a]/40 bg-[#ff8a7a]/10',
+  posted:           'text-[#95fe7c] border-[#95fe7c]/40 bg-[#95fe7c]/10',
 }
 
 const PLATFORM_LABELS: Record<Platform, string> = {
@@ -61,17 +61,17 @@ const PLATFORM_SHORT: Record<Platform, string> = {
 }
 
 const PLATFORM_BADGE: Record<Platform, string> = {
-  youtube:   'text-red-400 border-red-500/30',
+  youtube:   'text-[#ff8a7a] border-[#ff8a7a]/30',
   twitter:   'text-white border-white/20',
   instagram: 'text-[#76f3df] border-[#76f3df]/30',
-  tiktok:    'text-cyan-400 border-cyan-500/30',
+  tiktok:    'text-[#7ec1fb] border-[#7ec1fb]/30',
 }
 
 const PLATFORM_ACTIVE: Record<Platform, string> = {
-  youtube:   'bg-red-500/20 border-red-500/50 text-red-300',
+  youtube:   'bg-[#ff8a7a]/20 border-[#ff8a7a]/50 text-[#ff8a7a]',
   twitter:   'bg-white/15 border-white/40 text-white',
   instagram: 'bg-[#76f3df]/15 border-[#76f3df]/50 text-[#76f3df]',
-  tiktok:    'bg-cyan-500/20 border-cyan-500/50 text-cyan-300',
+  tiktok:    'bg-[#7ec1fb]/20 border-[#7ec1fb]/50 text-[#7ec1fb]',
 }
 
 const CHAR_LIMITS: Record<Platform, number> = {
@@ -358,7 +358,7 @@ function ClipCard({
               className={`text-sm px-4 py-2.5 rounded-lg border font-medium ${
                 feedback.type === 'ok'
                   ? 'text-[#95fe7c] border-[#95fe7c]/30 bg-[#95fe7c]/8'
-                  : 'text-red-400 border-red-500/30 bg-red-500/8'
+                  : 'text-[#ff8a7a] border-[#ff8a7a]/30 bg-[#ff8a7a]/8'
               }`}
             >
               {feedback.msg}
@@ -390,12 +390,12 @@ function ClipCard({
                         }
                         rows={p === 'twitter' ? 3 : 4}
                         placeholder={`${PLATFORM_LABELS[p]} caption…`}
-                        className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]/40 resize-none transition-colors font-mono leading-relaxed"
+                        className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]/40 resize-none transition-colors font-mono leading-relaxed"
                       />
                       <div className="flex justify-end mt-0.5">
                         <span
                           className={`text-[11px] font-mono ${
-                            over ? 'text-red-400' : 'text-muted-foreground'
+                            over ? 'text-[#ff8a7a]' : 'text-muted-foreground'
                           }`}
                         >
                           {val.length.toLocaleString()} / {limit.toLocaleString()}
@@ -435,7 +435,7 @@ function ClipCard({
                 })}
               </div>
               {localPlatforms.length === 0 && (
-                <p className="text-[11px] text-red-400 mt-2">Select at least one platform.</p>
+                <p className="text-[11px] text-[#ff8a7a] mt-2">Select at least one platform.</p>
               )}
             </div>
 
@@ -449,7 +449,7 @@ function ClipCard({
                 value={localSchedule}
                 onChange={e => setLocalSchedule(e.target.value)}
                 min={new Date().toISOString().slice(0, 16)}
-                className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#7ec1fb]/40 transition-colors"
+                className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#7ec1fb]/40 transition-colors"
               />
               <p className="text-[11px] text-muted-foreground mt-1.5">
                 Leave empty to schedule 1 hour from now.
@@ -464,14 +464,14 @@ function ClipCard({
                 <button
                   onClick={handleApprove}
                   disabled={isPending || localPlatforms.length === 0}
-                  className="flex-1 bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-2.5 transition-colors font-display tracking-wide"
+                  className="flex-1 bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#06090f] font-bold text-sm rounded-lg py-2.5 transition-colors font-display tracking-wide"
                 >
                   {isPending ? 'Processing…' : <><WwIcon name="ui-check" size={14} className="inline-block align-[-2px]" /> Approve &amp; Schedule</>}
                 </button>
                 <button
                   onClick={handleReject}
                   disabled={isPending}
-                  className="px-6 py-2.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 disabled:opacity-40 text-sm font-bold font-display tracking-wide transition-colors"
+                  className="px-6 py-2.5 rounded-lg border border-[#ff8a7a]/40 text-[#ff8a7a] hover:bg-[#ff8a7a]/10 disabled:opacity-40 text-sm font-bold font-display tracking-wide transition-colors"
                 >
                   <WwIcon name="ui-close" size={14} className="inline-block align-[-2px]" /> Reject
                 </button>
@@ -488,7 +488,7 @@ function ClipCard({
                 <button
                   onClick={handleReject}
                   disabled={isPending}
-                  className="px-6 py-2.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 disabled:opacity-40 text-sm font-bold font-display tracking-wide transition-colors"
+                  className="px-6 py-2.5 rounded-lg border border-[#ff8a7a]/40 text-[#ff8a7a] hover:bg-[#ff8a7a]/10 disabled:opacity-40 text-sm font-bold font-display tracking-wide transition-colors"
                 >
                   <WwIcon name="ui-close" size={14} className="inline-block align-[-2px]" /> Reject
                 </button>

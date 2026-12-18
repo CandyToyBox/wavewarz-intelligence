@@ -34,7 +34,7 @@ body { background: transparent !important; }
 @media (hover: hover) and (pointer: fine) { .ww-logo:hover { transform: scale(1.07) rotate(-1.5deg); } }
 .ww-links { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
 .ww-links a, .ww-watch > summary { color: #daecfd; text-decoration: none; font: 600 .92rem 'Outfit', sans-serif; transition: color .2s ease; }
-.ww-links a:hover, .ww-watch > summary:hover, .ww-links a.is-section { color: #95fe7c; }
+.ww-links a:hover, .ww-watch > summary:hover, .ww-links a.is-section, .ww-links a[aria-current="page"] { color: #95fe7c; }
 .ww-watch { position: relative; display: inline-block; }
 .ww-watch > summary { list-style: none; cursor: pointer; } .ww-watch > summary::-webkit-details-marker { display: none; }
 .ww-chev { display: inline-block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); margin-left: 8px; transition: transform .2s ease; }
@@ -57,7 +57,11 @@ body { background: transparent !important; }
 .ww-menu a:hover { background: rgba(149, 254, 124, .12); color: #95fe7c; }
 
 /* ---------- Stats section rail, under the nav ---------- */
-.ww-rail-wrap { position: relative; z-index: 40; width: 100%; max-width: 1320px; margin: 0 auto; padding: 112px 20px 0; }
+.ww-rail-wrap { --rail-top: calc(100px + env(safe-area-inset-top, 0px)); position: sticky; top: var(--rail-top); z-index: 40; width: 100%; max-width: 1320px; margin: 112px auto 0; padding: 0 20px; }
+/* Stuck under the nav: the Statz pages stay one tap away while you scroll. A black fade keeps scrolled content from running under the chips. */
+.ww-rail-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; top: -8px; bottom: -18px; transform: translateX(-50%); background: linear-gradient(rgba(0, 0, 0, .95) 62%, rgba(0, 0, 0, 0)); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.ww-rail-wrap.is-stuck::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ww-rail-wrap::before { transition: none; } }
 .ww-rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
 .ww-rail::-webkit-scrollbar { display: none; }
 .ww-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(216, 235, 252, .16); background: #080b11; color: #daecfd; text-decoration: none; font: 500 .88rem 'Outfit', sans-serif; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
@@ -77,7 +81,7 @@ body { background: transparent !important; }
   .ww-logo { height: 38px; }
   .ww-btn { min-height: 40px; padding: 0 14px; font-size: .74rem; }
   .ww-menu-btn { width: 40px; }
-  .ww-rail-wrap { padding: 78px 16px 0; }
+  .ww-rail-wrap { --rail-top: calc(74px + env(safe-area-inset-top, 0px)); margin-top: 78px; padding: 0 16px; }
   .ww-foot { padding: 22px 16px 28px; }
 }
 @media (hover: none) { .ww-btn.solid:hover { transform: none; } }
