@@ -43,7 +43,7 @@ export function SiteNav() {
             {MAIN_NAV.map(l => (
               <li key={l.label}>
                 {l.stats
-                  ? <Link href="/" aria-current={pathname === '/' ? 'page' : 'true'} className="is-section">{l.label}</Link>
+                  ? <Link href="/leaderboards" aria-current={pathname === '/' ? 'page' : 'true'} className="is-section">{l.label}</Link>
                   : <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>}
               </li>
             ))}

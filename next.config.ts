@@ -29,6 +29,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // The four pages wavewarz.info serves for the redesigned site (Getting started, Guides, Build your own arena, the share card).
+  // They are static pages in public/ww/pages/, made by tools/make-info-pages.py in the redesign folder. See docs/WW-INFO-PAGES.md.
+  async rewrites() {
+    return [
+      { source: "/tutorials", destination: "/ww/pages/tutorials.html" },
+      { source: "/onboarding", destination: "/ww/pages/onboarding.html" },
+      { source: "/arena", destination: "/ww/pages/arena.html" },
+      { source: "/share-module", destination: "/ww/pages/share-module.html" },
+      { source: "/donate-to-wavewarz", destination: "/ww/pages/donate.html" },
+    ];
+  },
   async redirects() {
     return [
       { source: "/events", destination: "/benefits", permanent: true },

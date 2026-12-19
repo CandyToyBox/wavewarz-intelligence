@@ -587,9 +587,13 @@ body { background: transparent !important; }
 .bt-side { display: flex; gap: 16px; min-width: 0; }
 .bt-side.b { flex-direction: row-reverse; text-align: right; }
 .bt-cover { position: relative; flex: none; width: 112px; height: 112px; }
+/* the disc sits out of the case on the outer side: leave it room */
+.bt-side.a .bt-cover { margin-left: 26px; } .bt-side.b .bt-cover { margin-right: 26px; }
+/* the winner's case is rimmed in its side colour instead of platinum */
+.bt-side.win .wwcd .jc::before { background: var(--side); }
 .bt-cover > img:first-child, .bt-cover > b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 14px; object-fit: cover; background: #0c121c; border: 1px solid rgba(216, 235, 252, .14); font: 700 2.4rem 'Space Grotesk', sans-serif; color: var(--side); box-shadow: 0 14px 28px rgba(0, 0, 0, .5); }
 .bt-side.win .bt-cover > img:first-child, .bt-side.win .bt-cover > b { border: 2px solid var(--side); }
-.bt-cover-wid { position: absolute; right: -10px; bottom: -10px; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: 0 6px 14px rgba(0, 0, 0, .6); }
+.bt-cover-wid { position: absolute; z-index: 5; right: -10px; bottom: -10px; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: 0 6px 14px rgba(0, 0, 0, .6); }
 .bt-side.b .bt-cover-wid { right: auto; left: -10px; }
 .bt-side-txt { min-width: 0; display: grid; align-content: start; gap: 6px; }
 .bt-side.b .bt-side-txt { justify-items: end; }
@@ -826,3 +830,24 @@ a.ww-op-row { text-decoration: none; transition: background-color .2s ease; }
 /* Phones: nothing scrolls the page sideways. Hover tips (Tip) and full-bleed bands can poke past the edge; clip them
    (clip, not hidden, so the sticky nav keeps working). Chip rails and tables keep their own scrolling. */
 body { overflow-x: clip; }
+
+/* Donate to WaveWarZ: always in the footer of every page, a platinum arcade button. It opens /donate (or, on a battle page, the same
+   donate window the artist Tip button opens). Platinum is the metal of the music objects; this one pays the platform. */
+.ft-donate { display: inline-flex; align-items: center; justify-content: center; gap: 11px; margin: 6px 0 0; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 0; color: #06090f; cursor: pointer; text-decoration: none; font: 700 .95rem 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%) no-repeat -160% 0 / 240% 100%, repeating-linear-gradient(100deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px), linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #7d8da0 40%, #dbe6ef 57%, #9aa9ba 76%, #6d7e91 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(0,0,0,.28), 0 5px 0 #222c38, 0 5px 0 1px rgba(0,0,0,.55), 0 14px 18px -4px rgba(0,0,0,.6);
+  transition: transform .12s cubic-bezier(.23,1,.32,1), box-shadow .12s cubic-bezier(.23,1,.32,1), background-position .7s cubic-bezier(.16,1,.3,1); }
+.ft-donate .coin { width: 26px; height: 26px; flex: none; color: #e9f2fa; filter: drop-shadow(0 2px 0 rgba(0,0,0,.3)); }
+.ft-donate:focus-visible { outline: 2px solid #95fe7c; outline-offset: 4px; }
+.ft-donate:active { transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.28), 0 1px 0 #222c38, 0 1px 0 1px rgba(0,0,0,.55); }
+@media (hover: hover) and (pointer: fine) {
+  .ft-donate:hover { color: #06090f; transform: translateY(-2px); background-position: 160% 0, 0 0, 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(0,0,0,.28), 0 7px 0 #222c38, 0 7px 0 1px rgba(0,0,0,.55), 0 18px 22px -4px rgba(0,0,0,.6); }
+  .ft-donate:hover .coin { animation: ftCoin .9s linear infinite; }
+}
+@keyframes ftCoin { 0%, 100% { transform: scaleX(1); } 25% { transform: scaleX(.12); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(.12); } }
+/* in the slim footer on the smaller pages the same button sits at the end of the links */
+footer.ww-foot .ft-donate { min-height: 40px; padding: 0 16px; gap: 9px; font-size: .74rem; margin: 0; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(0,0,0,.28), 0 3px 0 #222c38, 0 3px 0 1px rgba(0,0,0,.55); }
+footer.ww-foot .ft-donate .coin { width: 20px; height: 20px; }
+footer.ww-foot a.ft-donate, footer.ww-foot a.ft-donate:hover { color: #06090f; }
+footer.ww-foot nav { align-items: center; }
+@media (prefers-reduced-motion: reduce) { .ft-donate { transition: none; } .ft-donate:hover .coin { animation: none; } }
