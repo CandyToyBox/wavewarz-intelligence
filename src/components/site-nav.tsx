@@ -10,11 +10,20 @@ export function SiteNav() {
   const pathname = usePathname() ?? ''
   const [open, setOpen] = useState(false)
   const rail = useRef<HTMLDivElement>(null)
+  const wrap = useRef<HTMLDivElement>(null)
 
   // keep the current Stats page in view on narrow screens
   useEffect(() => {
     const cur = rail.current?.querySelector('[aria-current="page"]') as HTMLElement | null
     if (cur && rail.current) rail.current.scrollLeft = cur.offsetLeft - 16
+  }, [pathname])
+
+  // fade in the black strip under the Statz chips only once they are stuck under the nav
+  useEffect(() => {
+    const on = () => wrap.current?.classList.toggle('is-stuck', window.scrollY > 16)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
   }, [pathname])
 
   // The artist Playbook is a focused private form with its own header.
@@ -43,8 +52,10 @@ export function SiteNav() {
             {MAIN_NAV.map(l => (
               <li key={l.label}>
                 {l.stats
-                  ? <Link href="/" aria-current={pathname === '/' ? 'page' : 'true'} className="is-section">{l.label}</Link>
-                  : <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>}
+                  ? <Link href="/leaderboards" aria-current={pathname === '/' ? 'page' : 'true'} className="is-section">{l.label}</Link>
+                  : l.internal
+                    ? <Link href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</Link>
+                    : <a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>}
               </li>
             ))}
           </ul>
@@ -66,7 +77,7 @@ export function SiteNav() {
         )}
       </div>
 
-      <div className="ww-rail-wrap">
+      <div className="ww-rail-wrap" ref={wrap}>
         <div className="ww-rail" ref={rail} role="navigation" aria-label="Statz">
           {STATS_NAV.map(l => l.external
             ? <a key={l.href} href={l.href} target="_blank" rel="noopener" className="ww-chip">{l.label}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>

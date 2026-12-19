@@ -483,8 +483,9 @@ export default async function HomePage() {
             <h2 className="text-2xl font-display font-bold text-white tracking-wide flex items-center gap-3">
               Live Schedule
             </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">Every week, Eastern time. <Link href="/calendar" className="text-[#7ec1fb] hover:underline">Full calendar</Link></p>
+            <p className="text-xs text-muted-foreground mt-0.5">Every week, Eastern time.</p>
           </div>
+          <Link href="/calendar" className="ww-chip">View the full calendar <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* src/lib/weekly-schedule.ts is the source of truth for the standing shows (same as /calendar) */}
@@ -526,7 +527,7 @@ export default async function HomePage() {
         <section>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-2xl font-display font-bold text-white tracking-wide">Upcoming Events</h2>
-            <Link href="/calendar" className="text-xs text-[#7ec1fb] hover:underline">View all →</Link>
+            <Link href="/calendar" className="ww-chip">View the full calendar <ArrowUpRight size={14} aria-hidden="true" /></Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {calendarEvents.map((evt: {

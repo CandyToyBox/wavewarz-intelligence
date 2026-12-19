@@ -34,7 +34,7 @@ body { background: transparent !important; }
 @media (hover: hover) and (pointer: fine) { .ww-logo:hover { transform: scale(1.07) rotate(-1.5deg); } }
 .ww-links { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
 .ww-links a, .ww-watch > summary { color: #daecfd; text-decoration: none; font: 600 .92rem 'Outfit', sans-serif; transition: color .2s ease; }
-.ww-links a:hover, .ww-watch > summary:hover, .ww-links a.is-section { color: #95fe7c; }
+.ww-links a:hover, .ww-watch > summary:hover, .ww-links a.is-section, .ww-links a[aria-current="page"] { color: #95fe7c; }
 .ww-watch { position: relative; display: inline-block; }
 .ww-watch > summary { list-style: none; cursor: pointer; } .ww-watch > summary::-webkit-details-marker { display: none; }
 .ww-chev { display: inline-block; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); margin-left: 8px; transition: transform .2s ease; }
@@ -57,7 +57,11 @@ body { background: transparent !important; }
 .ww-menu a:hover { background: rgba(149, 254, 124, .12); color: #95fe7c; }
 
 /* ---------- Stats section rail, under the nav ---------- */
-.ww-rail-wrap { position: relative; z-index: 40; width: 100%; max-width: 1320px; margin: 0 auto; padding: 112px 20px 0; }
+.ww-rail-wrap { --rail-top: calc(100px + env(safe-area-inset-top, 0px)); position: sticky; top: var(--rail-top); z-index: 40; width: 100%; max-width: 1320px; margin: 112px auto 0; padding: 0 20px; }
+/* Stuck under the nav: the Statz pages stay one tap away while you scroll. A black fade keeps scrolled content from running under the chips. */
+.ww-rail-wrap::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; top: -8px; bottom: -18px; transform: translateX(-50%); background: linear-gradient(rgba(0, 0, 0, .95) 62%, rgba(0, 0, 0, 0)); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.ww-rail-wrap.is-stuck::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ww-rail-wrap::before { transition: none; } }
 .ww-rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
 .ww-rail::-webkit-scrollbar { display: none; }
 .ww-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(216, 235, 252, .16); background: #080b11; color: #daecfd; text-decoration: none; font: 500 .88rem 'Outfit', sans-serif; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
@@ -77,7 +81,7 @@ body { background: transparent !important; }
   .ww-logo { height: 38px; }
   .ww-btn { min-height: 40px; padding: 0 14px; font-size: .74rem; }
   .ww-menu-btn { width: 40px; }
-  .ww-rail-wrap { padding: 78px 16px 0; }
+  .ww-rail-wrap { --rail-top: calc(74px + env(safe-area-inset-top, 0px)); margin-top: 78px; padding: 0 16px; }
   .ww-foot { padding: 22px 16px 28px; }
 }
 @media (hover: none) { .ww-btn.solid:hover { transform: none; } }
@@ -587,9 +591,13 @@ body { background: transparent !important; }
 .bt-side { display: flex; gap: 16px; min-width: 0; }
 .bt-side.b { flex-direction: row-reverse; text-align: right; }
 .bt-cover { position: relative; flex: none; width: 112px; height: 112px; }
+/* the disc sits out of the case on the outer side: leave it room */
+.bt-side.a .bt-cover { margin-left: 26px; } .bt-side.b .bt-cover { margin-right: 26px; }
+/* the winner's case is rimmed in its side colour instead of platinum */
+.bt-side.win .wwcd .jc::before { background: var(--side); }
 .bt-cover > img:first-child, .bt-cover > b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 14px; object-fit: cover; background: #0c121c; border: 1px solid rgba(216, 235, 252, .14); font: 700 2.4rem 'Space Grotesk', sans-serif; color: var(--side); box-shadow: 0 14px 28px rgba(0, 0, 0, .5); }
 .bt-side.win .bt-cover > img:first-child, .bt-side.win .bt-cover > b { border: 2px solid var(--side); }
-.bt-cover-wid { position: absolute; right: -10px; bottom: -10px; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: 0 6px 14px rgba(0, 0, 0, .6); }
+.bt-cover-wid { position: absolute; z-index: 5; right: -10px; bottom: -10px; width: 44px; height: 44px; border-radius: 50%; padding: 2px; background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: 0 6px 14px rgba(0, 0, 0, .6); }
 .bt-side.b .bt-cover-wid { right: auto; left: -10px; }
 .bt-side-txt { min-width: 0; display: grid; align-content: start; gap: 6px; }
 .bt-side.b .bt-side-txt { justify-items: end; }
@@ -826,3 +834,24 @@ a.ww-op-row { text-decoration: none; transition: background-color .2s ease; }
 /* Phones: nothing scrolls the page sideways. Hover tips (Tip) and full-bleed bands can poke past the edge; clip them
    (clip, not hidden, so the sticky nav keeps working). Chip rails and tables keep their own scrolling. */
 body { overflow-x: clip; }
+
+/* Donate to WaveWarZ: always in the footer of every page, a platinum arcade button. It opens /donate (or, on a battle page, the same
+   donate window the artist Tip button opens). Platinum is the metal of the music objects; this one pays the platform. */
+.ft-donate { display: inline-flex; align-items: center; justify-content: center; gap: 11px; margin: 6px 0 0; min-height: 52px; padding: 0 24px; border-radius: 12px; border: 0; color: #06090f; cursor: pointer; text-decoration: none; font: 700 .95rem 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.6) 50%, transparent 62%) no-repeat -160% 0 / 240% 100%, repeating-linear-gradient(100deg, rgba(255,255,255,.12) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px), linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #7d8da0 40%, #dbe6ef 57%, #9aa9ba 76%, #6d7e91 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(0,0,0,.28), 0 5px 0 #222c38, 0 5px 0 1px rgba(0,0,0,.55), 0 14px 18px -4px rgba(0,0,0,.6);
+  transition: transform .12s cubic-bezier(.23,1,.32,1), box-shadow .12s cubic-bezier(.23,1,.32,1), background-position .7s cubic-bezier(.16,1,.3,1); }
+.ft-donate .coin { width: 26px; height: 26px; flex: none; color: #e9f2fa; filter: drop-shadow(0 2px 0 rgba(0,0,0,.3)); }
+.ft-donate:focus-visible { outline: 2px solid #95fe7c; outline-offset: 4px; }
+.ft-donate:active { transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.28), 0 1px 0 #222c38, 0 1px 0 1px rgba(0,0,0,.55); }
+@media (hover: hover) and (pointer: fine) {
+  .ft-donate:hover { color: #06090f; transform: translateY(-2px); background-position: 160% 0, 0 0, 0 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -3px 0 rgba(0,0,0,.28), 0 7px 0 #222c38, 0 7px 0 1px rgba(0,0,0,.55), 0 18px 22px -4px rgba(0,0,0,.6); }
+  .ft-donate:hover .coin { animation: ftCoin .9s linear infinite; }
+}
+@keyframes ftCoin { 0%, 100% { transform: scaleX(1); } 25% { transform: scaleX(.12); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(.12); } }
+/* in the slim footer on the smaller pages the same button sits at the end of the links */
+footer.ww-foot .ft-donate { min-height: 40px; padding: 0 16px; gap: 9px; font-size: .74rem; margin: 0; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(0,0,0,.28), 0 3px 0 #222c38, 0 3px 0 1px rgba(0,0,0,.55); }
+footer.ww-foot .ft-donate .coin { width: 20px; height: 20px; }
+footer.ww-foot a.ft-donate, footer.ww-foot a.ft-donate:hover { color: #06090f; }
+footer.ww-foot nav { align-items: center; }
+@media (prefers-reduced-motion: reduce) { .ft-donate { transition: none; } .ft-donate:hover .coin { animation: none; } }
