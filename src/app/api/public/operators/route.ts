@@ -12,6 +12,12 @@ import { createClient } from '@/lib/supabase/server'
  * and launcher against the registry, never from anything a caller says. Battles no
  * registered operator matches are reported as null, not guessed.
  *
+ * Two counts, because an arena's battles are kept in one of two places
+ * (its listingMode): `listedBattles` counts battles in the main index (the
+ * ones /api/public/battles returns), `partnerListedBattles` counts battles kept
+ * in the separate partner list. `totalBattles` is the two added, and matches
+ * the battle count on /leaderboards/partners.
+ *
  * No auth required, read-only.
  */
 
@@ -35,23 +41,34 @@ export async function GET() {
     const supabase = await createClient()
     const { data: ops, error } = await supabase
       .from('operators')
-      .select('operator_id, name, home, registered, status')
+      .select('operator_id, name, home, registered, status, listing_mode')
       .order('registered', { ascending: true })
     if (error) throw error
 
     const operators = await Promise.all((ops ?? []).map(async o => {
-      const { count } = await supabase
-        .from('battles')
-        .select('*', { count: 'exact', head: true })
-        .eq('operator_id', o.operator_id)
-        .eq('is_test_battle', false)
+      const [{ count }, { count: partnerCount }] = await Promise.all([
+        supabase
+          .from('battles')
+          .select('*', { count: 'exact', head: true })
+          .eq('operator_id', o.operator_id)
+          .eq('is_test_battle', false),
+        supabase
+          .from('partner_battles')
+          .select('*', { count: 'exact', head: true })
+          .eq('operator_id', o.operator_id),
+      ])
+      const listed = count ?? 0
+      const partnerListed = partnerCount ?? 0
       return {
         id: o.operator_id,
         name: o.name,
         home: o.home,
         registered: o.registered,
         status: o.status,
-        listedBattles: count ?? 0,
+        listingMode: ['main', 'partner'].includes(o.listing_mode) ? o.listing_mode : 'off',
+        listedBattles: listed,
+        partnerListedBattles: partnerListed,
+        totalBattles: listed + partnerListed,
         battlesUrl: `https://wavewarz.info/api/public/battles?operator=${encodeURIComponent(o.operator_id)}`,
       }
     }))
@@ -64,7 +81,7 @@ export async function GET() {
       updatedAt: new Date().toISOString(),
       operators,
       unattributedListedBattles: unattributed ?? 0,
-      note: 'Attribution rules, in order: explicit claim, fee wallet, declared redirect plus registered launcher, otherwise unattributed.',
+      note: 'Attribution rules, in order: explicit claim, fee wallet, declared redirect plus registered launcher, otherwise unattributed. listedBattles counts battles in the main index (what /api/public/battles returns); partnerListedBattles counts battles kept in the separate partner list; totalBattles is both, and matches /leaderboards/partners.',
     }, { headers: corsHeaders() })
   } catch (err) {
     console.error('[api/public/operators] error:', err)
