@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Partner Arenas',
-  description: 'Partner arenas running battles on the WaveWarZ program, ranked by battles and SOL paid out onchain.',
+  description: 'Partner arenas running battles on the WaveWarZ program, ranked by battles and the SOL traders claimed onchain.',
 }
 
 const ACCENT = board('partners').accent
@@ -36,6 +36,10 @@ function homeUrl(home: string | null): string | null {
   return /^https?:\/\//.test(home) ? home : `https://${home}`
 }
 
+function sol(n: number | null, unknown = 'Not recorded') {
+  return n === null ? unknown : `${formatSol(n)} SOL`
+}
+
 function shortDate(iso: string | null) {
   if (!iso) return '–'
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -52,7 +56,7 @@ export default async function PartnerLeaderboardPage() {
       <LeaderboardNav />
 
       <BoardHead k="partners" aside={<BoardFigure label="Arenas" value={arenas.length} unit={arenas.length === 1 ? 'arena' : 'arenas'} />}>
-        Arenas that run battles on the WaveWarZ program. Ranked by battles, then SOL paid out onchain. Test battles excluded.
+        Arenas that run battles on the WaveWarZ program. Ranked by battles, then the SOL traders claimed onchain. Test battles excluded.
       </BoardHead>
 
       <section className="ww-note" style={{ '--acc': ACCENT } as CSSProperties} aria-labelledby="pb-h">
@@ -65,13 +69,13 @@ export default async function PartnerLeaderboardPage() {
         {theZao && (
           <p className="mt-3">
             The ZAO WaveWarZ Arena is run by <a href="https://thezao.com" target="_blank" rel="noopener noreferrer" className="underline">The ZAO</a>, the creator community where the WaveWarZ project was first incubated. Its community battles are created at{' '}
-            <a href="https://test.wavewarz.info" target="_blank" rel="noopener noreferrer" className="underline">test.wavewarz.info</a>.
+            <a href="https://zao.wavewarz.info" target="_blank" rel="noopener noreferrer" className="underline">zao.wavewarz.info</a>.
           </p>
         )}
         <div className="mt-4"><PartnerBetaSignup /></div>
       </section>
 
-      <RankPanel icon={RANK_ICONS.partners} title="Arenas" sub="Ranked by battles, then SOL paid out">
+      <RankPanel icon={RANK_ICONS.partners} title="Arenas" sub="Ranked by battles, then SOL claimed by traders">
         {arenas.map((a, i) => {
           const url = homeUrl(a.home)
           const about = ARENA_ABOUT[a.id]
@@ -81,13 +85,45 @@ export default async function PartnerLeaderboardPage() {
               href={url ?? undefined} external={!!url}
               title={a.name}
               sub={[about, url ? a.home!.replace(/^https?:\/\//, '') : null].filter(Boolean).join(' · ') || MODE_LABEL[a.listingMode]}
-              extras={[{ k: 'Listing', v: MODE_LABEL[a.listingMode] }, { k: 'Paid out', v: `${formatSol(a.paidOutSol)} SOL` }, { k: 'Last battle', v: shortDate(a.lastBattleAt) }]}
+              extras={[{ k: 'Claimed by traders', v: sol(a.claimedByTradersSol) }, { k: 'Volume', v: sol(a.volumeSol) }, { k: 'Last battle', v: shortDate(a.lastBattleAt) }]}
               stat={a.battles} small={a.battles === 1 ? 'Battle' : 'Battles'}
             />
           )
         })}
         {arenas.length === 0 && <RankEmpty>No partner arenas yet.</RankEmpty>}
       </RankPanel>
+
+      <section className="ww-note" style={{ '--acc': ACCENT } as CSSProperties} aria-labelledby="pf-h">
+        <p className="ww-bh-k" id="pf-h"><i aria-hidden="true" />Arena figures</p>
+        <p>
+          Claimed by traders is the SOL traders take back when they claim after a battle settles. It is not what artists earn: artists
+          earn from trade fees, shown here as artist fees. Volume and fees come from each buy and sell, so they show only where every trade
+          is recorded. Median and biggest battle count only battles that had trades.
+        </p>
+        {arenas.map(a => (
+          <div key={a.id} className="mt-4">
+            <p className="font-semibold">{a.name} <span className="opacity-70 font-normal">· {MODE_LABEL[a.listingMode]}</span></p>
+            <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-6">
+              {[
+                ['Battles', `${a.battles}${a.battlesWithNoTrades ? ` (${a.battlesWithNoTrades} with no trades)` : ''}`],
+                ['Claimed by traders', sol(a.claimedByTradersSol)],
+                ['Median battle', sol(a.medianBattleSol, '–')],
+                ['Biggest battle (share)', a.biggestBattle ? `${formatSol(a.biggestBattle.claimedByTradersSol)} SOL (${Math.round(a.biggestBattle.shareOfTotal * 100)}%)` : '–'],
+                ['Volume', sol(a.volumeSol)],
+                ['Artist fees', sol(a.artistFeesSol)],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-xs uppercase tracking-wider opacity-70">{k}</dt>
+                  <dd className="font-mono text-sm">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {a.volumeSol === null && a.listingMode === 'partner' && (
+              <p className="mt-2 text-sm opacity-70">Volume and fees are not recorded for partner-listed battles yet: only their pool balances are read from chain, and a pool balance is not trading volume.</p>
+            )}
+          </div>
+        ))}
+      </section>
 
       <RankPanel icon={RANK_ICONS.partners} title="Partner battles" sub={`Newest first${battles.length > recent.length ? `, latest ${recent.length} of ${battles.length}` : ''}`}>
         {recent.map((b, i) => (
@@ -96,8 +132,12 @@ export default async function PartnerLeaderboardPage() {
             href={b.source === 'main' ? `/battles/${b.battleId}` : `https://solscan.io/account/${getBattleAddress(b.battleId).toBase58()}`}
             external={b.source !== 'main'}
             title={<span className="font-mono">{b.battleId}</span>}
-            sub={`${nameById.get(b.operatorId) ?? b.operatorId} · started ${shortDate(b.startedAt)} (UTC)`}
-            stat={b.settled ? `${formatSol(b.paidOutSol)} SOL` : 'Not settled'} small="Paid out"
+            sub={[
+              nameById.get(b.operatorId) ?? b.operatorId,
+              `started ${shortDate(b.startedAt)} (UTC)`,
+              b.noTrades === true ? 'no trades, not a played battle' : b.volumeSol !== null ? `${formatSol(b.volumeSol)} SOL traded` : null,
+            ].filter(Boolean).join(' · ')}
+            stat={b.noTrades === true ? 'No trades' : b.settled ? `${formatSol(b.claimedByTradersSol)} SOL` : 'Not settled'} small="Claimed by traders"
           />
         ))}
         {recent.length === 0 && <RankEmpty>No partner battles yet.</RankEmpty>}

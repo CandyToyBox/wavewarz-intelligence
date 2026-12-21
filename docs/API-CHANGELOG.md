@@ -18,6 +18,22 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-21 — Partner arenas: "claimed by traders", volume, artist fees, median and biggest battle; operators get a partner count
+
+**Endpoints:** `/leaderboards/partners`, `/operators`. **Type:** ADDITIVE. No field was removed or renamed.
+
+**What changed.**
+- `/leaderboards/partners`: the settlement amount is now also returned as `claimedByTradersSol`, on each arena and each battle. It is the SOL traders take back when they claim after a battle settles, not what artists earn. `paidOutSol` stays, with the same value, so nothing you read breaks. Use `claimedByTradersSol` from now on.
+- Each battle adds `volumeSol` (buys plus sells from the parsed trades), `artistFeesSol` (the artists' share of trade fees on that volume, the same rate the battle pages use) and `noTrades` (`true` for a battle with no trades, `null` when not known). Volume and fees are `null` where not every trade is recorded, and for every partner-listed battle: only their pool balances are read from chain, and a pool balance is not trading volume.
+- Each arena adds `battlesWithTrades`, `battlesWithNoTrades`, `medianBattleSol` and `biggestBattle` (`battleId`, `claimedByTradersSol`, `shareOfTotal`), both over battles with trades only, plus `volumeSol` and `artistFeesSol` (`null` unless every battle's volume is known).
+- `/operators`: each operator adds `listingMode`, `partnerListedBattles` and `totalBattles`. `listedBattles` still counts only battles in the main index (what `/battles` returns), which is why the ZAO WaveWarZ Arena showed 0 there and 2 on the partners board. `totalBattles` matches the partners board.
+
+**How much your numbers move:** none. Every existing field keeps its value. For $ongChainn / WaveWarZ Africa: 19 battles, 1 with no trades, 2.595244 SOL claimed by traders, median battle 0.035459 SOL, biggest battle 1.630488 SOL (63% of the total), volume 3.980276 SOL.
+
+**Verify:** `curl "https://wavewarz.info/api/public/leaderboards/partners"` and read `arenas[].claimedByTradersSol`, `medianBattleSol`, `biggestBattle`; `curl "https://wavewarz.info/api/public/operators"` and compare `totalBattles` with the partners board.
+
+---
+
 ## 2026-12-10 — New: pending Quick Battle queue and live poll
 
 **Endpoints:** `/quick-battles/queue` and `/quick-battles/:battleId/poll` (both new). **Type:** ADDITIVE.
