@@ -46,15 +46,18 @@ export function ConsentForm({ open, version, sha256, text }: { open: boolean; ve
   const person = LINEUP.find(p => p.handle === pick)
   const handle = pick === OTHER ? cleanHandle(typed) : pick || null
 
+  const missing = [
+    ...(handle ? [] : ['handle']),
+    ...(name.trim().length >= 2 ? [] : ['name']),
+    ...CONSENT_CONFIRMS.filter(c => !confirms[c.key]).map(c => c.key),
+  ]
+  // A field stops being marked as soon as it is filled in
+  const isBad = (k: string) => bad.includes(k) && missing.includes(k)
+
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (busy) return
     setError('')
-    const missing = [
-      ...(handle ? [] : ['handle']),
-      ...(name.trim().length >= 2 ? [] : ['name']),
-      ...CONSENT_CONFIRMS.filter(c => !confirms[c.key]).map(c => c.key),
-    ]
     setBad(missing)
     if (missing.length) return
     setBusy(true)
@@ -85,8 +88,8 @@ export function ConsentForm({ open, version, sha256, text }: { open: boolean; ve
     ].join('\n')} />
   }
 
-  const err = (k: string) => bad.includes(k) && <span className="cf-err" id={`cf-${k}-err`}>{FIELD_ERRORS[k]}</span>
-  const aria = (k: string) => (bad.includes(k) ? { 'aria-invalid': true, 'aria-describedby': `cf-${k}-err` } : {})
+  const err = (k: string) => isBad(k) && <span className="cf-err" id={`cf-${k}-err`}>{FIELD_ERRORS[k]}</span>
+  const aria = (k: string) => (isBad(k) ? { 'aria-invalid': true, 'aria-describedby': `cf-${k}-err` } : {})
 
   return (
     <form className="cf-form" onSubmit={submit} noValidate ref={formRef}>
