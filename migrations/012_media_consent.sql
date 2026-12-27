@@ -21,7 +21,6 @@ create table if not exists public.media_consent_signatures (
   is_authorized   boolean not null check (is_authorized),
   allow_music     boolean not null default false,
   allow_ai_art    boolean not null default false,
-  allow_ads       boolean not null default false,
   notes           text check (char_length(notes) <= 1000),
   -- The exact words this person agreed to, plus their fingerprint
   consent_version text not null,

@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 type Sig = {
   id: string; created_at: string; handle: string; signer_name: string
-  allow_music: boolean; allow_ai_art: boolean; allow_ads: boolean
+  allow_music: boolean; allow_ai_art: boolean
   notes: string | null; consent_version: string; code: string
   status: 'pending' | 'confirmed' | 'rejected' | 'withdrawn'; proof_method: string | null; proof_url: string | null
 }
@@ -29,7 +29,7 @@ export default async function ConsentAdminPage() {
   const supabase = await createAdminClient()
   const [{ data: sigData, error: sigError }, { data: peopleData, error: peopleError }] = await Promise.all([
     supabase.from('media_consent_signatures')
-      .select('id,created_at,handle,signer_name,allow_music,allow_ai_art,allow_ads,notes,consent_version,code,status,proof_method,proof_url')
+      .select('id,created_at,handle,signer_name,allow_music,allow_ai_art,notes,consent_version,code,status,proof_method,proof_url')
       .order('created_at', { ascending: false }).limit(500),
     supabase.from('media_consent_people').select('handle,name,team,prior,note').order('name'),
   ])
@@ -70,7 +70,7 @@ export default async function ConsentAdminPage() {
               <time className="text-xs text-muted-foreground sm:ml-auto" dateTime={s.created_at}>{when(s.created_at)}</time>
             </div>
             <p className="mt-2 text-sm">
-              Music: {s.allow_music ? 'yes' : 'no'} · AI artwork: {s.allow_ai_art ? 'yes' : 'no'} · Paid ads: {s.allow_ads ? 'yes' : 'no'}
+              Music: {s.allow_music ? 'yes' : 'no'} · AI artwork: {s.allow_ai_art ? 'yes' : 'no'}
             </p>
             {s.notes && <p className="mt-2 whitespace-pre-wrap break-words text-sm text-white">{s.notes}</p>}
             <p className="mt-2 font-mono text-xs text-muted-foreground">

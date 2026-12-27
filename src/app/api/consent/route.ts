@@ -75,7 +75,6 @@ export async function POST(req: Request) {
       is_authorized: true,
       allow_music: v.options.music,
       allow_ai_art: v.options.aiArt,
-      allow_ads: v.options.ads,
       notes: v.notes || null,
       consent_version: CONSENT_VERSION,
       consent_text: consentText,

@@ -29,7 +29,7 @@ export function ConsentForm({ open, version, sha256, text }: { open: boolean; ve
   const [name, setName] = useState('')
   const [notes, setNotes] = useState('')
   const [website, setWebsite] = useState('')
-  const [options, setOptions] = useState<Record<OptionKey, boolean>>({ music: false, aiArt: false, ads: false })
+  const [options, setOptions] = useState<Record<OptionKey, boolean>>({ music: false, aiArt: false })
   const [confirms, setConfirms] = useState<Record<ConfirmKey, boolean>>({ agree: false, adult: false, authorized: false })
   const [bad, setBad] = useState<string[]>([])
   const [error, setError] = useState('')

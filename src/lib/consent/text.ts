@@ -5,16 +5,16 @@
 // points at the exact text that person saw. When you change the text, change CONSENT_VERSION too.
 // The page and the save route both read from here; nothing is typed twice.
 
-export const CONSENT_VERSION = '2026-12-27-draft-1'
+export const CONSENT_VERSION = '2026-12-27-draft-2'
 
 /** Open decisions. While any of these is null the form cannot be switched on. */
 export const DECISIONS = {
-  /** Legal name of who is asking. Found in local notes, not confirmed: 'Wavez Labz LLC, doing business as WaveWarz' */
-  legalEntity: null as string | null,
+  /** Legal name of who is asking. Confirmed by Candy, Dec 27, 2026. */
+  legalEntity: 'Wavez Labz LLC, doing business as WaveWarz' as string | null,
   /** How fast published videos are edited or taken down after a request, for example '14 days'. */
-  removalTime: null as string | null,
-  /** Where to ask for a change, for example '@WaveWarZ on X'. */
-  contact: null as string | null,
+  removalTime: '14 days' as string | null,
+  /** Where to ask for a change, for example an email address. */
+  contact: 'team@wavewarz.com' as string | null,
 }
 
 /** True only when every decision is filled in, the version is not a draft, and the switch is on. */
@@ -57,6 +57,7 @@ export const CONSENT_SECTIONS: Section[] = [
     body: 'We may trim clips, join parts, add captions and bleep words. We will not make you say something you did not say, or change what you meant. DJ Wavy, our AI narrator, may read your public posts out loud in its own voice.',
   },
   { title: 'No voice cloning', body: 'We will not use AI to copy your voice. There is no option for it on this form.' },
+  { title: 'No paid ads', body: 'This form does not cover paid ads. If we ever want to use you in one, we will ask you separately first.' },
   { title: 'What stays yours', body: 'You keep ownership of your music and your content. You can still use it anywhere you like.' },
   { title: 'Payment', body: 'There is no payment for this, and we are not promising any.' },
   {
@@ -72,7 +73,6 @@ export const CONSENT_SECTIONS: Section[] = [
 export const CONSENT_OPTIONS = [
   { key: 'music', label: 'Music', text: 'Yes, play my songs and recordings in the videos, including as background music.' },
   { key: 'aiArt', label: 'AI artwork', text: 'Yes, make AI artwork or animation of me. This never includes my voice.' },
-  { key: 'ads', label: 'Paid ads', text: 'Yes, use my content in paid ads.' },
 ] as const
 export type OptionKey = (typeof CONSENT_OPTIONS)[number]['key']
 
