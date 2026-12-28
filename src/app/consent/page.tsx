@@ -29,7 +29,7 @@ export default function ConsentPage() {
       {!open && (
         <p className="cf-draft" role="note">
           <span className="ww-tag amber">Draft</span>
-          Not legal advice, not final and not open for signing. Words in [brackets] are still being decided.
+          Preview only. Signing is not open yet.
         </p>
       )}
 

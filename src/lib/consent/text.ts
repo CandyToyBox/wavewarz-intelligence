@@ -1,15 +1,15 @@
 // The AI vs HumanZ video consent: every word a person agrees to lives in this file.
-// DRAFT. Not legal advice. A lawyer should read it before it is used.
+// Stays closed until CONSENT_FORM_LIVE is switched on in production (see consentIsOpen).
 //
 // Changing any word changes the SHA-256 stored with each signature, so a signature always
 // points at the exact text that person saw. When you change the text, change CONSENT_VERSION too.
 // The page and the save route both read from here; nothing is typed twice.
 
-export const CONSENT_VERSION = '2026-12-27-draft-2'
+export const CONSENT_VERSION = '2026-12-27-v1'
 
 /** Open decisions. While any of these is null the form cannot be switched on. */
 export const DECISIONS = {
-  /** Legal name of who is asking. Confirmed by Candy, Dec 27, 2026. */
+  /** Legal name of who is asking. */
   legalEntity: 'Wavez Labz LLC, doing business as WaveWarz' as string | null,
   /** How fast published videos are edited or taken down after a request, for example '14 days'. */
   removalTime: '14 days' as string | null,

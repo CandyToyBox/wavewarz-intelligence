@@ -1,6 +1,6 @@
 -- ============================================================================
 -- MEDIA CONSENT — sign-off for the AI vs HumanZ video series.
--- DRAFT, NOT APPLIED. Additive only: two new tables, nothing existing is changed.
+-- Additive only: two new tables, nothing existing is changed.
 --
 -- Access model (same as form_submissions and the Playbook): the browser never touches these
 -- tables. POST /api/consent validates and inserts with the service role; /admin/consent reads
