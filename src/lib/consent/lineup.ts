@@ -1,6 +1,6 @@
 // The official January 10, 2027 lineup (posted publicly by @WaveWarZ on Dec 17, 2026).
 // Only public facts belong here: this list reaches the browser. Never add who has or has not signed.
-export type Team = 'HumanZ' | 'AI'
+export type Team = 'HumanZ' | 'AI' | 'crew'
 export const LINEUP: { name: string; handle: string; team: Team }[] = [
   { name: 'CRYPTO BEAT RADIO', handle: 'CryptoBeatRadio', team: 'HumanZ' },
   { name: 'CRYPTOCASUALLY', handle: 'godjdad', team: 'HumanZ' },
@@ -42,4 +42,6 @@ export const LINEUP: { name: string; handle: string; team: Team }[] = [
   { name: 'STEVE STRANGE / RAK PHO', handle: 'RAKPHOf8', team: 'AI' },
   { name: 'STORMI', handle: 'Stormiunleashed', team: 'AI' },
   { name: 'ZAAL', handle: 'bettercallzaal', team: 'AI' },
+  // Not on a team
+  { name: 'CANDY', handle: 'CandyToyBoxYT1', team: 'crew' },
 ]

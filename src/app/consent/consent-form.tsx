@@ -6,7 +6,7 @@ import { LINEUP, type Team } from '@/lib/consent/lineup'
 import { MAX_NAME, MAX_NOTES, cleanHandle, confirmPostText } from '@/lib/consent/logic'
 
 const OTHER = '_other'
-const TEAMS: { team: Team; label: string }[] = [{ team: 'HumanZ', label: 'Team HumanZ' }, { team: 'AI', label: 'Team AI' }]
+const TEAMS: { team: Team; label: string }[] = [{ team: 'HumanZ', label: 'Team HumanZ' }, { team: 'AI', label: 'Team AI' }, { team: 'crew', label: 'WaveWarZ team' }]
 
 const ERRORS: Record<string, string> = {
   closed: 'This form is not open yet.',
@@ -107,7 +107,7 @@ export function ConsentForm({ open, version, sha256, text }: { open: boolean; ve
             ))}
             <option value={OTHER}>I am not on this list</option>
           </select>
-          {person && <span className={`ww-tag ${person.team === 'AI' ? 'green' : 'blue'}`}>{person.team === 'AI' ? 'Team AI' : 'Team HumanZ'}</span>}
+          {person && person.team !== 'crew' && <span className={`ww-tag ${person.team === 'AI' ? 'green' : 'blue'}`}>{person.team === 'AI' ? 'Team AI' : 'Team HumanZ'}</span>}
         </div>
         {pick === OTHER && (
           <input
