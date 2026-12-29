@@ -1,0 +1,60 @@
+/* /jan10. Black stage and smoked panels from the Night Broadcast look; gold and green come from the official flyer. No glow. */
+.j10 { --hu: #f2b45a; --ai: #95fe7c; display: grid; gap: clamp(56px, 7vw, 88px); padding: 20px 0 72px; font: 400 1.05rem/1.6 var(--font-outfit), sans-serif; color: #c9d5e2; }
+.j10 > * { min-width: 0; }
+.j10 p, .j10 ol, .j10 ul, .j10 h1, .j10 h2, .j10 h3 { margin: 0; padding: 0; }
+.j10 h2 { font: 700 clamp(1.8rem, 3.4vw, 2.6rem)/1.05 var(--font-grotesk), sans-serif; letter-spacing: -.02em; color: #fff; }
+.j10 h3 { font: 600 1.2rem/1.3 var(--font-grotesk), sans-serif; color: #fff; }
+.j10-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: -32px !important; font-size: .95rem; color: #f5d3a6; }
+.j10-preview a { padding: 6px 4px; color: #daecfd; text-decoration: underline; }
+.j10-preview a[aria-current] { color: #fff; font-weight: 700; text-decoration: none; }
+
+.j10-hero { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: clamp(24px, 3vw, 44px); align-items: center; }
+.j10-screen { min-width: 0; }
+.j10-flyer { position: relative; border-radius: 16px; overflow: hidden; background: #070a10; }
+.j10-flyer video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.j10-flyer button { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; }
+.j10-embed { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 16px; background: #070a10; }
+.j10-side { display: grid; gap: 18px; justify-items: start; }
+.j10-k { font: 600 1rem/1.2 var(--font-grotesk), sans-serif; color: #daecfd; }
+.j10 h1 { font: 700 clamp(2.7rem, 4.6vw, 4.1rem)/.95 var(--font-grotesk), sans-serif; letter-spacing: -.03em; }
+.j10 h1 small { font-size: .5em; letter-spacing: 0; color: #daecfd; }
+.j10 .hu { color: var(--hu); } .j10 .ai { color: var(--ai); }
+.j10-when { font-size: 1.2rem; line-height: 1.4; color: #fff; }
+.j10-result { font: 700 1.5rem/1.2 var(--font-grotesk), sans-serif; color: #fff; }
+.j10-count { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 400px; padding: 16px 6px; border: 1px solid rgba(216, 235, 252, .16); border-radius: 14px; background: #070a10; text-align: center; }
+.j10-count b { display: block; font: 700 clamp(1.7rem, 2.6vw, 2.2rem)/1 var(--font-jetbrains), monospace; font-variant-numeric: tabular-nums; color: #fff; }
+.j10-count span { font-size: .85rem; color: #a9b7c7; }
+.j10-ctas, .j10-share { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.j10-sec { display: grid; gap: 22px; }
+.j10-lead { max-width: 62ch; } .j10-lead b { color: #fff; }
+.j10-fine { font-size: .95rem; color: #a9b7c7; } .j10-fine a { color: #daecfd; text-decoration: underline; }
+.j10-how { display: grid; gap: 32px; align-items: start; }
+.j10-how.has-video { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.j10-slot { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 24px; border: 1px dashed rgba(242, 167, 75, .6); border-radius: 16px; text-align: center; color: #f5d3a6; }
+.j10-how ol { list-style: none; counter-reset: s; display: grid; }
+.j10-how li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; padding: 14px 0; border-top: 1px solid rgba(216, 235, 252, .12); }
+.j10-how li:first-child { border-top: 0; padding-top: 0; }
+.j10-how li::before { content: counter(s); font: 700 1.2rem/1.3 var(--font-grotesk), sans-serif; color: var(--ai); }
+.j10-teams { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(216, 235, 252, .14); border-radius: 16px; background: #070a10; }
+.j10-teams > div { padding: 26px clamp(18px, 3vw, 32px); color: #c9d5e2 !important; }
+.j10-teams > div + div { border-left: 1px solid rgba(216, 235, 252, .14); }
+.j10-teams h3 { font-size: 1.5rem; margin-bottom: 6px; } .j10-teams .hu h3 { color: var(--hu); } .j10-teams .ai h3 { color: var(--ai); }
+.j10-eps { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.j10-eps img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.j10-eps p { margin-top: 10px; font: 600 1.1rem/1.35 var(--font-grotesk), sans-serif; color: #fff; }
+.j10-eps span { display: block; font: 400 .95rem/1.4 var(--font-outfit), sans-serif; color: #a9b7c7; }
+.j10-share p { flex-basis: 100%; min-height: 1.5em; color: #95fe7c; }
+
+@media (max-width: 960px) { .j10-hero, .j10-how.has-video { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .j10-teams { grid-template-columns: 1fr; }
+  .j10-teams > div + div { border-left: 0; border-top: 1px solid rgba(216, 235, 252, .14); }
+  .j10-hero .j10-ctas { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .j10-hero .j10-ctas > :first-child { grid-column: 1 / -1; min-height: 50px; }
+  .j10-hero .j10-ctas .ww-cta { padding: 0 10px; }
+}
+/* The team name is spelled HumanZ, so the site-wide capitals are switched off here */
+.j10 h1, .j10 h2, .j10 h3 { text-transform: none; }
+/* Phones: the sound button sits under the flyer so it never covers the date */
+@media (max-width: 640px) { .j10-flyer { background: none; border-radius: 0; } .j10-flyer video { border-radius: 12px; } .j10-flyer button { position: static; margin-top: 10px; } }
