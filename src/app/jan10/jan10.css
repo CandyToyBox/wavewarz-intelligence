@@ -14,6 +14,7 @@
 .j10-flyer video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .j10-flyer button { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; }
 .j10-embed { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 16px; background: #070a10; }
+.j10-embed.is-vertical { aspect-ratio: 9 / 16; max-width: 340px; margin-inline: auto; }
 .j10-side { display: grid; gap: 18px; justify-items: start; }
 .j10-k { font: 600 1rem/1.2 var(--font-grotesk), sans-serif; color: #daecfd; }
 .j10 h1 { font: 700 clamp(2.7rem, 4.6vw, 4.1rem)/.95 var(--font-grotesk), sans-serif; letter-spacing: -.03em; }
@@ -31,7 +32,6 @@
 .j10-fine { font-size: .95rem; color: #a9b7c7; } .j10-fine a { color: #daecfd; text-decoration: underline; }
 .j10-how { display: grid; gap: 32px; align-items: start; }
 .j10-how.has-video { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.j10-slot { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 24px; border: 1px dashed rgba(242, 167, 75, .6); border-radius: 16px; text-align: center; color: #f5d3a6; }
 .j10-how ol { list-style: none; counter-reset: s; display: grid; }
 .j10-how li { counter-increment: s; display: grid; grid-template-columns: 2.4rem 1fr; padding: 14px 0; border-top: 1px solid rgba(216, 235, 252, .12); }
 .j10-how li:first-child { border-top: 0; padding-top: 0; }

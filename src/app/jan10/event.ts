@@ -5,7 +5,8 @@
 //   JAN10_PAGE_LIVE    "1" opens the page on wavewarz.info. Until then the live site answers "not found".
 //   JAN10_YOUTUBE_ID   the live stream (it becomes the replay on the same link)
 //   JAN10_PLAYLIST_ID  the video series
-//   JAN10_HOWTO_ID     the how-to video
+//   JAN10_HOWTO_ID     replaces the how-to video below (set it when the new-UI video is ready)
+//   JAN10_HOWTO_VERTICAL  "1" if that new video is vertical
 //   JAN10_VIEW         before | live | after, only to override the clock
 export const START = '2027-01-11T00:00:00Z' // Sunday, January 10, 2027, 7:00 PM EST
 const AUTO_AFTER = '2027-01-11T07:00:00Z'   // 2 AM EST. Set JAN10_VIEW if the show runs longer.
@@ -28,6 +29,10 @@ export const EPISODES = [
   { n: 5, title: 'So It BeginZ', art: '/jan10/ep05.jpg' },
 ]
 
+// "How To Trade Music on WaveWarz": already public on the WaveWarZ channel, and vertical. Shows the old UI, so it
+// is a stand-in until the new-UI video is recorded.
+const HOWTO_NOW = { id: '58QB6Wa3yt8', vertical: true }
+
 export type View = 'before' | 'live' | 'after'
 const isView = (v: unknown): v is View => v === 'before' || v === 'live' || v === 'after'
 
@@ -40,11 +45,15 @@ export function currentView(asked?: string): View {
 }
 
 const id = (v?: string) => (v && /^[\w-]{6,64}$/.test(v) ? v : null)
-export const videoIds = () => ({
-  stream: id(process.env.JAN10_YOUTUBE_ID),
-  playlist: id(process.env.JAN10_PLAYLIST_ID),
-  howto: id(process.env.JAN10_HOWTO_ID),
-})
+export const videoIds = () => {
+  const newHowto = id(process.env.JAN10_HOWTO_ID)
+  return {
+    stream: id(process.env.JAN10_YOUTUBE_ID),
+    playlist: id(process.env.JAN10_PLAYLIST_ID),
+    howto: newHowto ?? HOWTO_NOW.id,
+    howtoVertical: newHowto ? process.env.JAN10_HOWTO_VERTICAL === '1' : HOWTO_NOW.vertical,
+  }
+}
 
 export const GOOGLE_CALENDAR = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
   action: 'TEMPLATE',

@@ -22,8 +22,8 @@ export function generateMetadata(): Metadata {
   }
 }
 
-const Embed = ({ src, title }: { src: string; title: string }) => (
-  <iframe className="j10-embed" src={src} title={title} loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+const Embed = ({ src, title, vertical = false }: { src: string; title: string; vertical?: boolean }) => (
+  <iframe className={vertical ? 'j10-embed is-vertical' : 'j10-embed'} src={src} title={title} loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
 )
 const Out = ({ href, children, kind = '' }: { href: string; children: React.ReactNode; kind?: string }) => (
   <a className={`ww-cta ${kind}`} href={href} target="_blank" rel="noopener">{children}</a>
@@ -76,9 +76,8 @@ export default async function Jan10Page({ searchParams }: { searchParams: Promis
 
       <section className="j10-sec" aria-labelledby="j10-how">
         <h2 id="j10-how">{view === 'after' ? 'How it worked' : 'How to take part'}</h2>
-        <div className={ids.howto || preview ? 'j10-how has-video' : 'j10-how'}>
-          {ids.howto ? <Embed src={yt(ids.howto)} title="How to take part" />
-            : preview && <div className="j10-slot">The how-to video goes here. Visitors will not see this box.</div>}
+        <div className="j10-how has-video">
+          <Embed src={yt(ids.howto)} title="How to trade music on WaveWarZ" vertical={ids.howtoVertical} />
           <ol>{steps.map(s => <li key={s.t}><div><h3>{s.t}</h3><p>{s.d}</p></div></li>)}</ol>
         </div>
         <p className="j10-fine">Trading carries risk. You can lose what you put in. New to voting? <a href="/voter-guide">Read the voter guide</a>.</p>
