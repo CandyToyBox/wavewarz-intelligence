@@ -24,14 +24,31 @@ export const RESULT: string | null = null
 // Turn on once tips are live and tested on the battle page.
 export const TIPS_READY = false
 
+// Titles as they are on YouTube. Art: /public/jan10/epNN.webp
 export const EPISODES = [
-  { n: 4, title: 'Let the Epic Story Begin', art: '/jan10/ep04.jpg' },
-  { n: 5, title: 'So It BeginZ', art: '/jan10/ep05.jpg' },
-]
+  'The Saga Has Begun',
+  'Not Cut and Dry',
+  'The Main Event',
+  'Let the Epic Story Begin',
+  'So It BeginZ',
+  'The Soul Test',
+  'The Battle of the Storytellerz',
+  'Who Wrote That?',
+  'How Do You Diss an AI?',
+  'The Draft',
+  'Who Gets to Decide?',
+  'Pick a Side',
+  'Backup',
+  "Who's the Judge?",
+  'One Song Left',
+  'Seven Down',
+  "Everybody's Cooking",
+  'Diss Tracks & New Challengers',
+].map((title, i) => ({ n: i + 1, title, art: `/jan10/ep${String(i + 1).padStart(2, '0')}.webp` }))
 
 // "How To Trade Music on WaveWarz": already public on the WaveWarZ channel, and vertical. Shows the old UI, so it
 // is a stand-in until the new-UI video is recorded.
-const HOWTO_NOW = { id: '58QB6Wa3yt8', vertical: true }
+const HOWTO_NOW = { id: '58QB6Wa3yt8', vertical: true, poster: '/jan10/howto.webp' }
 
 export type View = 'before' | 'live' | 'after'
 const isView = (v: unknown): v is View => v === 'before' || v === 'live' || v === 'after'
@@ -51,6 +68,7 @@ export const videoIds = () => {
     stream: id(process.env.JAN10_YOUTUBE_ID),
     playlist: id(process.env.JAN10_PLAYLIST_ID),
     howto: newHowto ?? HOWTO_NOW.id,
+    howtoPoster: newHowto ? `https://i.ytimg.com/vi/${newHowto}/hqdefault.jpg` : HOWTO_NOW.poster,
     howtoVertical: newHowto ? process.env.JAN10_HOWTO_VERTICAL === '1' : HOWTO_NOW.vertical,
   }
 }
@@ -62,3 +80,19 @@ export const GOOGLE_CALENDAR = 'https://calendar.google.com/calendar/render?' + 
   details: `Live on WaveWarZ. Join the X Space: ${SPACE_URL}\nEvent page: ${PAGE_URL}`,
   location: SPACE_URL,
 }).toString()
+
+export const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicEvent',
+  name: 'AI vs HumanZ: The Music Battle',
+  description: 'Two teams of musicians, 5 rounds, song vs song.',
+  startDate: '2027-01-10T19:00:00-05:00',
+  endDate: '2027-01-10T22:00:00-05:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
+  location: { '@type': 'VirtualLocation', url: SPACE_URL },
+  image: 'https://wavewarz.info/jan10/share.jpg',
+  url: PAGE_URL,
+  performer: [{ '@type': 'MusicGroup', name: 'Team HumanZ' }, { '@type': 'MusicGroup', name: 'Team AI' }],
+  organizer: { '@id': 'https://wavewarz.info/#org' },
+}

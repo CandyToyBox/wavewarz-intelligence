@@ -4,8 +4,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import './jan10.css'
 import { main } from '@/lib/site'
-import { Countdown, Flyer, ShareButtons } from './parts'
-import { currentView, videoIds, EPISODES, GOOGLE_CALENDAR, KICK_URL, PAGE_URL, RESULT, SHARE_TEXT, SPACE_URL, START, TIPS_READY, TITLE, X_URL } from './event'
+import { Countdown, Flyer, HowTo, Rail, ShareButtons, SpaceButton, StickyBar } from './parts'
+import { currentView, videoIds, EPISODES, GOOGLE_CALENDAR, JSON_LD, KICK_URL, PAGE_URL, RESULT, SHARE_TEXT, SPACE_URL, START, TIPS_READY, TITLE, X_URL } from './event'
 
 const isOpen = () => process.env.JAN10_PAGE_LIVE === '1'
 const DESC = 'Two teams of musicians, 5 rounds, song vs song. Live Sunday, January 10, 2027 at 7 PM EST on X Spaces, X, YouTube and Kick.'
@@ -22,8 +22,8 @@ export function generateMetadata(): Metadata {
   }
 }
 
-const Embed = ({ src, title, vertical = false }: { src: string; title: string; vertical?: boolean }) => (
-  <iframe className={vertical ? 'j10-embed is-vertical' : 'j10-embed'} src={src} title={title} loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+const Embed = ({ src, title }: { src: string; title: string }) => (
+  <iframe className="j10-embed" src={src} title={title} loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
 )
 const Out = ({ href, children, kind = '' }: { href: string; children: React.ReactNode; kind?: string }) => (
   <a className={`ww-cta ${kind}`} href={href} target="_blank" rel="noopener">{children}</a>
@@ -46,8 +46,68 @@ export default async function Jan10Page({ searchParams }: { searchParams: Promis
       : { t: 'Trade, if you want to', d: 'Open the battle page to trade the round. Watching and voting are free.' },
   ]
 
+  const sides = (
+    <section key="sides" className="j10-sec" aria-labelledby="j10-teams">
+      <div className="j10-head">
+        <h2 id="j10-teams">The two sides</h2>
+        <p>5 rounds. Each team brings 5 songs.</p>
+      </div>
+      <div className="j10-teams">
+        <div className="hu">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <div className="j10-crowd"><img src="/jan10/side-humanz.webp" alt="Musicians from the HumanZ side of the event flyer" width={1200} height={480} loading="lazy" /></div>
+          <h3>Team HumanZ</h3><p>A human sings or raps the lead vocal.</p>
+        </div>
+        <div className="ai">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <div className="j10-crowd"><img src="/jan10/side-ai.webp" alt="Musicians from the AI side of the event flyer" width={1200} height={480} loading="lazy" /></div>
+          <h3>Team AI</h3><p>An AI voice carries the lead vocal, made and directed by a musician.</p>
+        </div>
+      </div>
+    </section>
+  )
+
+  const how = (
+    <section key="how" className="j10-sec" aria-labelledby="j10-how">
+      <h2 id="j10-how">{view === 'after' ? 'How it worked' : 'How to take part'}</h2>
+      <div className={ids.howtoVertical ? 'j10-how is-vertical' : 'j10-how'}>
+        <div>
+          <ol>{steps.map(s => <li key={s.t}><div><h3>{s.t}</h3><p>{s.d}</p></div></li>)}</ol>
+          <p className="j10-fine">Trading carries risk. You can lose what you put in. New to voting? <a href="/voter-guide">Read the voter guide</a>.</p>
+        </div>
+        <HowTo src={yt(ids.howto)} poster={ids.howtoPoster} vertical={ids.howtoVertical} />
+      </div>
+    </section>
+  )
+
+  const series = (
+    <section key="series" className="j10-sec" aria-labelledby="j10-series">
+      <div className="j10-head">
+        <h2 id="j10-series">The road to January 10</h2>
+        <p>How two teams, one draft and a lot of arguing led to this battle. {ids.playlist && view !== 'before' ? '' : view === 'before' ? 'Every episode unlocks January 10.' : 'Episodes are on the way.'}</p>
+      </div>
+      {ids.playlist && view !== 'before' ? (
+        <>
+          <Embed src={`https://www.youtube-nocookie.com/embed/videoseries?list=${ids.playlist}`} title="The full video series" />
+          <div className="j10-ctas"><Out href={`https://www.youtube.com/playlist?list=${ids.playlist}`}>Open the full series</Out></div>
+        </>
+      ) : (
+        <Rail label={`The series, ${EPISODES.length} episodes`}>
+          {EPISODES.map(e => (
+            <li key={e.n}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={e.art} alt="" width={640} height={360} loading="lazy" />
+              <p><span>Episode {e.n}</span>{e.title}</p>
+            </li>
+          ))}
+        </Rail>
+      )}
+    </section>
+  )
+
   return (
     <div className="j10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       {preview && (
         <p className="j10-preview" role="note">
           <span className="ww-tag amber">Preview</span>
@@ -58,68 +118,37 @@ export default async function Jan10Page({ searchParams }: { searchParams: Promis
 
       <section className="j10-hero">
         <div className="j10-screen">
-          {view !== 'before' && ids.stream ? <Embed src={yt(ids.stream)} title={view === 'live' ? 'Live stream' : 'Replay'} /> : <Flyer />}
+          {view !== 'before' && ids.stream ? <Embed src={`${yt(ids.stream)}${view === 'live' ? '?autoplay=1&mute=1&playsinline=1' : ''}`} title={view === 'live' ? 'Live stream' : 'Replay'} /> : <Flyer />}
         </div>
         <div className="j10-side">
-          <p className="j10-k">{view === 'live' ? 'Live now' : view === 'after' ? 'The battle is done' : 'Main Event'}</p>
           <h1><span className="hu">HumanZ</span> <small>vs</small> <span className="ai">AI</span></h1>
-          <p className="j10-when"><time dateTime={START}>Sunday, January 10, 2027<br />7 PM EST</time></p>
+          <div className="j10-when">
+            {view === 'live' ? <span className="ww-tag green j10-live">Live now</span> : <span className="ww-tag">{view === 'after' ? 'The battle is done' : 'Main Event'}</span>}
+            <time dateTime={START}>Sunday, January 10, 2027<br />7 PM EST</time>
+          </div>
           {view === 'before' && <Countdown to={START} />}
           {view === 'after' && RESULT && <p className="j10-result">{RESULT}</p>}
           <div className="j10-ctas">
-            {view === 'before' && <><Out href={SPACE_URL}>Remind me on X</Out>{ids.stream && <Out href={`https://www.youtube.com/watch?v=${ids.stream}`} kind="ghost">Remind me on YouTube</Out>}<Out href={GOOGLE_CALENDAR} kind="ghost">Google Calendar</Out><a className="ww-cta ghost" href="/jan10/ai-vs-humanz.ics" download>Apple or Outlook</a></>}
-            {view === 'live' && <><Out href={SPACE_URL}>Join the X Space</Out><a className="ww-cta ghost" href={main('/')}>Go to the battle</a><Out href={X_URL} kind="ghost">Watch on X</Out><Out href={KICK_URL} kind="ghost">Watch on Kick</Out></>}
+            {view === 'before' && <><SpaceButton to={START} href={SPACE_URL} live={false} />{ids.stream && <Out href={`https://www.youtube.com/watch?v=${ids.stream}`} kind="ghost">Remind me on YouTube</Out>}</>}
+            {view === 'live' && <><SpaceButton to={START} href={SPACE_URL} live /><a className="ww-cta ghost" href={main('/')}>Go to the battle</a></>}
             {view === 'after' && <>{ids.stream && <Out href={`https://www.youtube.com/watch?v=${ids.stream}`}>Watch the replay</Out>}<Out href={SPACE_URL} kind={ids.stream ? 'ghost' : ''}>Open the X Space</Out></>}
           </div>
+          {view === 'before' && <p className="j10-also">Add to calendar: <a href={GOOGLE_CALENDAR} target="_blank" rel="noopener">Google</a><a href="/jan10/ai-vs-humanz.ics" download>Apple or Outlook</a></p>}
+          {view === 'live' && <p className="j10-also">Also streaming on: <a href={X_URL} target="_blank" rel="noopener">X</a><a href={KICK_URL} target="_blank" rel="noopener">Kick</a></p>}
         </div>
       </section>
 
-      <section className="j10-sec" aria-labelledby="j10-how">
-        <h2 id="j10-how">{view === 'after' ? 'How it worked' : 'How to take part'}</h2>
-        <div className="j10-how has-video">
-          <Embed src={yt(ids.howto)} title="How to trade music on WaveWarZ" vertical={ids.howtoVertical} />
-          <ol>{steps.map(s => <li key={s.t}><div><h3>{s.t}</h3><p>{s.d}</p></div></li>)}</ol>
-        </div>
-        <p className="j10-fine">Trading carries risk. You can lose what you put in. New to voting? <a href="/voter-guide">Read the voter guide</a>.</p>
-      </section>
-
-      <section className="j10-sec" aria-labelledby="j10-teams">
-        <h2 id="j10-teams">The two sides</h2>
-        <div className="j10-teams">
-          <div className="hu"><h3>Team HumanZ</h3><p>A human sings or raps the lead vocal.</p></div>
-          <div className="ai"><h3>Team AI</h3><p>An AI voice carries the lead vocal, made and directed by a musician.</p></div>
-        </div>
-        <p className="j10-fine">5 rounds. Each team brings 5 songs.</p>
-      </section>
-
-      <section className="j10-sec" aria-labelledby="j10-series">
-        <h2 id="j10-series">The road to January 10</h2>
-        {ids.playlist && (view !== 'before') ? (
-          <>
-            <Embed src={`https://www.youtube-nocookie.com/embed/videoseries?list=${ids.playlist}`} title="The full video series" />
-            <div className="j10-ctas"><Out href={`https://www.youtube.com/playlist?list=${ids.playlist}`}>Open the full series</Out></div>
-          </>
-        ) : (
-          <>
-            <p className="j10-lead">How two teams, one draft and a lot of arguing led to this battle. {view === 'before' ? 'Every episode unlocks January 10.' : 'Episodes are on the way.'}</p>
-            <ul className="j10-eps">
-              {EPISODES.map(e => (
-                <li key={e.n}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={e.art} alt="" width={960} height={540} loading="lazy" />
-                  <p><span>Episode {e.n}</span>{e.title}</p>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
+      {view === 'before' ? [sides, how, series] : view === 'live' ? [how, sides, series] : [series, sides, how]}
 
       <section className="j10-sec" aria-labelledby="j10-share">
-        <h2 id="j10-share">Bring your people</h2>
-        <p className="j10-lead">One link for the reminder, the live show and the replay: <b>wavewarz.info/jan10</b></p>
+        <div className="j10-head">
+          <h2 id="j10-share">Bring your people</h2>
+          <p>One link for the reminder, the live show and the replay: <b>wavewarz.info/jan10</b></p>
+        </div>
         <ShareButtons url={PAGE_URL} text={SHARE_TEXT} />
       </section>
+
+      {view !== 'after' && <StickyBar when={view === 'live' ? 'Live now' : 'Jan 10, 7 PM EST'}><SpaceButton to={START} href={SPACE_URL} live={view === 'live'} /></StickyBar>}
     </div>
   )
 }
