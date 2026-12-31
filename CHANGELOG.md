@@ -12,6 +12,15 @@ buried here.
 
 ---
 
+## 2026-12-31
+
+**January 10 event page.** New page `/jan10` for AI vs HumanZ: the moving flyer, a
+countdown, reminder buttons, how to take part with the how-to video, the two sides and
+the road to the battle. It switches to the live stream at 7 PM EST on January 10 and to
+the replay afterward. Hidden until `JAN10_PAGE_LIVE=1` is set for Production. The radio
+bar does not show on this page. The battle is also on the calendar and featured on the
+overview page.
+
 ## 2026-11-16
 
 **Wave ID studio updated to Quan's Nov 4 version (WavID #12).** On a Wave ID card
