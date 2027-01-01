@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T10:06:22.487632+00:00",
+  "generatedAt": "2026-12-15T13:27:01.200053+00:00",
   "title": "Design System: WaveWarZ",
   "extensions": {
     "colorMeta": {
@@ -156,7 +156,7 @@
       },
       "chrome-300": {
         "role": "chrome",
-        "displayName": "Chrome 300",
+        "displayName": "Chrome 300 (platinum mid steel)",
         "canonical": "#aebccb",
         "tonalRamp": [
           "#070c11",
@@ -224,8 +224,8 @@
       },
       {
         "name": "arcade-ledge-platform",
-        "value": "0 5px 0 #8f5200",
-        "purpose": "Hard ledge under the Donate to WaveWarZ button."
+        "value": "0 5px 0 #222c38",
+        "purpose": "Hard ledge under the platinum Donate to WaveWarZ button (compact footer size: 0 3px 0); it presses 4px into it."
       },
       {
         "name": "lift",
@@ -236,6 +236,16 @@
         "name": "hairline",
         "value": "0 0 0 1px rgba(216,235,252,.12)",
         "purpose": "Structure: one-pixel edge instead of a box."
+      },
+      {
+        "name": "platinum-disc",
+        "value": "0 12px 26px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.7)",
+        "purpose": "Physical weight of a CD disc and its platinum rim; the only depth a CD gets."
+      },
+      {
+        "name": "platinum-chip",
+        "value": "0 14px 34px rgba(0,0,0,.65), 0 0 44px rgba(149,254,124,.14)",
+        "purpose": "The round timer / song-count chip. The faint green halo is the existing live-deck glow, carried over, not a new one."
       }
     ],
     "motion": [
@@ -258,6 +268,26 @@
         "name": "confetti",
         "value": "3800ms",
         "purpose": "Battle-alerts thank-you only."
+      },
+      {
+        "name": "cd-spin-playing",
+        "value": "3.2s linear infinite",
+        "purpose": "A CD disc turns only while its song plays, and slides out of the case (0.9s spring-out)."
+      },
+      {
+        "name": "cd-spin-idle",
+        "value": "orb 90s, blank disc 40s (9s while picking)",
+        "purpose": "Slow background turns: the Wave ID behind a CD and the empty-side disc."
+      },
+      {
+        "name": "equalizer-beat",
+        "value": "steady pattern at about 124 beats a minute, 24 bars",
+        "purpose": "Synthetic, because Audius audio cannot be analysed across sites; WWEq.feed takes real data. Flat and dim when off; bars hold at half height under reduced motion."
+      },
+      {
+        "name": "donate-sheen",
+        "value": "700ms spring-out sweep; coin flip 900ms linear",
+        "purpose": "Platinum Donate button on hover only; both stop under reduced motion."
       }
     ],
     "breakpoints": [
@@ -272,6 +302,28 @@
       {
         "name": "page-max",
         "value": "1320px"
+      }
+    ],
+    "textures": [
+      {
+        "name": "platinum",
+        "value": "linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%)",
+        "purpose": "The chrome sweep, called platinum when it is on music (--platinum). Never tinted."
+      },
+      {
+        "name": "platinum-grain",
+        "value": "repeating-linear-gradient(100deg,rgba(255,255,255,.11) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 4px)",
+        "purpose": "Brushed hairlines over solid platinum surfaces: case rim, disc, play button, Donate button, orb ring."
+      },
+      {
+        "name": "platinum-film",
+        "value": "conic-gradient(from 25deg, white and a trace of wave blue and action green, screen blend)",
+        "purpose": "Thin-film shimmer on a disc face. Never purple."
+      },
+      {
+        "name": "platinum-spun",
+        "value": "repeating-conic-gradient(rgba(255,255,255,.16) 0 .5deg,rgba(0,0,0,.08) .5deg 1deg,transparent 1deg 2.5deg)",
+        "purpose": "Spun-metal hairlines that radiate from the center, on the round chip's ring."
       }
     ]
   },
@@ -312,9 +364,9 @@
       "name": "Donate to WaveWarZ",
       "kind": "button",
       "refersTo": "button-donate-platform",
-      "description": "Platform amber arcade button, always in the footer.",
-      "html": "<button class=\"ds-donate\">Donate to WaveWarZ</button>",
-      "css": ".ds-donate{min-height:46px;padding:0 26px;border:0;border-radius:999px;background:linear-gradient(#ffd08a,#f2a74b 55%,#e39630);color:#2b1700;font:700 .86rem/1 'Space Grotesk',sans-serif;letter-spacing:.04em;box-shadow:0 5px 0 #8f5200;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-donate:hover{filter:brightness(1.06)}.ds-donate:active{transform:translateY(4px);box-shadow:0 1px 0 #8f5200}.ds-donate:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+      "description": "Platinum arcade button with a spinning coin mark. Always in the footer of every page; opens the donate window on a battle page and the Donate to WaveWarZ page everywhere else.",
+      "html": "<a class=\"ds-donate\" href=\"#\"><svg class=\"ds-coin\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>Donate to WaveWarZ</a>",
+      "css": ".ds-donate{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:52px;padding:0 24px;border-radius:12px;color:#06090f;text-decoration:none;cursor:pointer;font:700 .95rem 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,255,255,.55);background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) no-repeat -160% 0/240% 100%,repeating-linear-gradient(100deg,rgba(255,255,255,.12) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 4px),linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#7d8da0 40%,#dbe6ef 57%,#9aa9ba 76%,#6d7e91 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(0,0,0,.28),0 5px 0 #222c38,0 5px 0 1px rgba(0,0,0,.55),0 14px 18px -4px rgba(0,0,0,.6);transition:transform .12s cubic-bezier(.23,1,.32,1),box-shadow .12s cubic-bezier(.23,1,.32,1),background-position .7s cubic-bezier(.16,1,.3,1)}.ds-coin{width:26px;height:26px;flex:none;color:#e9f2fa;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}.ds-donate:hover{transform:translateY(-2px);background-position:160% 0,0 0,0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.28),0 7px 0 #222c38,0 7px 0 1px rgba(0,0,0,.55),0 18px 22px -4px rgba(0,0,0,.6)}.ds-donate:hover .ds-coin{animation:ds-coin .9s linear infinite}.ds-donate:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.28),0 1px 0 #222c38}.ds-donate:focus-visible{outline:2px solid #95fe7c;outline-offset:4px}@keyframes ds-coin{0%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.12)}50%{transform:scaleX(-1)}}@media (prefers-reduced-motion:reduce){.ds-donate:hover .ds-coin{animation:none}}"
     },
     {
       "name": "Nav Pill",
@@ -339,6 +391,30 @@
       "description": "The one surface that floats.",
       "html": "<div class=\"ds-panel\"><p class=\"ds-eyebrow\">Both pools</p><p class=\"ds-fig\">42.85 SOL</p></div>",
       "css": ".ds-panel{padding:24px;border-radius:18px;background:#070a10;color:#d8ebfc;border:1px solid rgba(216,235,252,.12);box-shadow:0 12px 32px rgba(0,0,0,.4)}.ds-eyebrow{margin:0 0 8px;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#909090}.ds-fig{margin:0;font:700 2rem/1 'Space Grotesk',sans-serif;color:#fff;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Platinum CD",
+      "kind": "custom",
+      "refersTo": "live-deck",
+      "description": "One CD everywhere there is a song: platinum-rimmed jewel case, a platinum disc peeking out of the outer side, Quan's Wave ID behind. One size from one variable (--cdw), so both sides of a battle always match. This sample shows side A.",
+      "html": "<div class=\"ds-cd\"><span class=\"ds-cd-disc\"><b></b></span><div class=\"ds-cd-case\"><div class=\"ds-cd-art\"><span>A</span></div></div></div>",
+      "css": ".ds-cd{--cdw:200px;position:relative;width:calc(var(--cdw)*1.5);height:var(--cdw);isolation:isolate;margin:0 auto}.ds-cd-disc{position:absolute;left:0;top:5%;width:calc(var(--cdw)*.9);aspect-ratio:1;border-radius:50%;padding:2.2%;z-index:1;background:repeating-linear-gradient(100deg,rgba(255,255,255,.11) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 4px),linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%);box-shadow:0 12px 26px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.7);transition:translate .9s cubic-bezier(.16,1,.3,1)}.ds-cd-disc b{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#070a10 0 14%,#3a4656 14.5% 17%,#0b0f16 17.5%),repeating-radial-gradient(circle,#10151d 0 2px,#0b0f16 2px 4px)}.ds-cd:hover .ds-cd-disc{translate:calc(var(--cdw)*-.12) 0}.ds-cd-case{position:absolute;right:0;top:0;width:var(--cdw);height:var(--cdw);z-index:2;padding:3px;border-radius:8px;background:repeating-linear-gradient(100deg,rgba(255,255,255,.11) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 4px),linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),0 14px 30px rgba(0,0,0,.6)}.ds-cd-art{height:100%;border-radius:6px;display:grid;place-items:center;background:linear-gradient(160deg,#274862,#0b1a28 70%,#000)}.ds-cd-art span{font:300 calc(var(--cdw)*.36) 'Outfit',sans-serif;color:rgba(255,255,255,.24)}@media (prefers-reduced-motion:reduce){.ds-cd-disc{transition:none}}"
+    },
+    {
+      "name": "Equalizer",
+      "kind": "custom",
+      "refersTo": "live-deck",
+      "description": "One row of bars moving up and down from a baseline, directly under its CD and as wide as it, in the side's color (blue shown; side B is #95fe7c). Flat and dim until the song plays; hover here to see it move.",
+      "html": "<div class=\"ds-eq\"><i style=\"--h:0.55\"></i><i style=\"--h:0.80\"></i><i style=\"--h:0.42\"></i><i style=\"--h:0.95\"></i><i style=\"--h:0.62\"></i><i style=\"--h:0.34\"></i><i style=\"--h:0.70\"></i><i style=\"--h:0.88\"></i><i style=\"--h:0.50\"></i><i style=\"--h:0.28\"></i><i style=\"--h:0.76\"></i><i style=\"--h:0.90\"></i><i style=\"--h:0.46\"></i><i style=\"--h:0.64\"></i><i style=\"--h:0.82\"></i><i style=\"--h:0.38\"></i><i style=\"--h:0.58\"></i><i style=\"--h:0.92\"></i><i style=\"--h:0.30\"></i><i style=\"--h:0.72\"></i><i style=\"--h:0.52\"></i><i style=\"--h:0.86\"></i><i style=\"--h:0.40\"></i><i style=\"--h:0.66\"></i></div>",
+      "css": ".ds-eq{display:flex;align-items:flex-end;gap:3px;height:40px;width:240px;max-width:100%}.ds-eq i{flex:1 1 0;min-width:2px;height:100%;border-radius:2px 2px 0 0;background:rgb(126,193,251);transform-origin:50% 100%;transform:scaleY(var(--h));transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-eq:hover i{animation:ds-eq .9s ease-in-out infinite alternate}.ds-eq i:nth-child(1){animation-delay:-0.00s}.ds-eq i:nth-child(2){animation-delay:-0.17s}.ds-eq i:nth-child(3){animation-delay:-0.35s}.ds-eq i:nth-child(4){animation-delay:-0.52s}.ds-eq i:nth-child(5){animation-delay:-0.69s}.ds-eq i:nth-child(6){animation-delay:-0.86s}.ds-eq i:nth-child(7){animation-delay:-0.14s}.ds-eq i:nth-child(8){animation-delay:-0.31s}.ds-eq i:nth-child(9){animation-delay:-0.48s}.ds-eq i:nth-child(10){animation-delay:-0.66s}.ds-eq i:nth-child(11){animation-delay:-0.83s}.ds-eq i:nth-child(12){animation-delay:-0.10s}.ds-eq i:nth-child(13){animation-delay:-0.28s}.ds-eq i:nth-child(14){animation-delay:-0.45s}.ds-eq i:nth-child(15){animation-delay:-0.62s}.ds-eq i:nth-child(16){animation-delay:-0.79s}.ds-eq i:nth-child(17){animation-delay:-0.07s}.ds-eq i:nth-child(18){animation-delay:-0.24s}.ds-eq i:nth-child(19){animation-delay:-0.41s}.ds-eq i:nth-child(20){animation-delay:-0.59s}.ds-eq i:nth-child(21){animation-delay:-0.76s}.ds-eq i:nth-child(22){animation-delay:-0.03s}.ds-eq i:nth-child(23){animation-delay:-0.21s}.ds-eq i:nth-child(24){animation-delay:-0.38s}@keyframes ds-eq{from{transform:scaleY(.12)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.ds-eq:hover i{animation:none;transform:scaleY(.5)}}"
+    },
+    {
+      "name": "Platinum Chip",
+      "kind": "custom",
+      "refersTo": "live-deck",
+      "description": "The round platinum ring with a dark face. The live deck's battle timer and the setup page's song count are this same chip.",
+      "html": "<div class=\"ds-chip-ring\"><span class=\"ds-chip-fig\">2</span><span class=\"ds-chip-lab\">of 2</span></div>",
+      "css": ".ds-chip-ring{--bw:9px;position:relative;width:116px;aspect-ratio:1;display:grid;place-content:center;justify-items:center;border:var(--bw) solid transparent;border-radius:50%;background:radial-gradient(closest-side,#070a10,#020202) padding-box,linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%) border-box;box-shadow:0 14px 34px rgba(0,0,0,.65),0 0 44px rgba(149,254,124,.14)}.ds-chip-ring::before{content:\"\";position:absolute;inset:calc(var(--bw)*-1);border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 .5deg,rgba(0,0,0,.08) .5deg 1deg,transparent 1deg 2.5deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--bw)),#000 calc(100% - var(--bw) + 1px));mask:radial-gradient(farthest-side,transparent calc(100% - var(--bw)),#000 calc(100% - var(--bw) + 1px))}.ds-chip-fig{font:700 2rem/1 'Space Grotesk',sans-serif;color:#fff;font-variant-numeric:tabular-nums}.ds-chip-lab{margin-top:4px;font:600 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#d8ebfc}"
     }
   ],
   "narrative": {

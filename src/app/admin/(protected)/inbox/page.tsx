@@ -68,7 +68,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
         ))}
       </nav>
 
-      {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">The inbox did not load: {error.message}</p>}
+      {error && <p className="rounded-lg border border-[#ff8a7a]/30 bg-[#ff8a7a]/10 p-4 text-sm text-[#ff8a7a]">The inbox did not load: {error.message}</p>}
       {!error && rows.length === 0 && <p className="rounded-lg border border-border p-6 text-sm text-muted-foreground">Nothing here yet.</p>}
 
       <ul className="space-y-3">

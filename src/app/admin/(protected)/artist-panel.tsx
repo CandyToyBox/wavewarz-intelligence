@@ -142,11 +142,11 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
           placeholder="Search artist or wallet…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 w-64"
+          className="bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 w-64"
         />
         <button
           onClick={openCreate}
-          className="ml-auto bg-[#95fe7c] hover:bg-[#b6ffa4] text-[#0d1321] font-bold text-xs px-4 py-2 rounded-lg transition-colors font-display tracking-wide"
+          className="ml-auto bg-[#95fe7c] hover:bg-[#b6ffa4] text-[#06090f] font-bold text-xs px-4 py-2 rounded-lg transition-colors font-display tracking-wide"
         >
           + New Artist Profile
         </button>
@@ -157,7 +157,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
 
       {/* Global message */}
       {msg && (
-        <div className={`rounded-lg px-4 py-2 mb-4 text-xs font-mono ${msg.ok ? 'bg-[#95fe7c]/10 text-[#95fe7c] border border-[#95fe7c]/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+        <div className={`rounded-lg px-4 py-2 mb-4 text-xs font-mono ${msg.ok ? 'bg-[#95fe7c]/10 text-[#95fe7c] border border-[#95fe7c]/20' : 'bg-[#ff8a7a]/10 text-[#ff8a7a] border border-[#ff8a7a]/20'}`}>
           {msg.text}
         </div>
       )}
@@ -169,7 +169,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
             {editing ? 'Edit Artist Profile' : 'Create New Artist Profile'}
           </h3>
           {editing && (
-            <div className="mb-4 p-3 bg-[#0c121c] rounded-lg">
+            <div className="mb-4 p-3 bg-[#070a10] rounded-lg">
               <p className="ww-op-k mb-1">Artist UUID</p>
               <p className="font-mono text-xs text-[#7ec1fb] select-all">{editing}</p>
             </div>
@@ -199,7 +199,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
             <button
               onClick={handleSave}
               disabled={isPending}
-              className="bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-xs px-5 py-2 rounded-lg transition-colors font-display tracking-wide"
+              className="bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#06090f] font-bold text-xs px-5 py-2 rounded-lg transition-colors font-display tracking-wide"
             >
               {isPending ? 'Saving…' : editing ? 'Save Changes' : 'Create Profile'}
             </button>
@@ -230,7 +230,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={a.profile_picture_url} alt={a.display_name} className="w-12 h-12 rounded-full object-cover border border-border" />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-[#0c121c] border border-border flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-[#070a10] border border-border flex items-center justify-center">
                     <span className="font-display font-bold text-[#95fe7c] text-xl">{a.display_name.charAt(0).toUpperCase()}</span>
                   </div>
                 )}
@@ -270,7 +270,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
                 </button>
                 <button
                   onClick={() => handleDelete(a.artist_id, a.display_name)}
-                  className="text-xs text-red-400 hover:text-red-300 px-3 py-1.5 border border-red-500/20 rounded-lg transition-colors"
+                  className="text-xs text-[#ff8a7a] hover:text-[#ff8a7a] px-3 py-1.5 border border-[#ff8a7a]/20 rounded-lg transition-colors"
                 >
                   Delete
                 </button>
@@ -278,7 +278,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
             </div>
 
             {/* Linked Wallets */}
-            <div className="px-5 py-3 border-t border-border bg-[#0c121c]/50">
+            <div className="px-5 py-3 border-t border-border bg-[#070a10]/50">
               <p className="ww-op-k mb-2">Linked Wallets</p>
               <div className="flex flex-wrap gap-2 mb-2">
                 {a.wallets.length === 0 && (
@@ -289,7 +289,7 @@ export function ArtistPanel({ artists }: { artists: ArtistProfile[] }) {
                     <span className="font-mono text-[11px] text-white">{w.wallet_address.slice(0, 8)}…{w.wallet_address.slice(-4)}</span>
                     <button
                       onClick={() => handleUnlink(w.wallet_address)}
-                      className="text-red-400 hover:text-red-300 text-[11px] ml-1"
+                      className="text-[#ff8a7a] hover:text-[#ff8a7a] text-[11px] ml-1"
                       title="Unlink wallet"
                     >
                       ×
@@ -333,7 +333,7 @@ function Field({ label, value, onChange, placeholder, mono }: {
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className={`w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 transition-colors ${mono ? 'font-mono text-xs' : ''}`}
+        className={`w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 transition-colors ${mono ? 'font-mono text-xs' : ''}`}
       />
     </div>
   )
@@ -427,7 +427,7 @@ function BattleOverrideTool({ profiles }: { profiles: ArtistProfile[] }) {
           placeholder="Paste wallet address…"
           value={wallet}
           onChange={e => setWallet(e.target.value)}
-          className="flex-1 max-w-md bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-xs font-mono text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]/50"
+          className="flex-1 max-w-md bg-[#070a10] border border-border rounded-lg px-3 py-2 text-xs font-mono text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]/50"
         />
         <button
           onClick={load}
@@ -448,7 +448,7 @@ function BattleOverrideTool({ profiles }: { profiles: ArtistProfile[] }) {
         <>
           <div className="space-y-2 mb-4 max-h-72 overflow-y-auto">
             {battles.map(b => (
-              <label key={b.battle_id} className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#0c121c] border border-border cursor-pointer hover:border-[#7ec1fb]/30">
+              <label key={b.battle_id} className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#070a10] border border-border cursor-pointer hover:border-[#7ec1fb]/30">
                 <input
                   type="checkbox"
                   checked={selected.has(b.battle_id)}
@@ -467,7 +467,7 @@ function BattleOverrideTool({ profiles }: { profiles: ArtistProfile[] }) {
                     <button
                       type="button"
                       onClick={e => { e.preventDefault(); clearOverride(b.battle_id) }}
-                      className="text-red-400 hover:text-red-300 text-[11px]"
+                      className="text-[#ff8a7a] hover:text-[#ff8a7a] text-[11px]"
                       title="Clear override"
                     >
                       ×
@@ -482,7 +482,7 @@ function BattleOverrideTool({ profiles }: { profiles: ArtistProfile[] }) {
             <select
               value={targetArtistId}
               onChange={e => setTargetArtistId(e.target.value)}
-              className="bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#95fe7c]/50"
+              className="bg-[#070a10] border border-border rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#95fe7c]/50"
             >
               <option value="">Assign selected to profile…</option>
               {profiles.map(p => (
@@ -492,7 +492,7 @@ function BattleOverrideTool({ profiles }: { profiles: ArtistProfile[] }) {
             <button
               onClick={assignSelected}
               disabled={isPending || !targetArtistId || selected.size === 0}
-              className="bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-xs px-4 py-2 rounded-lg transition-colors font-display tracking-wide"
+              className="bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#06090f] font-bold text-xs px-4 py-2 rounded-lg transition-colors font-display tracking-wide"
             >
               Assign {selected.size > 0 ? `(${selected.size})` : ''}
             </button>

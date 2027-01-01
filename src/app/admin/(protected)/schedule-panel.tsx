@@ -24,10 +24,10 @@ const PLATFORM_SHORT: Record<Platform, string> = {
 }
 
 const PLATFORM_COLOR: Record<Platform, string> = {
-  youtube:   'text-red-400 border-red-500/30',
+  youtube:   'text-[#ff8a7a] border-[#ff8a7a]/30',
   twitter:   'text-white border-white/20',
   instagram: 'text-[#76f3df] border-[#76f3df]/30',
-  tiktok:    'text-cyan-400 border-cyan-500/30',
+  tiktok:    'text-[#7ec1fb] border-[#7ec1fb]/30',
 }
 
 // ── Main Component ────────────────────────────────────────────────────────────
@@ -248,7 +248,7 @@ function ClipRow({ clip, dim }: { clip: ScheduleClip; dim: boolean }) {
           <p className="text-[11px] text-muted-foreground font-mono">Postiz <WwIcon name="ui-check" size={9} className="inline-block align-[-2px]" /></p>
         )}
         {dim && (
-          <p className="text-[11px] text-emerald-400 font-bold">POSTED</p>
+          <p className="text-[11px] text-[#95fe7c] font-bold">POSTED</p>
         )}
       </div>
     </div>

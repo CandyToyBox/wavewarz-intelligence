@@ -70,7 +70,7 @@ function EventForm({
             name="title"
             defaultValue={initial?.title ?? ''}
             required
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
             placeholder="e.g. Main Event — IKE vs Rival"
           />
         </div>
@@ -79,7 +79,7 @@ function EventForm({
           <select
             name="event_type"
             defaultValue={initial?.event_type ?? 'BATTLE'}
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
           >
             {EVENT_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
           </select>
@@ -91,7 +91,7 @@ function EventForm({
             name="event_date"
             defaultValue={initial?.event_date ?? ''}
             required
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#7ec1fb]"
           />
         </div>
         <div>
@@ -99,7 +99,7 @@ function EventForm({
           <input
             name="event_time"
             defaultValue={initial?.event_time ?? ''}
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
             placeholder="8:00 PM EST"
           />
         </div>
@@ -108,7 +108,7 @@ function EventForm({
           <input
             name="location_or_link"
             defaultValue={initial?.location_or_link ?? ''}
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
+            className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb]"
             placeholder="https://x.com/wavewarz or IRL address"
           />
         </div>
@@ -118,7 +118,7 @@ function EventForm({
             name="description"
             defaultValue={initial?.description ?? ''}
             rows={2}
-            className="w-full bg-[#0c121c] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb] resize-none"
+            className="w-full bg-[#070a10] border border-border rounded-lg px-3 py-2 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#7ec1fb] resize-none"
             placeholder="Optional event description"
           />
         </div>
@@ -169,7 +169,7 @@ function EventForm({
               )}
             </button>
           )}
-          {uploadError && <p className="text-[11px] text-red-400 mt-1">{uploadError}</p>}
+          {uploadError && <p className="text-[11px] text-[#ff8a7a] mt-1">{uploadError}</p>}
         </div>
 
         <div className="flex items-center gap-4">
@@ -197,7 +197,7 @@ function EventForm({
         <button
           type="submit"
           disabled={loading || uploading}
-          className="px-4 py-2 bg-[#95fe7c] hover:bg-[#95fe7c]/90 text-[#0d1321] font-bold text-xs rounded-lg disabled:opacity-50"
+          className="px-4 py-2 bg-[#95fe7c] hover:bg-[#95fe7c]/90 text-[#06090f] font-bold text-xs rounded-lg disabled:opacity-50"
         >
           {loading ? 'Saving…' : 'Save Event'}
         </button>
@@ -261,14 +261,14 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
         {!showAdd && (
           <button
             onClick={() => setShowAdd(true)}
-            className="px-4 py-2 bg-[#95fe7c] hover:bg-[#95fe7c]/90 text-[#0d1321] font-bold text-xs rounded-lg"
+            className="px-4 py-2 bg-[#95fe7c] hover:bg-[#95fe7c]/90 text-[#06090f] font-bold text-xs rounded-lg"
           >
             + Add Event
           </button>
         )}
       </div>
 
-      {error && <p className="text-xs text-red-400 bg-red-400/10 border border-red-400/30 rounded-lg px-3 py-2">{error}</p>}
+      {error && <p className="text-xs text-[#ff8a7a] bg-[#ff8a7a]/10 border border-[#ff8a7a]/30 rounded-lg px-3 py-2">{error}</p>}
 
       {showAdd && (
         <div className="rounded-xl border border-[#95fe7c]/30 bg-card p-5">
@@ -343,7 +343,7 @@ export function CalendarPanel({ events: initial }: { events: CalendarEvent[] }) 
                 <button
                   onClick={() => handleDelete(evt.id)}
                   disabled={isPending}
-                  className="text-[11px] px-2.5 py-1 rounded border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50"
+                  className="text-[11px] px-2.5 py-1 rounded border border-[#ff8a7a]/30 text-[#ff8a7a] hover:bg-[#ff8a7a]/10 transition-colors disabled:opacity-50"
                 >
                   Delete
                 </button>

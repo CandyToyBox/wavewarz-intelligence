@@ -44,16 +44,20 @@ export default function AdminLoginPage() {
               value={secret}
               onChange={e => setSecret(e.target.value)}
               placeholder="Enter admin secret"
-              className="w-full bg-[#0c121c] border border-border rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 transition-colors"
+              aria-label="Admin secret"
+              autoComplete="current-password"
+              aria-invalid={error || undefined}
+              aria-describedby={error ? 'admin-err' : undefined}
+              className="w-full bg-[#070a10] border border-border rounded-lg px-4 py-3 text-sm text-white placeholder:text-muted-foreground focus:outline-none focus:border-[#95fe7c]/50 transition-colors"
               autoFocus
             />
             {error && (
-              <p className="text-xs text-red-400 text-center">Invalid secret. Try again.</p>
+              <p id="admin-err" role="alert" className="text-xs text-[#ff8a7a] text-center">That secret is not right. Check it and try again.</p>
             )}
             <button
               type="submit"
               disabled={loading || !secret}
-              className="w-full bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-sm rounded-lg py-3 transition-colors font-display tracking-wide"
+              className="w-full bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#06090f] font-bold text-sm rounded-lg py-3 transition-colors font-display tracking-wide"
             >
               {loading ? 'Verifying…' : 'Enter Portal'}
             </button>

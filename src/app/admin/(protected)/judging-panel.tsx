@@ -213,7 +213,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                   )}
 
                   {errors[battle.battle_id] && (
-                    <p className="text-xs text-red-400 mb-3">{errors[battle.battle_id]}</p>
+                    <p className="text-xs text-[#ff8a7a] mb-3">{errors[battle.battle_id]}</p>
                   )}
 
                   <div className="flex items-center gap-3">
@@ -225,7 +225,7 @@ export function JudgingPanel({ battles }: { battles: Battle[] }) {
                       <button
                         onClick={() => handleSubmit(battle)}
                         disabled={isPending || !state.humanJudge || !state.xPoll}
-                        className="bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#0d1321] font-bold text-xs px-5 py-2 rounded-lg transition-colors font-display tracking-wide"
+                        className="bg-[#95fe7c] hover:bg-[#b6ffa4] disabled:opacity-40 text-[#06090f] font-bold text-xs px-5 py-2 rounded-lg transition-colors font-display tracking-wide"
                       >
                         {isPending ? 'Saving…' : isOverride ? 'Update Result' : 'Save Judging Result'}
                       </button>
@@ -281,7 +281,7 @@ function JudgeInput({ label, battleId, field, current, nameA, nameB, onChange }:
             className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold font-display border transition-colors ${
               current === side
                 ? 'bg-[#95fe7c]/20 border-[#95fe7c]/60 text-[#95fe7c]'
-                : 'bg-[#0c121c] border-border text-muted-foreground hover:text-white hover:border-border/80'
+                : 'bg-[#070a10] border-border text-muted-foreground hover:text-white hover:border-border/80'
             }`}
           >
             {side === 'a' ? nameA : nameB}

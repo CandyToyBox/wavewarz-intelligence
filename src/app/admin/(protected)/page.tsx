@@ -263,7 +263,7 @@ function RevenueCard({ label, value, usd, detail, color }: {
 
 function FeeRef({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="bg-[#0c121c] rounded-lg p-3">
+    <div className="bg-[#070a10] rounded-lg p-3">
       <p className="text-[11px] text-muted-foreground mb-1">{label}</p>
       <p className="font-mono text-white font-bold text-xs">{value}</p>
       {note && <p className="text-[11px] text-muted-foreground mt-0.5">{note}</p>}

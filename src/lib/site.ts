@@ -12,13 +12,14 @@ export const WATCH = [
   { href: 'https://www.twitch.tv/wavewarzofficial', label: 'Watch on Twitch' },
 ]
 
-// The main nav: identical on both apps. Stats is this app.
-export const MAIN_NAV = [
-  { href: main('/#tonight'), label: 'Schedule' },
+// The main nav: identical on both apps. Stats is this app. Schedule is the calendar: one page, one name. (On wavewarz.com
+// the same menu item scrolls to the "This week" strip on the homepage, which links on to this calendar.)
+export const MAIN_NAV: { href: string; label: string; stats?: boolean; external?: boolean; internal?: boolean }[] = [
+  { href: '/calendar', label: 'Schedule', internal: true },
   { href: main('/#how-it-works'), label: 'How it works' },
   { href: main('/#for-artists'), label: 'For Artists' },
   { href: main('/quick-battles'), label: 'Queue' },
-  { href: '/', label: 'Statz', stats: true },
+  { href: '/leaderboards', label: 'Statz', stats: true },
   { href: 'https://merch.wavewarz.info', label: 'Merch', external: true },
 ]
 
@@ -27,8 +28,6 @@ export const STATS_NAV: { href: string; label: string; external?: boolean }[] = 
   { href: '/', label: 'Overview' },
   { href: '/battles', label: 'Battles' },
   { href: '/leaderboards', label: 'Leaderboards' },
-  { href: '/calendar', label: 'Calendar' },
-  { href: '/voter-guide', label: 'Voter guide' },
   { href: '/wavid', label: 'WavID' },
   { href: '/benefits', label: 'Benefits' },
   { href: '/blog', label: 'Blog' },

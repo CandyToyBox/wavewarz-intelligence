@@ -3,7 +3,7 @@
 // A Quick Battle as a two-side scoreboard: song A (blue) on the left, song B (green) on the right, the decided
 // result and its three factors in the middle, then every money number in one ledger and the onchain receipts.
 // Winner logic is unchanged (decided 2-of-3 from page.tsx); this file only presents it. Styles: .bt-* in site-shell.css.
-import { CoverArt } from '@/components/cover-art'
+import { Cd } from '@/components/cd'
 import type { QuickOutcome } from '@/lib/quick-battle-outcome'
 import type { CSSProperties } from 'react'
 import { Tip } from '@/components/tip'
@@ -210,7 +210,7 @@ function Side({ side, title, art, wavid, pfp, handle, link, win, pool, earned }:
   return (
     <section className={`bt-side ${side}${win ? ' win' : ''}`} style={{ '--side': color } as CSSProperties} aria-label={`${title}${win ? ', winner' : ''}`}>
       <div className="bt-cover">
-        <CoverArt src={art} alt={`${title} cover art`} fallback={<b aria-hidden="true">{title.charAt(0).toUpperCase()}</b>} />
+        <Cd side={side} art={art} name={title} alt={`${title} cover art`} cdw="112px" orb={false} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {wavid && <img className="bt-cover-wid" src={wavid} alt={handle ? `@${handle}'s Wave ID` : 'Wave ID'} loading="lazy" />}
       </div>
