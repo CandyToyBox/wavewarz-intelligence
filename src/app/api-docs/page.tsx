@@ -128,13 +128,15 @@ export default function ApiDocsPage() {
         id="operators"
         method="GET"
         path="/api/public/operators"
-        summary="The arenas that run WaveWarZ battles, from the shared operator registry. A battle's arena is resolved from the chain's own fee wallet and launcher, never from what a caller claims. Pair an id with /api/public/battles?operator=<id> to show only that arena's battles. Battles no registered operator matches are reported as null, not guessed."
+        summary="The arenas that run WaveWarZ battles, from the shared operator registry. A battle's arena is resolved from the chain's own fee wallet and launcher, never from what a caller claims. Pair an id with /api/public/battles?operator=<id> to show only that arena's battles. Battles no registered operator matches are reported as null, not guessed. Two counts, because an arena's battles are kept in one of two places (listingMode): listedBattles counts battles in the main index (what /api/public/battles returns), partnerListedBattles counts battles kept in the separate partner list, and totalBattles is both, matching the battle count on /leaderboards/partners."
         example={`curl https://wavewarz.info/api/public/operators`}
         response={`{
   "operators": [
     { "id": "wavewarz", "name": "WaveWarZ", "home": "wavewarz.com", "registered": "2026-09-14", "status": "active",
-      "listedBattles": 1710, "battlesUrl": "https://wavewarz.info/api/public/battles?operator=wavewarz" },
-    { "id": "songchainn", "name": "$ongChainn / WaveWarZ Africa", "listedBattles": 19, "...": "..." }
+      "listingMode": "main", "listedBattles": 1710, "partnerListedBattles": 0, "totalBattles": 1710,
+      "battlesUrl": "https://wavewarz.info/api/public/battles?operator=wavewarz" },
+    { "id": "arena-demo", "name": "ZAO WaveWarZ Arena", "listingMode": "partner",
+      "listedBattles": 0, "partnerListedBattles": 2, "totalBattles": 2, "...": "..." }
   ],
   "unattributedListedBattles": 1,
   "note": "Attribution rules, in order: explicit claim, fee wallet, declared redirect plus registered launcher, otherwise unattributed."
@@ -303,7 +305,7 @@ export default function ApiDocsPage() {
         id="lb-partners"
         method="GET"
         path="/api/public/leaderboards/partners"
-        summary="Partner arenas: every registered arena other than WaveWarZ itself, ranked by battles, then SOL paid out. listingMode says where an arena's battles are kept: main (in the main index, so also in /battles and /stats), partner (read from chain into a separate list, never counted in WaveWarZ figures), off (nothing listed). paidOutSol is the settlement amount read from each battle account on chain. No volume is given for partner battles: a pool balance is not trading volume."
+        summary="Partner arenas: every registered arena other than WaveWarZ itself, ranked by battles, then SOL claimed by traders. listingMode says where an arena's battles are kept: main (in the main index, so also in /battles and /stats), partner (read from chain into a separate list, never counted in WaveWarZ figures), off (nothing listed). claimedByTradersSol is the settlement amount read from each battle account on chain: the SOL traders take back when they claim, not what artists earn (paidOutSol is the same value under its old name). volumeSol and artistFeesSol come from parsed buys and sells and are null where not every trade is recorded; partner-listed battles have none, because a pool balance is not trading volume. noTrades marks a battle with no trades (null when not known). medianBattleSol and biggestBattle count only battles with trades."
         params={[{ name: 'limit', type: 'number', desc: 'battles returned, default 100, max 500' }]}
         example={`curl "https://wavewarz.info/api/public/leaderboards/partners"`}
         response={`{
@@ -312,15 +314,22 @@ export default function ApiDocsPage() {
   "arenas": [
     { "id": "songchainn", "name": "$ongChainn / WaveWarZ Africa", "home": "songchainn.xyz",
       "registered": "2026-10-10", "listingMode": "main",
-      "battles": 19, "paidOutSol": 2.595244, "lastBattleAt": "2026-09-26T02:53:13.000Z" },
-    { "id": "arena-demo", "name": "Arena demo", "home": "not public",
+      "battles": 19, "battlesWithTrades": 18, "battlesWithNoTrades": 1,
+      "claimedByTradersSol": 2.595244, "paidOutSol": 2.595244,
+      "medianBattleSol": 0.035459,
+      "biggestBattle": { "battleId": 1790388489, "claimedByTradersSol": 1.630488368, "shareOfTotal": 0.628 },
+      "volumeSol": 3.980276, "artistFeesSol": 0.040005, "lastBattleAt": "2026-09-26T02:53:13.000Z" },
+    { "id": "arena-demo", "name": "ZAO WaveWarZ Arena", "home": "not public",
       "registered": "2026-10-16", "listingMode": "partner",
-      "battles": 2, "paidOutSol": 0.035521, "lastBattleAt": "2026-11-01T16:25:49.000Z" }
+      "battles": 2, "claimedByTradersSol": 0.035521, "paidOutSol": 0.035521,
+      "volumeSol": null, "artistFeesSol": null, "...": "..." }
   ],
   "battleCount": 21,
   "battles": [
     { "battleId": 1793550349, "operatorId": "arena-demo", "startedAt": "2026-11-01T16:25:49.000Z",
-      "paidOutSol": 0.03453199, "settled": true, "source": "partner" }
+      "claimedByTradersSol": 0.03453199, "paidOutSol": 0.03453199,
+      "volumeSol": null, "artistFeesSol": null, "noTrades": false,
+      "settled": true, "source": "partner" }
   ]
 }`}
       />
