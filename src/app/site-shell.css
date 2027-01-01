@@ -713,6 +713,7 @@ body { background: transparent !important; }
   .bt-head, .bt-sum, .bt-fighters, .bt-actions, .bt-round-head, .bt-pools, .bt-ev-body .bt-verdict.ev, .bt-strip { padding-left: 16px; padding-right: 16px; }
   .bt-board { padding: 16px 16px 4px; gap: 16px; }
   .bt-cover { width: 88px; height: 88px; }
+  .bt-cover .wwcd { --cdw: 88px !important; }   /* the CD sets its size inline; on phones it must match its box or it covers the song name */
   .bt-cover-wid { width: 36px; height: 36px; }
   .bt-ledger { margin: 14px 16px 0; }
   .bt-ledger table { display: none; }
