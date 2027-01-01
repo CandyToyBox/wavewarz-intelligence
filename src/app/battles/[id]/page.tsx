@@ -1,4 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
+import { chartsFactor, quickOutcome, resultPending, undecidedSettlement, wonWithoutPick } from '@/lib/quick-battle-outcome'
+import { stableArtUrl } from '@/lib/artwork'
+import { canonicalSongKey } from '@/lib/song-identity'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
 import { formatSol, calculateArtistEarnings, calculatePlatformRevenue, calculateSettlementBreakdown, getWinnerLoserPools } from '@/lib/wavewarz-math'
 import { resolveAudiusTrack } from '@/lib/audius'
@@ -104,20 +107,30 @@ export default async function BattleDetailPage({ params }: Props) {
 
   // Treat as settled if winner_decided is set OR status indicates the battle is over
   const endedStatuses = ['ended', 'completed', 'settled']
-  const isSettled = battle.winner_decided === true ||
+  // A Quick Battle won without a DJ Wavy pick is over too, though its stored status stays Active.
+  const noPickWin = isQuick && wonWithoutPick(battle)
+  const isSettled = battle.winner_decided === true || noPickWin ||
     endedStatuses.includes((battle.status ?? '').toLowerCase())
 
   // Determine winner: use winner_artist_a if set, otherwise fall back to larger pool.
   // winner_artist_a is stored as numeric 1 (A wins) or 0 (B wins).
-  const a1Won: boolean = battle.winner_decided === true
+  // A Quick Battle that tied or never got a result has no winner. Its settlement
+  // still paid out on Charts, so for those a1Won only says which side the payout
+  // treated as the winner; no winner badge is shown.
+  const outcome = isQuick ? quickOutcome(battle) : null
+  const undecided = outcome === 'tie' || outcome === 'none'
+  const paid = undecidedSettlement(battle)
+  const a1Won: boolean = undecided ? paid.paidA
+    : battle.winner_decided === true
     ? (Number(battle.winner_artist_a) === 1)
+    : outcome ? outcome === 'a'
     : p1 >= p2  // pool-based fallback for ended battles missing the flag
 
   // Winner/loser crown styling should only show when a winner is actually
   // decided — isSettled alone is also true for quick battles that ended
   // without one (see isSplitTie below), where a1Won is just a pool-based
   // display fallback, not a real result.
-  const hasRealWinner = battle.winner_decided === true
+  const hasRealWinner = noPickWin || (battle.winner_decided === true && !undecided)
   const winnerDecided = hasRealWinner
 
   // Quick battles that ended without a 2-of-3 majority among poll/charts/DJ
@@ -136,6 +149,7 @@ export default async function BattleDetailPage({ params }: Props) {
     return null
   }
   const isSplitTie = isQuick
+    && !undecided
     && !hasRealWinner
     && endedStatuses.includes((battle.status ?? '').toLowerCase())
     && (() => {
@@ -148,7 +162,10 @@ export default async function BattleDetailPage({ params }: Props) {
       return votesA < 2 && votesB < 2
     })()
 
-  const { winnerPool, loserPool } = getWinnerLoserPools(p1, p2, a1Won)
+  const { winnerPool, loserPool } = undecided
+    ? { winnerPool: Math.max(p1, p2), loserPool: paid.loserPool }
+    : getWinnerLoserPools(p1, p2, a1Won)
+  const noWinnerLabel = outcome === 'tie' ? 'TIE' : outcome === 'none' ? (resultPending({ created_at: battle.created_at, battle_duration: battle.battle_duration ?? null }) ? 'RESULT PENDING' : 'NO RESULT') : null
 
   // Display only: show stored factor codes ("A", "artist_a", "TIE") as the side's name. Never changes the result.
   const factorLabel = (raw: string | null | undefined) => {
@@ -172,6 +189,8 @@ export default async function BattleDetailPage({ params }: Props) {
 
   const settlement = loserPool > 0 ? calculateSettlementBreakdown(loserPool) : null
 
+  const battleLive = !isSettled && isBattleLive({ created_at: battle.created_at, battle_duration: battle.battle_duration ?? null })
+
   const durationSecs = battle.end_time && battle.start_time
     ? battle.end_time - battle.start_time
     : null
@@ -189,14 +208,21 @@ export default async function BattleDetailPage({ params }: Props) {
   let genre1: string | null = null
   let genre2: string | null = null
   if (isQuick) {
+    // Saved covers first (same table as the Song Charts); ask Audius only for a song not saved yet.
+    const key1 = battle.artist1_music_link ? canonicalSongKey(battle.artist1_music_link, battle.artist1_name) : null
+    const key2 = battle.artist2_music_link ? canonicalSongKey(battle.artist2_music_link, battle.artist2_name) : null
+    const supabase = await createClient()
+    const { data: saved } = await supabase.from('song_registry').select('permalink_key,artwork_url,genre')
+      .in('permalink_key', [key1, key2].filter((k): k is string => !!k))
+    const s1 = saved?.find(r => r.permalink_key === key1), s2 = saved?.find(r => r.permalink_key === key2)
     const [t1, t2] = await Promise.all([
-      battle.artist1_music_link ? resolveAudiusTrack(battle.artist1_music_link) : null,
-      battle.artist2_music_link ? resolveAudiusTrack(battle.artist2_music_link) : null,
+      !s1?.artwork_url && battle.artist1_music_link ? resolveAudiusTrack(battle.artist1_music_link) : null,
+      !s2?.artwork_url && battle.artist2_music_link ? resolveAudiusTrack(battle.artist2_music_link) : null,
     ])
-    art1 = t1?.artwork?.['480x480'] ?? null
-    art2 = t2?.artwork?.['480x480'] ?? null
-    genre1 = t1?.genre ?? null
-    genre2 = t2?.genre ?? null
+    art1 = stableArtUrl(s1?.artwork_url ?? t1?.artwork?.['480x480'])
+    art2 = stableArtUrl(s2?.artwork_url ?? t2?.artwork?.['480x480'])
+    genre1 = s1?.genre ?? t1?.genre ?? null
+    genre2 = s2?.genre ?? t2?.genre ?? null
   }
 
   const typeLabel = isQuick ? 'Quick Battle' : isCommunity ? 'Community Battle' : 'Main Event'
@@ -225,7 +251,9 @@ export default async function BattleDetailPage({ params }: Props) {
             <Badge style={{ backgroundColor: `${typeColor}20`, color: typeColor, borderColor: `${typeColor}40` }} className="border text-[11px] font-bold tracking-widest">
               {typeLabel.toUpperCase()}
             </Badge>
-            {isSplitTie ? (
+            {noWinnerLabel && !(outcome === 'none' && battleLive) ? (
+              <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/30 text-[11px] font-bold tracking-widest">{noWinnerLabel}</Badge>
+            ) : isSplitTie ? (
               <Badge className="bg-[#f2a74b]/20 text-[#f2a74b] border border-[#f2a74b]/30 text-[11px] font-bold tracking-widest">SPLIT — TIE</Badge>
             ) : isSettled ? (
               <Badge className="bg-[#95fe7c]/20 text-[#95fe7c] border border-[#95fe7c]/40 text-[11px] font-bold tracking-widest">SETTLED</Badge>
@@ -265,7 +293,7 @@ export default async function BattleDetailPage({ params }: Props) {
           finished battles offer a replay of the stored trades. The scoreboard below
           stays the only place for art, names, pools and the result. */}
       {(() => {
-        const live = !isSettled && isBattleLive({ created_at: battle.created_at, battle_duration: battle.battle_duration ?? null })
+        const live = battleLive
         const endsAt = battle.created_at && battle.battle_duration
           ? new Date(new Date(battle.created_at).getTime() + battle.battle_duration * 1000).toISOString()
           : null
@@ -302,7 +330,8 @@ export default async function BattleDetailPage({ params }: Props) {
             volume={vol1}
             isWinner={a1Won}
             isLoser={!a1Won}
-            settled={isSettled && !isSplitTie}
+            settled={isSettled && !isSplitTie && !undecided}
+            bonusNote={undecided && paid.level ? 'pools level' : undefined}
             earnings={a1Earn}
             solPrice={solPrice}
             side="left"
@@ -331,7 +360,8 @@ export default async function BattleDetailPage({ params }: Props) {
             volume={vol2}
             isWinner={!a1Won}
             isLoser={a1Won}
-            settled={isSettled && !isSplitTie}
+            settled={isSettled && !isSplitTie && !undecided}
+            bonusNote={undecided && paid.level ? 'pools level' : undefined}
             earnings={a2Earn}
             solPrice={solPrice}
             side="right"
@@ -358,7 +388,7 @@ export default async function BattleDetailPage({ params }: Props) {
       </div>
 
       {/* Quick Battle 3-Factor Result */}
-      {isQuick && isSettled && (
+      {isQuick && (isSettled || (outcome === 'none' && !battleLive)) && (
         <div className="rounded-xl border border-[#7ec1fb]/20 bg-card p-5">
           <h2 className="font-display font-bold text-white text-lg mb-4 tracking-wide">
             3-Factor Result
@@ -386,7 +416,7 @@ export default async function BattleDetailPage({ params }: Props) {
               <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-2">Charts (SOL)</p>
               {/* Charts = the side with the bigger SOL pool, which is not always the overall winner */}
               <p className="font-display font-bold text-white text-sm">
-                {p1 > p2 ? battle.artist1_name : p2 > p1 ? battle.artist2_name : 'Tie'}
+                {chartsFactor(battle) === 'a' ? battle.artist1_name : chartsFactor(battle) === 'b' ? battle.artist2_name : 'Tie'}
               </p>
               <p className="text-[11px] text-muted-foreground mt-1 font-mono">
                 {p1.toFixed(4)} vs {p2.toFixed(4)} SOL
@@ -405,7 +435,7 @@ export default async function BattleDetailPage({ params }: Props) {
                   )}
                 </>
               ) : (
-                <p className="text-[11px] text-muted-foreground italic">No DJ Wavy data</p>
+                <p className="text-[11px] text-muted-foreground italic">{noPickWin ? 'No pick, so Charts decide' : 'No DJ Wavy data'}</p>
               )}
             </div>
           </div>
@@ -416,6 +446,11 @@ export default async function BattleDetailPage({ params }: Props) {
       {settlement && (
         <div className="rounded-xl border border-border bg-card p-5">
           <h2 className="font-display font-bold text-white text-lg mb-4 tracking-wide">Settlement Breakdown</h2>
+          {undecided && (
+            <p className="text-xs text-muted-foreground mb-4">
+              {outcome === 'tie' ? 'This battle was a tie.' : 'This battle has no result.'} Payouts go by Charts alone, so {a1Won ? battle.artist1_name : battle.artist2_name}, with the bigger pool, was paid as the winning side.
+            </p>
+          )}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <SettleBox label="Winning Traders" sub="40% of loser pool" value={settlement.winningTraders} solPrice={solPrice} color="#95fe7c" />
             <SettleBox label="Losing Traders" sub="50% refund" value={settlement.losingTraders} solPrice={solPrice} color="#7ec1fb" />
@@ -575,7 +610,7 @@ export default async function BattleDetailPage({ params }: Props) {
 function SidePanel({
   name, wallet, profile, musicLink, artUrl, genre, twitterHandle,
   pool, volume, isWinner, isLoser, settled,
-  earnings, solPrice, side,
+  earnings, solPrice, side, bonusNote,
 }: {
   name: string
   wallet: string | null
@@ -592,6 +627,7 @@ function SidePanel({
   earnings: { tradingFees: number; settlementBonus: number; totalSol: number } | null
   solPrice: number | null
   side: 'left' | 'right'
+  bonusNote?: string
 }) {
   // Phones stack the two sides, so both read left-aligned; side by side from sm up.
   const align = side === 'left' ? 'items-start text-left' : 'items-start text-left sm:items-end sm:text-right'
@@ -681,7 +717,7 @@ function SidePanel({
               <span className="font-mono text-white">{formatSol(earnings.tradingFees)} SOL</span>
             </div>
             <div className="flex justify-between gap-3">
-              <span>Settlement bonus ({isWinner ? '5%' : '2%'})</span>
+              <span>Settlement bonus ({bonusNote ?? (isWinner ? '5%' : '2%')})</span>
               <span className="font-mono text-white">{formatSol(earnings.settlementBonus)} SOL</span>
             </div>
           </div>

@@ -1,6 +1,8 @@
 // Song ranking, shared by the Songs board (songs/SongChartsClient.tsx) and the leaderboards landing page.
 // Pure functions only: no 'use client', no React, so a server component can import them safely.
 
+import { addResult, emptyTally, winRateOf, type SongResult } from '@/lib/quick-battle-outcome'
+
 export type SongBattle = {
   battleId: number
   pool1: number      // this song's pool (SOL)
@@ -9,7 +11,7 @@ export type SongBattle = {
   durationSeconds: number
   createdAt: string
   uniqueTraders: number
-  won: boolean
+  result: SongResult
 }
 
 export type SongData = {
@@ -29,6 +31,8 @@ export type Category = 'trending' | 'played' | 'volume' | 'traders' | 'genre'
 export type RankedSong = SongData & {
   wins: number
   losses: number
+  ties: number       // nobody reached 2 of 3; not a win or a loss
+  noResults: number  // never finalized; not a win or a loss
   v1Wins: number   // charts-only era wins
   v2Wins: number   // Poll + Charts + DJ Wavy era wins
   totalBattles: number
@@ -75,6 +79,11 @@ export function battleTrendingScore(b: SongBattle, period: Period): number {
   return velocity * competitiveness * recency * engagement
 }
 
+/** "21W 6L 3T". Ties only show when there are some, and no-results are left off. */
+export function recordText(s: { wins: number; losses: number; ties: number }): string {
+  return `${s.wins}W ${s.losses}L${s.ties > 0 ? ` ${s.ties}T` : ''}`
+}
+
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 export function cutoffMs(period: Period): number {
@@ -93,10 +102,10 @@ export function filterBattles(battles: SongBattle[], period: Period): SongBattle
 export function aggregateSong(song: SongData, period: Period): RankedSong | null {
   const fb = filterBattles(song.battles, period)
   if (fb.length === 0) return null
-  const wins    = fb.filter(b => b.won).length
-  const losses  = fb.length - wins
-  const v1Wins  = fb.filter(b => b.won && !isV2Battle(b)).length
-  const v2Wins  = fb.filter(b => b.won && isV2Battle(b)).length
+  const tally   = emptyTally()
+  for (const b of fb) addResult(tally, b.result)
+  const v1Wins  = fb.filter(b => b.result === 'win' && !isV2Battle(b)).length
+  const v2Wins  = fb.filter(b => b.result === 'win' && isV2Battle(b)).length
   const volume  = fb.reduce((s, b) => s + b.volume1, 0)
   const traders = fb.reduce((s, b) => s + b.uniqueTraders, 0)
   const score   = fb.reduce((s, b) => s + battleTrendingScore(b, period), 0)
@@ -104,9 +113,9 @@ export function aggregateSong(song: SongData, period: Period): RankedSong | null
   const lastPlayed = fb[0]?.createdAt ?? null
   return {
     ...song,
-    wins, losses, v1Wins, v2Wins,
+    ...tally, v1Wins, v2Wins,
     totalBattles: fb.length,
-    winRate: Math.round(wins / fb.length * 100),
+    winRate: winRateOf(tally) ?? 0,
     totalVolume: volume,
     totalUniqueTraders: traders,
     trendingScore: score,

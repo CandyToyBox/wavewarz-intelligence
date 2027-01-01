@@ -9,6 +9,7 @@
 //   animation only. They are not the settled pool and not the winner.
 // - The result is the STORED result. Nothing here computes or guesses a winner.
 //   Before winner_decided is true the outcome is null.
+import { quickOutcome } from '@/lib/quick-battle-outcome'
 import { createClient } from '@/lib/supabase/server'
 import { isBattleLive } from '@/lib/battle-metrics'
 import { fetchRecentBattleTradesFromChain } from '@/lib/solana/hydrate'
@@ -61,9 +62,9 @@ export type GameBattleState = {
   endsAt: string | null
   msRemaining: number
   sides: Record<Side, { name: string; wallet: string | null; musicLink: string | null; settledPoolSol: number }>
-  // Stored result only. null until WaveWarz has decided the battle.
+  // Stored result only. null until WaveWarz has decided the battle. winner is 'tie' when a Quick Battle tied.
   outcome: null | {
-    winner: Side
+    winner: Side | 'tie'
     factors: { poll: Side | 'tie' | null; djWavy: Side | 'tie' | null } | null
   }
   links: { page: string; trade: string; events: string }
@@ -131,7 +132,7 @@ export async function getGameBattleState(battleId: number, origin = 'https://wav
     },
     outcome: b.winner_decided === true
       ? {
-          winner: Number(b.winner_artist_a) === 1 ? 'A' : 'B',
+          winner: quick && quickOutcome(b) === 'tie' ? 'tie' : Number(b.winner_artist_a) === 1 ? 'A' : 'B',
           factors: quick ? { poll: factorSide(b.poll_winner, nameA, nameB), djWavy: factorSide(b.dj_wavy_winner, nameA, nameB) } : null,
         }
       : null,

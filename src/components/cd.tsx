@@ -3,8 +3,8 @@
 // The shared WaveWarZ CD: a platinum jewel case, a platinum disc that peeks out of it, and Quan's Wave ID behind both.
 // Same markup and CSS (src/app/ww-cd.css) as the redesigned wavewarz.com (window.WWCd in ww-cd.js). Size comes from one value, cdw.
 // The equalizer (.wweq) is not used on wavewarz.info yet: this site shows no live playback. Add it where a song plays.
-import { useState } from 'react'
 import type { CSSProperties } from 'react'
+import { CoverArt } from '@/components/cover-art'
 
 export type CdProps = {
   side?: 'a' | 'b'                // a = wave blue (left), b = action green (right)
@@ -21,8 +21,6 @@ export type CdProps = {
 }
 
 export function Cd({ side = 'a', art, name = '', alt = '', size, cdw, orb = true, disc = true, orbSrc, on, className = '' }: CdProps) {
-  const [bad, setBad] = useState(false)
-  const show = !!art && !bad
   const wid = orbSrc || `/ww/wave-id/wave-id-${side === 'a' ? 'aqua' : 'green'}.jpeg`
   return (
     <div className={`wwcd ${side}${size ? ' ' + size : ''}${on ? ' on' : ''} ${className}`.trim()} style={cdw ? ({ '--cdw': cdw } as CSSProperties) : undefined} aria-hidden={alt ? undefined : true}>
@@ -35,8 +33,7 @@ export function Cd({ side = 'a', art, name = '', alt = '', size, cdw, orb = true
       {disc && (
         <span className="wwcd-disc" aria-hidden="true">
           <b>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {show && <img src={art!} alt="" loading="lazy" referrerPolicy="no-referrer" />}
+            <CoverArt src={art} alt="" fallback={null} />
           </b>
         </span>
       )}
@@ -44,8 +41,7 @@ export function Cd({ side = 'a', art, name = '', alt = '', size, cdw, orb = true
         <div className="jc-case">
           <div className="jc-spine" />
           <div className="jc-art">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {show && <img src={art!} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} />}
+            <CoverArt src={art} alt={alt} fallback={null} />
             <span className="mono" aria-hidden="true">{name ? name.trim().charAt(0).toUpperCase() : '\u266A'}</span>
           </div>
         </div>

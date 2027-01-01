@@ -8,6 +8,7 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { canonicalSongKey } from './song-identity'
+import { stableArtUrl } from './artwork'
 
 let HOSTS: string[] | null = null
 async function audiusHost(): Promise<string> {
@@ -45,7 +46,7 @@ export async function resolveSong(musicLink: string): Promise<ResolvedSong | nul
       artist_name: t.user?.name ?? null,
       artist_handle: t.user?.handle ?? null,
       genre: t.genre ?? null,
-      artwork_url: t.artwork?.['480x480'] ?? t.artwork?.['1000x1000'] ?? null,
+      artwork_url: stableArtUrl(t.artwork?.['480x480'] ?? t.artwork?.['1000x1000']),
       play_count: typeof t.play_count === 'number' ? t.play_count : null,
     }
   } catch { return null }

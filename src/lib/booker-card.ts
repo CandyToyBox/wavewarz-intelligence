@@ -1,3 +1,5 @@
+import { addResult, emptyTally, quickOutcome, sideResult, type Tally } from '@/lib/quick-battle-outcome'
+import { stableArtUrl } from '@/lib/artwork'
 import { createAdminClient } from '@/lib/supabase/server'
 import { getArtistStats, type Battle } from '@/lib/artist-stats'
 import { getArtistLeaderboard } from '@/lib/leaderboards/artists'
@@ -146,13 +148,14 @@ function buildTimeline(
   for (const b of quickBattles) {
     if (b.status === 'ACTIVE' && !b.winner_decided) continue
     const isA = allWallets.includes(b.artist1_wallet)
-    const p1 = b.artist1_pool ?? 0, p2 = b.artist2_pool ?? 0
-    const aWon = (b.winner_decided && b.winner_artist_a !== null) ? Boolean(b.winner_artist_a) : p1 >= p2
+    // A tie or a battle with no result is not a win or a loss, so it pauses a streak instead of ending it.
+    const result = sideResult(quickOutcome(b), isA ? 'a' : 'b')
+    if (result === 'tie' || result === 'none') continue
     out.push({
       date: b.created_at,
       type: 'quick',
       opponent: isA ? b.artist2_name : b.artist1_name,
-      won: isA ? aWon : !aWon,
+      won: result === 'win',
     })
   }
 
@@ -180,6 +183,7 @@ export type BookerCard = {
   mainLosses: number
   quickWins: number
   quickLosses: number
+  quickTies: number
   winRate: number | null
   volumeSol: string
   earningsSol: string
@@ -197,24 +201,22 @@ export type BookerSong = {
   artUrl: string | null
   wins: number
   losses: number
+  ties: number
   volumeSol: string
 }
 
 async function buildSongs(
   quickBattles: Battle[], allWallets: string[], supabase: ReturnType<typeof createAdminClient>,
 ): Promise<BookerSong[]> {
-  const map = new Map<string, { title: string; musicLink: string | null; wins: number; losses: number; volume: number }>()
+  const map = new Map<string, Tally & { title: string; musicLink: string | null; volume: number }>()
   for (const b of quickBattles) {
     const isA = allWallets.includes(b.artist1_wallet)
     const title = isA ? b.artist1_name : b.artist2_name
     const musicLink = isA ? (b.artist1_music_link ?? null) : (b.artist2_music_link ?? null)
-    const p1 = b.artist1_pool ?? 0, p2 = b.artist2_pool ?? 0
-    const aWon = (b.winner_decided && b.winner_artist_a !== null) ? Boolean(b.winner_artist_a) : p1 >= p2
-    const won = isA ? aWon : !aWon
     const vol = isA ? (b.total_volume_a ?? 0) : (b.total_volume_b ?? 0)
     const key = canonicalSongKey(musicLink, title)
-    const e = map.get(key) ?? { title, musicLink, wins: 0, losses: 0, volume: 0 }
-    if (won) e.wins++; else e.losses++
+    const e = map.get(key) ?? { title, musicLink, volume: 0, ...emptyTally() }
+    addResult(e, sideResult(quickOutcome(b), isA ? 'a' : 'b'))
     e.volume += vol
     map.set(key, e)
   }
@@ -222,12 +224,12 @@ async function buildSongs(
   const artByKey = new Map<string, string | null>()
   if (keys.length) {
     const { data } = await supabase.from('song_registry').select('permalink_key,artwork_url').in('permalink_key', keys)
-    for (const r of data ?? []) artByKey.set(r.permalink_key, r.artwork_url ?? null)
+    for (const r of data ?? []) artByKey.set(r.permalink_key, stableArtUrl(r.artwork_url))
   }
   return [...map.entries()]
     .map(([key, s]) => ({
       key, title: s.title, musicLink: s.musicLink, artUrl: artByKey.get(key) ?? null,
-      wins: s.wins, losses: s.losses, volumeSol: formatSol(s.volume),
+      wins: s.wins, losses: s.losses, ties: s.ties, volumeSol: formatSol(s.volume),
     }))
     .sort((a, b) => b.wins - a.wins || parseFloat(b.volumeSol) - parseFloat(a.volumeSol))
 }
@@ -264,7 +266,7 @@ export async function getBookerCard(artistId: string): Promise<BookerCard | null
     return {
       ...base,
       songs: [],
-      rank: null, wins: 0, losses: 0, mainWins: 0, mainLosses: 0, quickWins: 0, quickLosses: 0,
+      rank: null, wins: 0, losses: 0, mainWins: 0, mainLosses: 0, quickWins: 0, quickLosses: 0, quickTies: 0,
       winRate: null, volumeSol: '0', earningsSol: '0', streak: null, recentForm: [],
       topRival: null, bestNextOpponent: null, hasStats: false,
     }
@@ -319,6 +321,7 @@ export async function getBookerCard(artistId: string): Promise<BookerCard | null
     mainLosses: stats.mainLosses,
     quickWins: stats.quickWins,
     quickLosses: stats.quickLosses,
+    quickTies: stats.quickTies,
     winRate: completed > 0 ? Math.round((stats.wins / completed) * 100) : null,
     volumeSol: formatSol(stats.totalVolumeSol),
     earningsSol: formatSol(stats.totalEarningsSol),

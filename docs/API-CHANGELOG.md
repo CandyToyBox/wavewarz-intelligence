@@ -18,6 +18,47 @@ move · how to verify it yourself.
 
 ---
 
+## 2026-12-31 — Quick Battle ties are no longer counted as a win and a loss; album art links fixed
+
+**Endpoints:** `/leaderboards/songs`, `/artists/:id`, `/battles`, `/battles/:id`, `/games/battles/:id` and its events feed. **Type:** CORRECTION, plus ADDITIVE fields.
+
+**What changed.** A Quick Battle is won 2 of 3 (Poll, Charts, DJ Wavy). When no song got there, we were giving the win to the bigger pool, or to the first song when the pools were level, and a loss to the other. Now neither song gets a win or a loss:
+- **Tie:** wavewarz.com finished the battle and called it a tie. 76 battles, all since 2026-07-22.
+- **No DJ Wavy pick:** when a battle has no pick, for example because a song was removed from Audius, Charts decide it and the bigger pool gets the win. These battles keep `winnerDecided: false` and `winnerSide: null` on `/battles`, because wavewarz.com never recorded a winner, but they do count in the song and artist records.
+- **No result:** no DJ Wavy pick and level pools, or a battle still waiting for its result. One finished battle so far, 1798258264.
+
+Ties and no results still count in `battles` and in volume. New fields:
+- `/leaderboards/songs`: `ties` and `noResults`. `wins + losses + ties + noResults = battles`. `winRate` is now `wins / (wins + losses)`.
+- `/artists/:id`: `record.quickBattle.ties` and `.noResults`.
+- `/battles` and `/battles/:id`: `tie` (true or false). `winnerSide` is still null on a tie.
+- Games feed: `outcome.winner` is `"tie"` on a tie. It said `"B"` before, which was wrong.
+
+Battles before 2026-07-22 are unchanged. No stored result was edited.
+
+**Earnings.** The onchain program settles on Charts alone, so on a tie the artist behind the bigger pool still receives the 5% bonus and the other receives 2%. When the pools are level everyone is refunded and there is no bonus, so `settlementBonusSol` on `/artists/:id` drops slightly for artists with a level-pool tie.
+
+**Album art.** `albumArtUrl` and `artUrl` pointed at single Audius servers, and 186 of 1,113 (17%) were down. They now use a server that has every cover. On `/leaderboards/songs`, songs past the first 1,000 saved were also missing `artUrl`, `genre` and `artistName`; they are filled in now.
+
+**How much your numbers move:** 80 of the top 500 songs by volume change record. Example: Fuck yo feelingZ goes from 23-7 to 21-6 with 3 ties.
+
+**Verify:** `curl "https://wavewarz.info/api/public/battles/1796269125"` returns `tie: true` and `winnerSide: null`.
+
+## 2026-12-21 — Partner arenas: "claimed by traders", volume, artist fees, median and biggest battle; operators get a partner count
+
+**Endpoints:** `/leaderboards/partners`, `/operators`. **Type:** ADDITIVE. No field was removed or renamed.
+
+**What changed.**
+- `/leaderboards/partners`: the settlement amount is now also returned as `claimedByTradersSol`, on each arena and each battle. It is the SOL traders take back when they claim after a battle settles, not what artists earn. `paidOutSol` stays, with the same value, so nothing you read breaks. Use `claimedByTradersSol` from now on.
+- Each battle adds `volumeSol` (buys plus sells from the parsed trades), `artistFeesSol` (the artists' share of trade fees on that volume, the same rate the battle pages use) and `noTrades` (`true` for a battle with no trades, `null` when not known). Volume and fees are `null` where not every trade is recorded, and for every partner-listed battle: only their pool balances are read from chain, and a pool balance is not trading volume.
+- Each arena adds `battlesWithTrades`, `battlesWithNoTrades`, `medianBattleSol` and `biggestBattle` (`battleId`, `claimedByTradersSol`, `shareOfTotal`), both over battles with trades only, plus `volumeSol` and `artistFeesSol` (`null` unless every battle's volume is known).
+- `/operators`: each operator adds `listingMode`, `partnerListedBattles` and `totalBattles`. `listedBattles` still counts only battles in the main index (what `/battles` returns), which is why the ZAO WaveWarZ Arena showed 0 there and 2 on the partners board. `totalBattles` matches the partners board.
+
+**How much your numbers move:** none. Every existing field keeps its value. For $ongChainn / WaveWarZ Africa: 19 battles, 1 with no trades, 2.595244 SOL claimed by traders, median battle 0.035459 SOL, biggest battle 1.630488 SOL (63% of the total), volume 3.980276 SOL.
+
+**Verify:** `curl "https://wavewarz.info/api/public/leaderboards/partners"` and read `arenas[].claimedByTradersSol`, `medianBattleSol`, `biggestBattle`; `curl "https://wavewarz.info/api/public/operators"` and compare `totalBattles` with the partners board.
+
+---
+
 ## 2026-12-10 — New: pending Quick Battle queue and live poll
 
 **Endpoints:** `/quick-battles/queue` and `/quick-battles/:battleId/poll` (both new). **Type:** ADDITIVE.

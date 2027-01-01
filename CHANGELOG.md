@@ -12,6 +12,25 @@ buried here.
 
 ---
 
+## 2026-12-31
+
+**Ties count as ties.** A Quick Battle where no song reached 2 of 3 no longer gives one
+song a win and the other a loss. Battle cards, battle pages, share cards, song charts and
+artist pages say "Tie". When DJ Wavy has no pick, the bigger pool wins. Win rate only
+counts battles that had a winner, and ties do not end a streak. Battles before July 22,
+2026 are unchanged.
+
+**Album art loads again.** 17% of saved covers pointed at Audius servers that are down.
+Every cover now comes from a server that has all of them, with a second one to fall back
+on, and the song charts no longer lose covers past the first 1,000 songs.
+
+**January 10 event page.** New page `/jan10` for AI vs HumanZ: the moving flyer, a
+countdown, reminder buttons, how to take part with the how-to video, the two sides and
+the road to the battle. It switches to the live stream at 7 PM EST on January 10 and to
+the replay afterward. Hidden until `JAN10_PAGE_LIVE=1` is set for Production. The radio
+bar does not show on this page. The battle is also on the calendar and featured on the
+overview page.
+
 2026-12-17 · Menu, readability and admin · Schedule in the menu opens `/calendar` (the separate Calendar chip is gone), the Voter guide chip is gone from the Statz bar (the page stays at `/voter-guide` and is linked from Guides), and the Statz bar now stays pinned under the menu while you scroll. Text on every page now sits on a soft shade in the background strands so a moving line never runs through words. The home page schedule and upcoming events sections end in a View the full calendar button. Admin colors and the login field follow the design system. PR #53.
 
 2026-12-15 · Pages and shared look · `/tutorials` (Guides), `/onboarding` (Getting started), `/arena` (Build your own arena) and `/share-module` (the share card) now exist on this site; the redesigned wavewarz.com links to them. Song covers on the Battles feed, the artist page, claim cards and rank lists are the shared platinum CD (jewel case, platinum disc, Wave ID behind it), the same as wavewarz.com. The footer has the platinum Donate to WaveWarZ button on every page. The Statz link goes to Leaderboards, as on wavewarz.com. · branch `candy/info-unify-2026-12-15`

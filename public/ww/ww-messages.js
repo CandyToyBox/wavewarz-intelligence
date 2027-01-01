@@ -86,7 +86,7 @@
     ['audius-connected', 'audius', 'ok', 'profile connected successfully', 'Audius profile connected successfully.', 'Audius connected', 'Your profile is linked to your wallet.'],
     ['audius-tracks-load', 'audius', 'error', 'failed to load audius tracks|unexpected error fetching audius', 'Failed to load Audius tracks.', 'Your songs did not load', 'Check your connection and try again.'],
     ['audius-remove', 'audius', 'error', 'failed to remove track|unexpected error removing', 'Failed to remove track.', 'That song was not removed', 'Try again in a moment.'],
-    ['audius-play', 'audius', 'warn', 'could not play here', 'This song could not play here. Try it on Audius.', 'That song could not play here', 'Open it on Audius to listen.'],
+    ['audius-play', 'audius', 'warn', 'could not play here', 'This song could not play here. Try it on Audius.', 'That song could not play here', 'Try another song.'],
 
     /* ---- Create a Community Battle (form fields) ---- */
     ['cc-duration-range', 'cc', 'error', 'duration must be between', 'Battle duration must be between 5 minutes and 24 hours', 'Battles run 5 minutes to 24 hours', 'Pick a length in that range using the minutes, hours or days boxes.'],

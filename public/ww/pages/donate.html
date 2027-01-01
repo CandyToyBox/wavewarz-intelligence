@@ -8,11 +8,11 @@ body{margin:0;color:#daecfd;font:400 17px/1.6 'Outfit',sans-serif}
 .k{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#95fe7c}
 h1{font:700 clamp(40px,5.6vw,72px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:12px 0 16px;color:#fff}
 .lead{font-size:clamp(17px,1.5vw,20px);color:#b4c3d4;margin:0 0 28px;max-width:46ch}
-.box{border:9px solid transparent;border-radius:22px;background:linear-gradient(#05080d,#05080d) padding-box,linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%) border-box;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -20px #000}
+.box{border:9px solid transparent;border-radius:22px;background:linear-gradient(#05080d,#05080d) padding-box,var(--platinum-grain, repeating-linear-gradient(100deg, rgba(255,255,255,.11) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px)) border-box,linear-gradient(145deg,#f6fbff 0%,#aebccb 17%,#5a6b7e 40%,#dbe6ef 57%,#6d7e91 76%,#2c3746 100%) border-box;padding:clamp(18px,2.6vw,30px);box-shadow:0 30px 60px -20px #000}
 .amt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
 .amt button{min-height:52px;border-radius:12px;border:1px solid rgba(218,236,253,.22);background:#080b11;color:#fff;font:600 1rem 'JetBrains Mono',monospace;cursor:pointer;transition:border-color .16s,background .16s,color .16s}
 .amt button:hover{border-color:rgba(218,236,253,.5)}
-.amt button[aria-pressed="true"]{background:linear-gradient(145deg,#f6fbff,#aebccb 45%,#8c9cae);color:#06090f;border-color:#dbe6ef}
+.amt button[aria-pressed="true"]{background:var(--platinum-grain, repeating-linear-gradient(100deg, rgba(255,255,255,.11) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px)),linear-gradient(145deg,#f6fbff,#aebccb 45%,#8c9cae);color:#06090f;border-color:#dbe6ef}
 .inp{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid rgba(218,236,253,.22);background:#080b11}
 .inp:focus-within{border-color:#95fe7c}
 .inp input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:500 1rem 'JetBrains Mono',monospace}
@@ -40,7 +40,7 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.dn{grid-template-columns:1fr}.stage{order:-1;min-height:240px}.stage .wwcd{--cdw:min(56vw,230px)}}
 @media (prefers-reduced-motion:reduce){.go,.amt button{transition:none}}
 </style>
-<link rel="stylesheet" href="/ww/ww-base.css?v=11"><link rel="stylesheet" href="/ww/ww-v2.css?v=6"><link rel="stylesheet" href="/ww/ww-cd.css?v=4"><script src="/ww/ww-v2.js?v=5" defer></script><script src="/ww/ww-celebrate.js?v=2" defer></script><script src="/ww/ww-cd.js?v=2"></script>
+<link rel="stylesheet" href="/ww/ww-base.css?v=12"><link rel="stylesheet" href="/ww/ww-v2.css?v=6"><link rel="stylesheet" href="/ww/ww-cd.css?v=4"><script src="/ww/ww-v2.js?v=5" defer></script><script src="/ww/ww-celebrate.js?v=2" defer></script><script src="/ww/ww-cd.js?v=2"></script>
 <!-- ww-social-head:start -->
   <!-- Social kit: wave mark favicons (transparent), share image, Open Graph and X tags. Go live: set og:image / twitter:image to https://www.wavewarz.com/og-image.jpg -->
   <link rel="icon" href="/favicon.ico" sizes="48x48" />

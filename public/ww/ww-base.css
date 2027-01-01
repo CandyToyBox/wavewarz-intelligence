@@ -116,15 +116,15 @@ a.qp-all, .tw-key a { padding-block: 6px; margin-block: -6px; }
 .cp-foot .cp-so, body.ww-flow footer.ww-foot nav a { box-sizing: content-box; }
 @media (prefers-reduced-motion: reduce) { .ft-donate { transition: none; } .ft-donate:hover .coin { animation: none; } }
 
-/* ===== Sign-up forms: chrome checkbox, thank-you screen ===== */
+/* ===== Sign-up forms: platinum checkbox, thank-you screen ===== */
 #wwForm .wf-ck input { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 6px; border: 2px solid #f2a74b; cursor: pointer; display: grid; place-items: center; flex: none;
   background: linear-gradient(145deg, #7d8b9b 0%, #4b5a6b 40%, #2c3746 100%); box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.5); transition: background .15s ease, box-shadow .15s ease; }
-#wwForm .wf-ck input:checked { background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,.8), 0 0 0 3px rgba(242,167,75,.22), 0 2px 6px rgba(0,0,0,.5); }
+#wwForm .wf-ck input:checked { background: var(--platinum-grain, repeating-linear-gradient(100deg, rgba(255,255,255,.11) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px)), linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #5a6b7e 40%, #dbe6ef 57%, #6d7e91 76%, #2c3746 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,.8), 0 0 0 3px rgba(242,167,75,.22), 0 2px 6px rgba(0,0,0,.5); }
 #wwForm .wf-ck input:checked::after { content: ""; width: 11px; height: 6px; border-left: 3px solid #0d1321; border-bottom: 3px solid #0d1321; transform: translateY(-1px) rotate(-45deg); }
 #wwForm .wf-ck input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 #wwForm .wf-ck.bad input { border-color: #ffb4a8; }
 #wwForm .wf-done .btn-secondary { min-height: 46px; padding: 0 26px; border-radius: 999px; border: 2px solid #f2a74b; color: #0d1321; font-weight: 700;
-  background: linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #8497ab 40%, #dbe6ef 57%, #9aabbd 76%, #5a6b7e 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,.85), 0 8px 18px rgba(0,0,0,.5); }
+  background: var(--platinum-grain, repeating-linear-gradient(100deg, rgba(255,255,255,.11) 0 1px, rgba(0,0,0,.06) 1px 2px, transparent 2px 4px)), linear-gradient(145deg, #f6fbff 0%, #aebccb 17%, #8497ab 40%, #dbe6ef 57%, #9aabbd 76%, #5a6b7e 100%); box-shadow: inset 0 1px 2px rgba(255,255,255,.85), 0 8px 18px rgba(0,0,0,.5); }
 @media (hover: hover) and (pointer: fine) { #wwForm .wf-done .btn-secondary:hover { border-color: #ffd9a0; box-shadow: inset 0 1px 2px rgba(255,255,255,.9), 0 0 0 3px rgba(242,167,75,.25), 0 8px 18px rgba(0,0,0,.5); color: #0d1321; } }
 #wwForm .wf-done .btn-secondary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 #wwForm .wf-wavy { display: block; width: 140px; height: 140px; margin: 0 auto 4px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #aebccb, 0 0 0 5px rgba(242,167,75,.7), 0 14px 30px rgba(0,0,0,.55); animation: wfWavy .7s cubic-bezier(.34,1.56,.64,1) both; }
@@ -134,3 +134,13 @@ a.qp-all, .tw-key a { padding-block: 6px; margin-block: -6px; }
 #wwForm .wf-more { margin: 0 auto 20px; padding: 14px 18px; max-width: 46ch; border-radius: 14px; border: 1px solid rgba(242,167,75,.6); background: rgba(242,167,75,.07); color: #daecfd; font: 400 .95rem/1.6 'Outfit', sans-serif; text-align: center; }
 #wwForm .wf-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 @media (prefers-reduced-motion: reduce) { #wwForm .wf-wavy { animation: none; } }
+
+/* ---- covers: the WaveWarZ logo is under every cover, so it shows when artwork is missing, broken or still loading (Candy, 2027-01-01).
+   The logo is used as it is: no grooves or film over it (ww-shell.js marks a disc with data-cover once its cover has loaded). ---- */
+.qp-pair .v i b, .hl-art b, .hl-art.pair i b, .wa-d b, .wwcd-disc b { background: url("wavewarz-logo.svg") 50% 50% / 84% auto no-repeat, radial-gradient(circle at 35% 30%, #1b2c42, #0d1321 70%) !important; }
+.qp-pair .v i b, .wwcd-disc b { background-position: 50% 21%, 0 0 !important; background-size: 60% auto, auto !important; }   /* discs with a hub: the logo sits above it */
+.qp-pair .v i b:empty::before, .hl-art b:empty::before, .hl-art.pair i b:empty::before { content: none !important; }
+.qp-pair .v i b:not([data-cover])::after, .wwcd-disc b:not([data-cover])::after, .wwcd-disc b:not([data-cover])::before { display: none; }
+.jc-art .mono { width: 78%; aspect-ratio: 1260 / 552; font-size: 0 !important; background: url("wavewarz-logo.svg") 50% 50% / contain no-repeat; }
+.song .cover, .cs .cover { background: url("wavewarz-logo.svg") 50% 50% / 86% auto no-repeat, radial-gradient(circle at 35% 30%, #1b2c42, #0d1321 70%) !important; }
+.song .cover > svg:first-child, .cs .cover > svg:first-child { display: none; }

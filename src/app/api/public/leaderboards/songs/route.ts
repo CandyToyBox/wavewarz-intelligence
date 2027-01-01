@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getSongLeaderboard } from '@/lib/leaderboards/songs'
+import { addResult, emptyTally, winRateOf } from '@/lib/quick-battle-outcome'
 
 /**
  * Public song leaderboard API — same source of truth as
@@ -39,8 +40,9 @@ export async function GET(request: Request) {
     const { songs } = await getSongLeaderboard()
 
     const aggregated = songs.map(s => {
-      const wins = s.battles.filter(b => b.won).length
-      const losses = s.battles.length - wins
+      // wins + losses + ties + noResults = battles. Win rate is over wins + losses.
+      const tally = emptyTally()
+      for (const b of s.battles) addResult(tally, b.result)
       const totalVolume = s.battles.reduce((sum, b) => sum + b.volume1, 0)
       const totalUniqueTraders = s.battles.reduce((sum, b) => sum + b.uniqueTraders, 0)
       const lastPlayed = s.battles.reduce<string | null>(
@@ -53,9 +55,11 @@ export async function GET(request: Request) {
         genre: s.genre,
         artUrl: s.artUrl,
         battles: s.battles.length,
-        wins,
-        losses,
-        winRate: s.battles.length > 0 ? Math.round(wins / s.battles.length * 100) : 0,
+        wins: tally.wins,
+        losses: tally.losses,
+        ties: tally.ties,
+        noResults: tally.noResults,
+        winRate: winRateOf(tally) ?? 0,
         totalVolumeSol: Math.round(totalVolume * 10000) / 10000,
         totalUniqueTraders,
         lastPlayed,

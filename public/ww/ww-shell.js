@@ -36,7 +36,45 @@
     return path + (s ? '?' + s : '') + hash;
   }
 
-  if (!win) return { liveRoute: liveRoute, ROUTES: ROUTES };
+  /* What a battle's result counts as. The one place for this on every page (the same rule as wavewarz.info).
+     x is a battle from /api/public/battles. lead is the side ahead in Charts ('a', 'b' or ''); left out, it is the bigger pool.
+       winner   the stored winner
+       tie      a Quick BattleZ where no song got 2 of 3: nobody won and nobody lost
+       charts   DJ Wavy never gave a pick, so Charts decide (Candy, 2026-12-31)
+       none     no pick and level Charts
+       pending  live, or still waiting for the result */
+  function result(x, lead, now) {
+    function s(v) { return v === 'artist1' ? 'a' : v === 'artist2' ? 'b' : ''; }
+    function r(kind, side) { return { kind: kind, side: side || '' }; }
+    x = x || {}; now = now || Date.now();
+    if (s(x.winnerSide)) return r('winner', s(x.winnerSide));
+    var start = Date.parse(x.startedAt || x.createdAt), end = Date.parse(x.endsAt) || start + (x.battleDurationSeconds || 480) * 1000;
+    if ((x.type || 'quick') !== 'quick' || !start || now < end) return r('pending');
+    if (lead === undefined) { var a = +(x.artist1 && x.artist1.poolSol) || 0, b = +(x.artist2 && x.artist2.poolSol) || 0; lead = a === b ? '' : a > b ? 'a' : 'b'; }
+    if (start < Date.parse('2026-07-22T00:00:00Z')) return lead ? r('winner', lead) : r('none');   /* ties were not recorded before this day */
+    if (x.tie === true || x.winnerDecided === true) return r('tie');
+    if (now < end + 30 * 60000) return r('pending');
+    var f = x.factors || {}, judge = s(f.djWavyWinner), votes = [lead, s(f.pollWinner), judge];
+    var got = function (k) { return votes.filter(function (v) { return v === k; }).length; };
+    if (got('a') > 1) return judge ? r('winner', 'a') : r('charts', 'a');
+    if (got('b') > 1) return judge ? r('winner', 'b') : r('charts', 'b');
+    return !judge && lead ? r('charts', lead) : r('none');
+  }
+
+  /* A SOL amount in everyday money, for cost lines: 0.005 at $60 -> 'about 30 cents'. Empty when the price is not known. */
+  function money(sol, price) {
+    var usd = +sol * +price; if (!(usd > 0) || !isFinite(usd)) return '';
+    var c = Math.round(usd * 100);
+    return c < 1 ? 'less than 1 cent' : c === 1 ? 'about 1 cent' : c < 100 ? 'about ' + c + ' cents' : 'about $' + (c / 100).toFixed(2);
+  }
+
+  if (!win) return { liveRoute: liveRoute, ROUTES: ROUTES, result: result, money: money };
+  win.WWResult = result;
+  win.WWMoney = money;
+
+  /* Covers: the logo sits under every cover (ww-base.css). When a cover has really loaded, its box is marked so the CD grooves go on
+     the artwork and never on the logo. 'load' does not bubble, so this listens on the way down. */
+  win.document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.naturalWidth && t.matches('.qp-pair .v i b > img, .wwcd-disc b > img')) t.parentNode.setAttribute('data-cover', ''); }, true);
 
   var doc = win.document, loc = win.location;
   var SITE = win.WW_SITE === 'info' ? 'info' : 'com';   /* the pages copied to wavewarz.info set WW_SITE = 'info' before this file */
