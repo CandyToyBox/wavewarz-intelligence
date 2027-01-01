@@ -1,5 +1,6 @@
 export const dynamic = 'force-dynamic'
 
+import { CoverArt } from '@/components/cover-art'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createAdminClient } from '@/lib/supabase/server'
@@ -111,7 +112,7 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
               value={card.recentForm.length ? card.recentForm.join(' ') : null}
             />
             <MiniField label="Main-event W/L" value={`${card.mainWins}–${card.mainLosses}`} />
-            <MiniField label="Quick-battle W/L" value={`${card.quickWins}–${card.quickLosses}`} />
+            <MiniField label="Quick-battle W/L" value={`${card.quickWins}–${card.quickLosses}${card.quickTies ? `–${card.quickTies}` : ''}`} />
           </div>
 
           {b.needs_review && (
@@ -175,18 +176,14 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
         <section>
           <h2 className="ww-op-h2 mb-1">Quick-Battle Songs</h2>
           <p className="text-xs text-muted-foreground mb-3">
-            {card.quickWins}W–{card.quickLosses}L across {card.songs.length} track{card.songs.length === 1 ? '' : 's'}. Artwork from <code className="text-[#7ec1fb]">song_registry</code> — same source as the Song Leaderboard.
+            {card.quickWins}W–{card.quickLosses}L{card.quickTies > 0 && `–${card.quickTies}T`} across {card.songs.length} track{card.songs.length === 1 ? '' : 's'}. Artwork from <code className="text-[#7ec1fb]">song_registry</code> — same source as the Song Leaderboard.
           </p>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {card.songs.map(s => (
               <div key={s.key} className="flex items-center gap-3 ww-op sm p-2.5">
                 <div className="w-11 h-11 rounded-md overflow-hidden bg-[#1a2235] border border-border shrink-0 flex items-center justify-center">
-                  {s.artUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.artUrl} alt={s.title} className="w-full h-full object-cover" />
-                  ) : (
-                    <span className="font-display font-bold text-[#7ec1fb]">{s.title.charAt(0).toUpperCase()}</span>
-                  )}
+                  <CoverArt src={s.artUrl} alt={s.title} className="w-full h-full object-cover"
+                    fallback={<span className="font-display font-bold text-[#7ec1fb]">{s.title.charAt(0).toUpperCase()}</span>} />
                 </div>
                 <div className="min-w-0">
                   {s.musicLink ? (
@@ -194,7 +191,7 @@ export default async function HubArtistPage({ params }: { params: Promise<{ id: 
                   ) : (
                     <span className="text-sm font-display font-bold text-white block truncate">{s.title}</span>
                   )}
-                  <span className="text-[11px] text-muted-foreground">{s.wins}W–{s.losses}L · {s.volumeSol} SOL</span>
+                  <span className="text-[11px] text-muted-foreground">{s.wins}W–{s.losses}L{s.ties > 0 && `–${s.ties}T`} · {s.volumeSol} SOL</span>
                 </div>
               </div>
             ))}

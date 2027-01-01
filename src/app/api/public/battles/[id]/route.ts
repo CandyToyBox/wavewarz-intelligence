@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server'
+import { stableArtUrl } from '@/lib/artwork'
+import { quickOutcome } from '@/lib/quick-battle-outcome'
 import { createClient } from '@/lib/supabase/server'
 import { isBattleLive } from '@/lib/battle-metrics'
 import { calculateArtistEarnings, getWinnerLoserPools } from '@/lib/wavewarz-math'
@@ -115,7 +117,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     ])
 
     const artByKey = new Map(
-      (registryRes.data ?? []).map((r: { permalink_key: string; artwork_url: string | null }) => [r.permalink_key, r.artwork_url])
+      (registryRes.data ?? []).map((r: { permalink_key: string; artwork_url: string | null }) => [r.permalink_key, stableArtUrl(r.artwork_url)])
     )
 
     const thisBattleId = b.battle_id
@@ -133,6 +135,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       live,
       winnerDecided: !!b.winner_decided,
       winnerSide: aWon === null ? null : (aWon ? 'artist1' : 'artist2'),
+      // Quick Battle that ended with nobody at 2 of 3. winnerSide is null for these.
+      tie: type === 'quick' && quickOutcome(b) === 'tie',
       factors,
       artist1: {
         name: b.artist1_name?.trim() || null,

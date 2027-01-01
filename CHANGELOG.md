@@ -14,6 +14,16 @@ buried here.
 
 ## 2026-12-31
 
+**Ties count as ties.** A Quick Battle where no song reached 2 of 3 no longer gives one
+song a win and the other a loss. Battle cards, battle pages, share cards, song charts and
+artist pages say "Tie", or "No result" when the battle was never finalized. Win rate only
+counts battles that had a winner, and ties do not end a streak. Battles before July 22,
+2026 are unchanged.
+
+**Album art loads again.** 17% of saved covers pointed at Audius servers that are down.
+Every cover now comes from a server that has all of them, with a second one to fall back
+on, and the song charts no longer lose covers past the first 1,000 songs.
+
 **January 10 event page.** New page `/jan10` for AI vs HumanZ: the moving flyer, a
 countdown, reminder buttons, how to take part with the how-to video, the two sides and
 the road to the battle. It switches to the live stream at 7 PM EST on January 10 and to

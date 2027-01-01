@@ -1,4 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
+import { chartsFactor, quickOutcome, resultPending, undecidedSettlement } from '@/lib/quick-battle-outcome'
+import { stableArtUrl } from '@/lib/artwork'
 import { fetchAll } from '@/lib/supabase/fetch-all'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
 import { formatSol, calculateArtistEarnings, calculatePlatformRevenue } from '@/lib/wavewarz-math'
@@ -74,6 +76,8 @@ type RawBattle = {
   dj_wavy_winner: string | null
   winner_artist_a: number | null
   winner_decided: boolean
+  battle_duration: number | null
+  quick_battles_chart_winner: string | null
 }
 
 type FeedItem =
@@ -135,7 +139,7 @@ async function getBattles(): Promise<RawBattle[]> {
       'is_quick_battle','is_community_battle','is_main_battle',
       'event_subtype','status',
       'poll_winner','poll_votes_a','poll_votes_b','dj_wavy_winner',
-      'winner_artist_a','winner_decided',
+      'winner_artist_a','winner_decided','battle_duration','quick_battles_chart_winner',
     ].join(','))
     .eq('is_test_battle', false)
     .order('created_at', { ascending: false })
@@ -337,16 +341,23 @@ function buildQuickItem(b: RawBattle, solPrice: number, song1ArtUrl: string | nu
   // winner_decided/winner_artist_a fields Main Events use, synced from the
   // quick_battles_* factor columns by the webhook. Pool comparison is only a
   // fallback for battles that haven't been judged yet.
-  const chartsWinnerIsA = p1 >= p2
-  const winnerIsA = b.winner_decided && b.winner_artist_a !== null
-    ? Number(b.winner_artist_a) >= 1
-    : chartsWinnerIsA
-  const loserPool = winnerIsA ? p2 : p1
+  const charts = chartsFactor(b)
+  const chartsWinnerIsA = charts === null ? null : charts === 'a'
+  // Ties and battles that never got a result have no winner. The settlement
+  // still paid out on Charts, so their earnings follow the bigger pool.
+  const outcome = quickOutcome(b)
+  const undecided = outcome === 'tie' || outcome === 'none'
+  const paid = undecidedSettlement(b)
+  const paidA = undecided ? paid.paidA : outcome === 'a'
+  const loserPool = undecided ? paid.loserPool : paidA ? p2 : p1
+  const settleLabel = (won: boolean) => undecided
+    ? (paid.level ? 'pools level, no bonus' : won ? '5%, led Charts' : '2%, behind on Charts')
+    : won ? '5% winner bonus' : '2% consolation'
   const totalUsd = totalVol * solPrice
   const streams = totalUsd / SPOTIFY_RATE
 
-  const s1Earn = calculateArtistEarnings(v1, loserPool, winnerIsA)
-  const s2Earn = calculateArtistEarnings(v2, loserPool, !winnerIsA)
+  const s1Earn = calculateArtistEarnings(v1, loserPool, paidA)
+  const s2Earn = calculateArtistEarnings(v2, loserPool, !paidA)
   const platEarn = calculatePlatformRevenue(totalVol, loserPool)
 
   const pollWinnerIsA = parseQuickFactor(b.poll_winner, b.artist1_name)
@@ -358,11 +369,13 @@ function buildQuickItem(b: RawBattle, solPrice: number, song1ArtUrl: string | nu
 
   const data: QuickBattleCardData = {
     battle_id: b.battle_id,
+    outcome,
+    pending: outcome === 'none' && resultPending(b),
     chartsA: chartsWinnerIsA,
     pollA: pollWinnerIsA,
     djA: djWavyWinnerIsA,
-    scoreFor: factors.filter(x => x === winnerIsA).length,
-    scoreAgainst: factors.filter(x => x !== winnerIsA).length,
+    scoreFor: factors.filter(x => x === paidA).length,
+    scoreAgainst: factors.filter(x => x !== paidA).length,
     song1PfpUrl: pfpMap.get(b.artist1_wallet ?? '') ?? null,
     song2PfpUrl: pfpMap.get(b.artist2_wallet ?? '') ?? null,
     song1Wavid: wavidArt(roster, { audiusHandle: handle1, wallet: b.artist1_wallet }),
@@ -373,7 +386,6 @@ function buildQuickItem(b: RawBattle, solPrice: number, song1ArtUrl: string | nu
     pollIsTie: b.poll_winner !== null && pollWinnerIsA === null,
     pollVotesA: b.poll_votes_a,
     pollVotesB: b.poll_votes_b,
-    chartsWinnerTitle: chartsWinnerIsA ? b.artist1_name : b.artist2_name,
     djWavyWinnerTitle: djWavyWinnerIsA === null ? null : djWavyWinnerIsA ? b.artist1_name : b.artist2_name,
     // Songs
     song1Title: b.artist1_name,
@@ -399,9 +411,8 @@ function buildQuickItem(b: RawBattle, solPrice: number, song1ArtUrl: string | nu
     totalVolUsd: solToUsd(totalVol, solPrice),
     streamEquivalent: formatStreams(streams),
     // Winner
-    winnerTitle: winnerIsA ? b.artist1_name : b.artist2_name,
-    loserTitle:  winnerIsA ? b.artist2_name : b.artist1_name,
-    winnerIsA,
+    winnerTitle: paidA ? b.artist1_name : b.artist2_name,
+    winnerIsA: undecided ? null : paidA,
     isV2: new Date(b.created_at) >= V2_QB_LAUNCH,
     marginSol: formatSol(Math.abs(p1 - p2)),
     marginPct: marginPct(p1, p2),
@@ -413,7 +424,7 @@ function buildQuickItem(b: RawBattle, solPrice: number, song1ArtUrl: string | nu
     song1TradeFeesUsd: solToUsd(s1Earn.tradingFees, solPrice),
     song1SettleSol: formatSol(s1Earn.settlementBonus),
     song1SettleUsd: solToUsd(s1Earn.settlementBonus, solPrice),
-    song1SettleLabel: winnerIsA ? 'Winner bonus (5% of loser pool)' : 'Consolation (2% of loser pool)',
+    song1SettleLabel: settleLabel(paidA),
     // Song 2 earnings
     song2EarnSol: formatSol(s2Earn.totalSol),
     song2EarnUsd: solToUsd(s2Earn.totalSol, solPrice),
@@ -422,7 +433,7 @@ function buildQuickItem(b: RawBattle, solPrice: number, song1ArtUrl: string | nu
     song2TradeFeesUsd: solToUsd(s2Earn.tradingFees, solPrice),
     song2SettleSol: formatSol(s2Earn.settlementBonus),
     song2SettleUsd: solToUsd(s2Earn.settlementBonus, solPrice),
-    song2SettleLabel: !winnerIsA ? 'Winner bonus (5% of loser pool)' : 'Consolation (2% of loser pool)',
+    song2SettleLabel: settleLabel(!paidA),
     // Platform
     platformEarnSol: formatSol(platEarn.totalSol),
     platformEarnUsd: solToUsd(platEarn.totalSol, solPrice),
@@ -529,7 +540,7 @@ export default async function BattlesFeedPage({
       .from('song_registry')
       .select('permalink_key, artwork_url')
       .in('permalink_key', registryKeys)
-    for (const r of registry ?? []) registryArtByKey.set(r.permalink_key, r.artwork_url ?? null)
+    for (const r of registry ?? []) registryArtByKey.set(r.permalink_key, stableArtUrl(r.artwork_url))
   }
 
   await Promise.all(
@@ -550,8 +561,8 @@ export default async function BattlesFeedPage({
           needsLive1 ? resolveAudiusTrack(s.battle.artist1_music_link ?? '') : Promise.resolve(null),
           needsLive2 ? resolveAudiusTrack(s.battle.artist2_music_link ?? '') : Promise.resolve(null),
         ])
-        if (needsLive1) art1 = t1?.artwork?.['480x480'] ?? null
-        if (needsLive2) art2 = t2?.artwork?.['480x480'] ?? null
+        if (needsLive1) art1 = stableArtUrl(t1?.artwork?.['480x480'])
+        if (needsLive2) art2 = stableArtUrl(t2?.artwork?.['480x480'])
       }
 
       artworkMap.set(s.battle.battle_id, { song1ArtUrl: art1, song2ArtUrl: art2 })

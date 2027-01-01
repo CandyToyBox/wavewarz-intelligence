@@ -1,4 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
+import { addResult, emptyTally, quickOutcome, sideResult, winRateOf, type Tally } from '@/lib/quick-battle-outcome'
+import { stableArtUrl } from '@/lib/artwork'
 import { canonicalSongKey } from '@/lib/song-identity'
 import { resolveAudiusTrack } from '@/lib/audius'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
@@ -78,7 +80,7 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
         recordSub={[
           winRate === null ? 'First battle coming up' : winRate === 100 ? 'Undefeated' : `${winRate}% win rate`,
           (stats.mainWins + stats.mainLosses) > 0 ? `Main ${stats.mainWins}-${stats.mainLosses}` : null,
-          (stats.quickWins + stats.quickLosses) > 0 ? `Quick ${stats.quickWins}-${stats.quickLosses}` : null,
+          (stats.quickWins + stats.quickLosses) > 0 ? `Quick ${stats.quickWins}-${stats.quickLosses}${stats.quickTies ? `-${stats.quickTies}` : ''}` : null,
         ].filter(Boolean).join(' · ')}
         stats={[
           { k: 'Earned on WaveWarZ', v: formatSol(stats.totalEarningsSol), unit: 'SOL', sub: solToUsd(stats.totalEarningsSol, solPrice), hi: true },
@@ -201,7 +203,7 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
               Quick Battle Songs
             </h2>
             <span className="text-xs text-muted-foreground">
-              {stats.quickWins}W–{stats.quickLosses}L · {stats.quickWins + stats.quickLosses > 0 ? Math.round(stats.quickWins / (stats.quickWins + stats.quickLosses) * 100) : 0}% overall
+              {stats.quickWins}W–{stats.quickLosses}L{stats.quickTies > 0 && ` · ${stats.quickTies} ${stats.quickTies === 1 ? 'tie' : 'ties'}`}{stats.quickNoResults > 0 && ` · ${stats.quickNoResults} no result`} · {winRateOf({ wins: stats.quickWins, losses: stats.quickLosses }) ?? 0}% overall
             </span>
           </div>
           <p className="text-xs text-muted-foreground mb-4">
@@ -210,7 +212,7 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
 
           {/* Summary row */}
           <div className="grid grid-cols-3 gap-3 mb-4">
-            <StatBox label="Quick Record" value={`${stats.quickWins}W – ${stats.quickLosses}L`} sub={`${stats.quickWins + stats.quickLosses > 0 ? Math.round(stats.quickWins / (stats.quickWins + stats.quickLosses) * 100) : 0}% win rate`} />
+            <StatBox label="Quick Record" value={`${stats.quickWins}W – ${stats.quickLosses}L${stats.quickTies ? ` – ${stats.quickTies}T` : ''}`} sub={`${winRateOf({ wins: stats.quickWins, losses: stats.quickLosses }) ?? 0}% win rate`} />
             <StatBox label="Quick Volume" value={`${formatSol(stats.quickBattles.reduce((s, b) => { const isA = stats.allWallets.includes(b.artist1_wallet); return s + (isA ? (b.total_volume_a ?? 0) : (b.total_volume_b ?? 0)) }, 0))} SOL`} sub="Chart trading" />
             <StatBox label="Songs Entered" value={[...new Set(stats.quickBattles.map(b => stats.allWallets.includes(b.artist1_wallet) ? b.artist1_name : b.artist2_name))].length.toString()} sub="Unique tracks" />
           </div>
@@ -253,24 +255,17 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
   battles: Battle[]; allWallets: string[]; solPrice: number
 }) {
   // Group by song title (artist's song is the one matching their wallet side)
-  const songMap = new Map<string, { title: string; musicLink: string | null; wins: number; losses: number; volume: number }>()
+  const songMap = new Map<string, Tally & { title: string; musicLink: string | null; volume: number }>()
 
   for (const b of battles) {
     const isA = allWallets.includes(b.artist1_wallet)
     const title = isA ? b.artist1_name : b.artist2_name
     const musicLink = isA ? (b.artist1_music_link ?? null) : (b.artist2_music_link ?? null)
-    const p1 = b.artist1_pool ?? 0
-    const p2 = b.artist2_pool ?? 0
-    const artistAWon = (b.winner_decided && b.winner_artist_a !== null)
-      ? Boolean(b.winner_artist_a)
-      : p1 >= p2
-    const won = isA ? artistAWon : !artistAWon
     const vol = isA ? (b.total_volume_a ?? 0) : (b.total_volume_b ?? 0)
     // Key by track permalink, not title string — one track = one row.
     const key = canonicalSongKey(musicLink, title)
-    const existing = songMap.get(key) ?? { title, musicLink, wins: 0, losses: 0, volume: 0 }
-    existing.wins += won ? 1 : 0
-    existing.losses += won ? 0 : 1
+    const existing = songMap.get(key) ?? { title, musicLink, volume: 0, ...emptyTally() }
+    addResult(existing, sideResult(quickOutcome(b), isA ? 'a' : 'b'))
     existing.volume += vol
     songMap.set(key, existing)
   }
@@ -289,7 +284,7 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
       .from('song_registry')
       .select('permalink_key, artwork_url')
       .in('permalink_key', songKeys)
-    for (const r of registry ?? []) registryArtByKey.set(r.permalink_key, r.artwork_url ?? null)
+    for (const r of registry ?? []) registryArtByKey.set(r.permalink_key, stableArtUrl(r.artwork_url))
   }
   const artByKey = new Map<string, string | null>()
   await Promise.all(songs.map(async (s, i) => {
@@ -297,7 +292,7 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
     if (registryArtByKey.has(key)) { artByKey.set(key, registryArtByKey.get(key) ?? null); return }
     if (!s.musicLink) { artByKey.set(key, null); return }
     const track = await resolveAudiusTrack(s.musicLink)
-    artByKey.set(key, track?.artwork?.['480x480'] ?? null)
+    artByKey.set(key, stableArtUrl(track?.artwork?.['480x480']))
   }))
 
   return (
@@ -314,8 +309,8 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
         </thead>
         <tbody>
           {songs.map((s, i) => {
-            const total = s.wins + s.losses
-            const rate = total > 0 ? Math.round(s.wins / total * 100) : 0
+            const total = s.wins + s.losses + s.ties + s.noResults
+            const rate = winRateOf(s)
             const artUrl = artByKey.get(songKeys[i]) ?? null
             return (
               <tr key={i} className="border-b border-border/50 hover:bg-white/[0.02] transition-colors">
@@ -342,10 +337,12 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
                   <span className="font-display font-bold text-[#7ec1fb]">{s.wins}W</span>
                   <span className="text-muted-foreground mx-1">–</span>
                   <span className="font-display font-bold text-red-400">{s.losses}L</span>
+                  {s.ties > 0 && <><span className="text-muted-foreground mx-1">–</span><span className="font-display font-bold text-white">{s.ties}T</span></>}
+                  {s.noResults > 0 && <span className="block text-[11px] text-muted-foreground">{s.noResults} no result</span>}
                 </td>
                 <td className="px-4 py-3 text-center">
-                  <span className={`text-xs font-bold font-display ${rate >= 60 ? 'text-[#95fe7c]' : rate >= 40 ? 'text-[#7ec1fb]' : 'text-red-400'}`}>
-                    {rate}%
+                  <span className={`text-xs font-bold font-display ${rate === null ? 'text-muted-foreground' : rate >= 60 ? 'text-[#95fe7c]' : rate >= 40 ? 'text-[#7ec1fb]' : 'text-red-400'}`}>
+                    {rate === null ? '—' : `${rate}%`}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right font-mono text-xs">
