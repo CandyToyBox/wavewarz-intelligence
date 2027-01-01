@@ -6,7 +6,7 @@
  */
 import * as fs from 'fs'
 import { createClient } from '@supabase/supabase-js'
-import { quickOutcome, sideResult, emptyTally, addResult, TIES_RECORDED_SINCE, QUICK_OUTCOME_COLUMNS, type QuickOutcome, type QuickOutcomeInput } from '../src/lib/quick-battle-outcome'
+import { quickOutcome, sideResult, emptyTally, addResult, TIES_RECORDED_SINCE, QUICK_OUTCOME_COLUMNS, resultPending, type QuickOutcome, type QuickOutcomeInput } from '../src/lib/quick-battle-outcome'
 
 for (const line of fs.readFileSync('.env.local', 'utf8').split('\n')) {
   const i = line.indexOf('=')
@@ -37,6 +37,7 @@ async function main() {
       : Number(b.artist1_pool ?? 0) >= Number(b.artist2_pool ?? 0) ? 'a' : 'b'
     if (now === 'a' || now === 'b') { if (now !== before) { changedWinner++; fails.push(`${b.battle_id}: winner moved ${before} -> ${now}`) } }
     else if (Date.parse(b.created_at) < TIES_RECORDED_SINCE) fails.push(`${b.battle_id}: older battle became ${now}`)
+    if (now === 'none' && !resultPending(b) && Number(b.artist1_pool) !== Number(b.artist2_pool)) fails.push(`${b.battle_id}: finished with a bigger pool but has no winner`)
     if ((now === 'tie') !== ((b.quick_battles_overall_winner ?? '').toLowerCase() === 'tie')) fails.push(`${b.battle_id}: tie disagrees with the stored result`)
     for (const [side, link] of [['a', b.artist1_music_link], ['b', b.artist2_music_link]] as const)
       if (/audius\.co\/aporkalypse78\//i.test(link ?? '')) addResult(apork, sideResult(now, side))

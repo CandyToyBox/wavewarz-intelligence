@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { chartsFactor, quickOutcome, resultPending, undecidedSettlement } from '@/lib/quick-battle-outcome'
+import { chartsFactor, quickOutcome, resultPending, undecidedSettlement, wonWithoutPick } from '@/lib/quick-battle-outcome'
 import { stableArtUrl } from '@/lib/artwork'
 import { fetchAll } from '@/lib/supabase/fetch-all'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
@@ -371,6 +371,7 @@ function buildQuickItem(b: RawBattle, solPrice: number, song1ArtUrl: string | nu
     battle_id: b.battle_id,
     outcome,
     pending: outcome === 'none' && resultPending(b),
+    chartsDecided: wonWithoutPick(b) && djWavyWinnerIsA === null && pollWinnerIsA !== chartsWinnerIsA,
     chartsA: chartsWinnerIsA,
     pollA: pollWinnerIsA,
     djA: djWavyWinnerIsA,

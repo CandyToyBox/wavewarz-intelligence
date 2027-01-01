@@ -17,9 +17,11 @@ export type QuickBattleCardData = {
   isV2?: boolean  // true = Poll + Charts + DJ Wavy; false/absent = Charts Only
   // Factor breakdown: which side each factor went to (null = no data or a tie)
   chartsA: boolean | null
-  // 'tie' and 'none' (never finalized) have no winner; pending = the result can still arrive
+  // 'tie' and 'none' have no winner; pending = the result can still arrive
   outcome: QuickOutcome
   pending: boolean
+  // DJ Wavy had no pick and the poll did not back the Charts side, so Charts alone decided it
+  chartsDecided: boolean
   pollA: boolean | null
   djA: boolean | null
   scoreFor: number
@@ -102,7 +104,7 @@ export function QuickBattleCard({ data: d }: { data: QuickBattleCardData }) {
   const noWinner = d.winnerIsA !== null ? null
     : d.outcome === 'tie' ? { head: 'Tie', sub: 'No song reached 2 of 3' }
     : d.pending ? { head: 'Result pending', sub: 'The winner shows here once it is decided' }
-    : { head: 'No result', sub: d.djA === null ? 'DJ Wavy’s pick was never recorded' : 'This battle was never finalized' }
+    : { head: 'No result', sub: d.djA === null ? 'No DJ Wavy pick, and the pools were level' : 'This battle was never finalized' }
   const hasScore = d.isV2 && d.scoreFor + d.scoreAgainst > 0
 
   return (
@@ -111,7 +113,7 @@ export function QuickBattleCard({ data: d }: { data: QuickBattleCardData }) {
         <span className="bt-type" style={{ '--side': SIDE_B } as CSSProperties}><WwIcon name="quick-battlez" size={18} />Quick Battle</span>
         <time>{d.dateFormatted}</time>
         {d.isV2 === true && (
-          <Tip text="V2 winner system: Poll (live listener vote) + Charts (bigger SOL pool) + DJ Wavy (AI judge). 2 out of 3 wins. Launched March 10, 2026.">
+          <Tip text="V2 winner system: Poll (live listener vote) + Charts (bigger SOL pool) + DJ Wavy (AI judge). 2 out of 3 wins. If DJ Wavy has no pick, Charts decide. Launched March 10, 2026.">
             <span className="bt-sys">Poll + Charts + DJ Wavy · 2 of 3</span>
           </Tip>
         )}
@@ -131,7 +133,7 @@ export function QuickBattleCard({ data: d }: { data: QuickBattleCardData }) {
           <p className="bt-verdict">
             {noWinner ? <><b style={{ color: '#fff' }}>{noWinner.head}</b><span>{noWinner.sub}</span></> : <>
             <b style={{ color: winColor }}>{d.winnerTitle}</b>
-            <span>{hasScore ? <>wins <em>{d.scoreFor}–{d.scoreAgainst}</em></> : d.isV2 ? 'wins' : 'wins on Charts'}</span></>}
+            <span>{d.chartsDecided ? 'wins on Charts, no DJ Wavy pick' : hasScore ? <>wins <em>{d.scoreFor}–{d.scoreAgainst}</em></> : d.isV2 ? 'wins' : 'wins on Charts'}</span></>}
           </p>
           <ul className="bt-factors" aria-label="How the result was decided">
             <Factor k="Charts" icon="chart" who={charts} none="Tie" detail={Number(d.marginSol) === 0 ? 'Pools level' : `Pool led by ◎${d.marginSol} (${d.marginPct}%)`} />
@@ -139,7 +141,7 @@ export function QuickBattleCard({ data: d }: { data: QuickBattleCardData }) {
               <Factor k="Poll" icon="headphones" who={poll} none={d.pollIsTie ? 'Tie' : undefined}
                 detail={d.pollVotesA !== null && d.pollVotesB !== null ? `Votes ${d.pollVotesA}–${d.pollVotesB}` : d.pollIsTie || poll ? undefined : 'No poll data'} />
             )}
-            {d.isV2 && <Factor k="DJ Wavy" icon="dj-wavy" who={dj} detail={dj ? 'AI judge pick' : 'No pick recorded'} />}
+            {d.isV2 && <Factor k="DJ Wavy" icon="dj-wavy" who={dj} none="No pick" detail={dj ? 'AI judge pick' : 'Charts decide without it'} />}
           </ul>
         </div>
 

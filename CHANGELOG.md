@@ -16,7 +16,7 @@ buried here.
 
 **Ties count as ties.** A Quick Battle where no song reached 2 of 3 no longer gives one
 song a win and the other a loss. Battle cards, battle pages, share cards, song charts and
-artist pages say "Tie", or "No result" when the battle was never finalized. Win rate only
+artist pages say "Tie". When DJ Wavy has no pick, the bigger pool wins. Win rate only
 counts battles that had a winner, and ties do not end a streak. Battles before July 22,
 2026 are unchanged.
 

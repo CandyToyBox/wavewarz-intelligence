@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { chartsFactor, quickOutcome, resultPending, undecidedSettlement } from '@/lib/quick-battle-outcome'
+import { chartsFactor, quickOutcome, resultPending, undecidedSettlement, wonWithoutPick } from '@/lib/quick-battle-outcome'
 import { stableArtUrl } from '@/lib/artwork'
 import { canonicalSongKey } from '@/lib/song-identity'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
@@ -107,7 +107,9 @@ export default async function BattleDetailPage({ params }: Props) {
 
   // Treat as settled if winner_decided is set OR status indicates the battle is over
   const endedStatuses = ['ended', 'completed', 'settled']
-  const isSettled = battle.winner_decided === true ||
+  // A Quick Battle won without a DJ Wavy pick is over too, though its stored status stays Active.
+  const noPickWin = isQuick && wonWithoutPick(battle)
+  const isSettled = battle.winner_decided === true || noPickWin ||
     endedStatuses.includes((battle.status ?? '').toLowerCase())
 
   // Determine winner: use winner_artist_a if set, otherwise fall back to larger pool.
@@ -121,13 +123,14 @@ export default async function BattleDetailPage({ params }: Props) {
   const a1Won: boolean = undecided ? paid.paidA
     : battle.winner_decided === true
     ? (Number(battle.winner_artist_a) === 1)
+    : outcome ? outcome === 'a'
     : p1 >= p2  // pool-based fallback for ended battles missing the flag
 
   // Winner/loser crown styling should only show when a winner is actually
   // decided — isSettled alone is also true for quick battles that ended
   // without one (see isSplitTie below), where a1Won is just a pool-based
   // display fallback, not a real result.
-  const hasRealWinner = battle.winner_decided === true && !undecided
+  const hasRealWinner = noPickWin || (battle.winner_decided === true && !undecided)
   const winnerDecided = hasRealWinner
 
   // Quick battles that ended without a 2-of-3 majority among poll/charts/DJ
@@ -432,7 +435,7 @@ export default async function BattleDetailPage({ params }: Props) {
                   )}
                 </>
               ) : (
-                <p className="text-[11px] text-muted-foreground italic">No DJ Wavy data</p>
+                <p className="text-[11px] text-muted-foreground italic">{noPickWin ? 'No pick, so Charts decide' : 'No DJ Wavy data'}</p>
               )}
             </div>
           </div>

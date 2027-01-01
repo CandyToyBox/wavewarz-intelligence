@@ -4,7 +4,7 @@
 //
 // Wording rules (homepage copy, Nov 11 2026): artists get paid win or lose; no profit, ROI or "winnings"
 // language; trader results are not shared as cards at all.
-import { quickOutcome, undecidedSettlement } from '@/lib/quick-battle-outcome'
+import { quickOutcome, undecidedSettlement, wonWithoutPick } from '@/lib/quick-battle-outcome'
 import { createClient } from '@/lib/supabase/server'
 import { fetchAll } from '@/lib/supabase/fetch-all'
 import { platformMetrics, type MetricsBattle } from '@/lib/battle-metrics'
@@ -70,10 +70,13 @@ async function battleCard(id: string): Promise<ShareCard | null> {
   const vol1 = b.total_volume_a ?? 0, vol2 = b.total_volume_b ?? 0
   const totalVol = vol1 + vol2
   // A tie is finished but has no winner; its settlement paid out on Charts.
-  const tie = b.is_quick_battle === true && quickOutcome(b) === 'tie'
-  const decided = b.winner_decided === true && !tie
+  const outcome = b.is_quick_battle === true ? quickOutcome(b) : null
+  const tie = outcome === 'tie'
+  // No DJ Wavy pick: wavewarz.com leaves the battle open and Charts decide it.
+  const noPickWin = outcome !== null && wonWithoutPick(b)
+  const decided = noPickWin || (b.winner_decided === true && !tie)
   const paidOut = undecidedSettlement(b)
-  const a1Won = tie ? paidOut.paidA : decided ? Number(b.winner_artist_a) === 1 : p1 >= p2
+  const a1Won = tie ? paidOut.paidA : noPickWin ? outcome === 'a' : decided ? Number(b.winner_artist_a) === 1 : p1 >= p2
   const loserPool = tie ? paidOut.loserPool : decided ? getWinnerLoserPools(p1, p2, a1Won).loserPool : 0
   const earnA = calculateArtistEarnings(vol1, loserPool, a1Won).totalSol
   const earnB = calculateArtistEarnings(vol2, loserPool, !a1Won).totalSol

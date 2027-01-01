@@ -6,8 +6,12 @@
  *
  *   tie   wavewarz.com finished the battle and called it a tie. Stored as
  *         winner_decided = true with winner_artist_a = null.
- *   none  the battle ended but was never finalized (in practice: DJ Wavy's pick
- *         never arrived) and the factors on record have no 2 of 3.
+ *   none  there is no result: the battle is still waiting for one, or it ended
+ *         with no DJ Wavy pick and level pools.
+ *
+ * When DJ Wavy has no pick, Charts decide: the bigger pool wins. He cannot judge
+ * a song that is gone from Audius, so wavewarz.com leaves those battles open.
+ * (Rule confirmed by Candy, 2026-12-31.)
  *
  * Both still count as a battle played and keep their volume. Neither counts as
  * a win or a loss, and neither enters the win rate.
@@ -29,6 +33,7 @@ export const TIES_RECORDED_SINCE = Date.parse('2026-07-22T00:00:00Z')
 
 export type QuickOutcomeInput = {
   created_at: string
+  battle_duration: number | null
   winner_decided: boolean | null
   winner_artist_a: number | boolean | string | null
   artist1_pool: number | null
@@ -40,7 +45,7 @@ export type QuickOutcomeInput = {
 }
 
 /** Columns a query must select for quickOutcome() to be right. */
-export const QUICK_OUTCOME_COLUMNS = 'created_at,winner_decided,winner_artist_a,artist1_pool,artist2_pool,artist1_name,artist2_name,poll_winner,dj_wavy_winner'
+export const QUICK_OUTCOME_COLUMNS = 'created_at,battle_duration,winner_decided,winner_artist_a,artist1_pool,artist2_pool,artist1_name,artist2_name,poll_winner,dj_wavy_winner'
 
 /** Side with the bigger pool, or null when the pools are level. */
 export function chartsLeader(b: Pick<QuickOutcomeInput, 'artist1_pool' | 'artist2_pool'>): 'a' | 'b' | null {
@@ -78,7 +83,14 @@ export function quickOutcome(b: QuickOutcomeInput): QuickOutcome {
   const factors = [charts, factorSide(b.poll_winner, b.artist1_name, b.artist2_name), factorSide(b.dj_wavy_winner, b.artist1_name, b.artist2_name)]
   if (factors.filter(f => f === 'a').length >= 2) return 'a'
   if (factors.filter(f => f === 'b').length >= 2) return 'b'
+  if (charts && factors[2] === null && !resultPending(b)) return charts
   return 'none'
+}
+
+/** The battle is over with a winner that wavewarz.com never recorded, because DJ Wavy had no pick. */
+export function wonWithoutPick(b: QuickOutcomeInput): boolean {
+  const o = quickOutcome(b)
+  return !b.winner_decided && (o === 'a' || o === 'b') && !resultPending(b) && Date.parse(b.created_at) >= TIES_RECORDED_SINCE
 }
 
 /** True while a result can still arrive: the battle is live or ended under 30 minutes ago. */

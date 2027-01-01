@@ -24,9 +24,10 @@ move · how to verify it yourself.
 
 **What changed.** A Quick Battle is won 2 of 3 (Poll, Charts, DJ Wavy). When no song got there, we were giving the win to the bigger pool, or to the first song when the pools were level, and a loss to the other. Now neither song gets a win or a loss:
 - **Tie:** wavewarz.com finished the battle and called it a tie. 76 battles, all since 2026-07-22.
-- **No result:** the battle ended but was never finalized and the recorded factors have no 2 of 3. 19 battles since 2026-07-22. In all 19 the DJ Wavy pick is missing.
+- **No DJ Wavy pick:** when a battle has no pick, for example because a song was removed from Audius, Charts decide it and the bigger pool gets the win. These battles keep `winnerDecided: false` and `winnerSide: null` on `/battles`, because wavewarz.com never recorded a winner, but they do count in the song and artist records.
+- **No result:** no DJ Wavy pick and level pools, or a battle still waiting for its result. One finished battle so far, 1798258264.
 
-Both still count in `battles` and in volume. New fields:
+Ties and no results still count in `battles` and in volume. New fields:
 - `/leaderboards/songs`: `ties` and `noResults`. `wins + losses + ties + noResults = battles`. `winRate` is now `wins / (wins + losses)`.
 - `/artists/:id`: `record.quickBattle.ties` and `.noResults`.
 - `/battles` and `/battles/:id`: `tie` (true or false). `winnerSide` is still null on a tie.
@@ -38,7 +39,7 @@ Battles before 2026-07-22 are unchanged. No stored result was edited.
 
 **Album art.** `albumArtUrl` and `artUrl` pointed at single Audius servers, and 186 of 1,113 (17%) were down. They now use a server that has every cover. On `/leaderboards/songs`, songs past the first 1,000 saved were also missing `artUrl`, `genre` and `artistName`; they are filled in now.
 
-**How much your numbers move:** 99 of the top 500 songs by volume change record. Example: Fuck yo feelingZ goes from 23-7 to 21-6 with 3 ties.
+**How much your numbers move:** 80 of the top 500 songs by volume change record. Example: Fuck yo feelingZ goes from 23-7 to 21-6 with 3 ties.
 
 **Verify:** `curl "https://wavewarz.info/api/public/battles/1796269125"` returns `tie: true` and `winnerSide: null`.
 
