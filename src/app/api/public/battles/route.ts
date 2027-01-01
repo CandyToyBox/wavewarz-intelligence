@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server'
+import { stableArtUrl } from '@/lib/artwork'
+import { quickOutcome } from '@/lib/quick-battle-outcome'
 import { createClient } from '@/lib/supabase/server'
 import { isBattleLive } from '@/lib/battle-metrics'
 import { canonicalSongKey } from '@/lib/song-identity'
@@ -149,6 +151,8 @@ function toPublicBattle(
     live,
     winnerDecided: !!b.winner_decided,
     winnerSide,
+    // Quick Battle that ended with nobody at 2 of 3. winnerSide is null for these.
+    tie: type === 'quick' && quickOutcome(b) === 'tie',
     artist1: { ...a1, poolSol: round(b.artist1_pool ?? 0), volumeSol: round(b.total_volume_a ?? 0) },
     artist2: { ...a2, poolSol: round(b.artist2_pool ?? 0), volumeSol: round(b.total_volume_b ?? 0) },
     factors,
@@ -236,7 +240,7 @@ export async function GET(request: Request) {
     ])
 
     const artByKey: ArtUrlByKey = new Map(
-      (registryRes.data ?? []).map((r: { permalink_key: string; artwork_url: string | null }) => [r.permalink_key, r.artwork_url])
+      (registryRes.data ?? []).map((r: { permalink_key: string; artwork_url: string | null }) => [r.permalink_key, stableArtUrl(r.artwork_url)])
     )
 
     const now = Date.now()

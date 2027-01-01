@@ -1,5 +1,6 @@
 'use client'
 
+import { CoverArt } from '@/components/cover-art'
 import { useEffect, useState } from 'react'
 import { OutboundLink } from '@/components/outbound-link'
 
@@ -94,12 +95,8 @@ export function LiveArena({ data }: { data: LiveArenaData }) {
         <div className="flex flex-col gap-3 min-w-0 group">
           <div className="relative w-full max-w-[340px] aspect-square rounded-[20px] overflow-hidden border border-[#7ec1fb]/30 shadow-[0_24px_60px_rgba(0,0,0,.55)] -rotate-[2.2deg] group-hover:rotate-0 transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)]">
             <span className="absolute top-3 left-3 z-10 font-mono text-[.62rem] font-bold tracking-[.2em] bg-[#0c121c]/85 border border-[#7ec1fb]/40 text-[#7ec1fb] px-2.5 py-1 rounded-lg">SIDE A</span>
-            {data.side1.artUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={data.side1.artUrl} alt={`${data.side1.name} album art`} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-[#1a2740] to-[#0c121c]" />
-            )}
+            <CoverArt src={data.side1.artUrl} alt={`${data.side1.name} album art`} className="w-full h-full object-cover" lazy={false}
+              fallback={<div className="w-full h-full bg-gradient-to-br from-[#1a2740] to-[#0c121c]" />} />
             {activeSide === 'side1' && (
               <div className="ww-eq absolute left-0 right-0 bottom-0 h-14 flex items-end gap-[3px] px-3.5 pb-2.5 bg-gradient-to-t from-[#08131700] to-[#070a10]/85">
                 {Array.from({ length: 12 }).map((_, i) => (
@@ -154,12 +151,8 @@ export function LiveArena({ data }: { data: LiveArenaData }) {
         <div className="flex flex-col gap-3 min-w-0 items-end text-right group">
           <div className="relative w-full max-w-[340px] aspect-square rounded-[20px] overflow-hidden border border-[#95fe7c]/35 shadow-[0_24px_60px_rgba(0,0,0,.55)] rotate-[2.2deg] group-hover:rotate-0 transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)]">
             <span className="absolute top-3 right-3 z-10 font-mono text-[.62rem] font-bold tracking-[.2em] bg-[#0c121c]/85 border border-[#95fe7c]/40 text-[#95fe7c] px-2.5 py-1 rounded-lg">SIDE B</span>
-            {data.side2.artUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={data.side2.artUrl} alt={`${data.side2.name} album art`} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-[#1a2740] to-[#0c121c]" />
-            )}
+            <CoverArt src={data.side2.artUrl} alt={`${data.side2.name} album art`} className="w-full h-full object-cover" lazy={false}
+              fallback={<div className="w-full h-full bg-gradient-to-br from-[#1a2740] to-[#0c121c]" />} />
             {activeSide === 'side2' && (
               <div className="ww-eq absolute left-0 right-0 bottom-0 h-14 flex items-end gap-[3px] px-3.5 pb-2.5 bg-gradient-to-t from-[#08131700] to-[#070a10]/85">
                 {Array.from({ length: 12 }).map((_, i) => (

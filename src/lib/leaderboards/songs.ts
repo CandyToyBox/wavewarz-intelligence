@@ -3,6 +3,8 @@ import { fetchAll } from '@/lib/supabase/fetch-all'
 import { canonicalSongKey } from '@/lib/song-identity'
 import { isBattleLive } from '@/lib/battle-metrics'
 import type { SongData, SongBattle } from '@/lib/leaderboards/song-rank'
+import { quickOutcome, sideResult, type SongResult } from '@/lib/quick-battle-outcome'
+import { stableArtUrl } from '@/lib/artwork'
 
 /** Shared song/quick-battle leaderboard computation — used by both the leaderboard page and the public API. */
 
@@ -21,6 +23,8 @@ type RawBattle = {
   unique_traders: number | null
   winner_decided: boolean | null
   winner_artist_a: number | null
+  poll_winner: string | null
+  dj_wavy_winner: string | null
 }
 
 function parseAudiusHandle(url: string | null): string | null {
@@ -43,7 +47,7 @@ export async function getSongLeaderboard(): Promise<{ songs: SongData[] }> {
   const battles = (await fetchAll((from, to) => supabase
     .from('battles')
     .select(
-      'battle_id,artist1_name,artist2_name,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_music_link,artist2_music_link,battle_duration,created_at,unique_traders,winner_decided,winner_artist_a'
+      'battle_id,artist1_name,artist2_name,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_music_link,artist2_music_link,battle_duration,created_at,unique_traders,winner_decided,winner_artist_a,poll_winner,dj_wavy_winner'
     )
     .eq('is_quick_battle', true)
     .eq('is_test_battle', false)
@@ -56,10 +60,8 @@ export async function getSongLeaderboard(): Promise<{ songs: SongData[] }> {
   const map = new Map<string, SongData>()
 
   for (const b of endedBattles) {
-    // winner_artist_a: 1 = artist A wins, 0 = artist B wins
-    const aWon = (b.winner_decided && b.winner_artist_a != null)
-      ? Number(b.winner_artist_a) === 1
-      : (b.artist1_pool ?? 0) >= (b.artist2_pool ?? 0)
+    // Ties and battles that never got a result give neither song a win or a loss.
+    const outcome = quickOutcome(b)
 
     const durationSeconds = b.battle_duration ?? 0
     const uniqueTraders   = b.unique_traders ?? 0
@@ -70,7 +72,7 @@ export async function getSongLeaderboard(): Promise<{ songs: SongData[] }> {
       pool1: number
       pool2: number
       volume1: number
-      won: boolean
+      result: SongResult
     }> = [
       {
         title: b.artist1_name,
@@ -78,7 +80,7 @@ export async function getSongLeaderboard(): Promise<{ songs: SongData[] }> {
         pool1: b.artist1_pool ?? 0,
         pool2: b.artist2_pool ?? 0,
         volume1: b.total_volume_a ?? 0,
-        won: aWon,
+        result: sideResult(outcome, 'a'),
       },
       {
         title: b.artist2_name,
@@ -86,7 +88,7 @@ export async function getSongLeaderboard(): Promise<{ songs: SongData[] }> {
         pool1: b.artist2_pool ?? 0,
         pool2: b.artist1_pool ?? 0,
         volume1: b.total_volume_b ?? 0,
-        won: !aWon,
+        result: sideResult(outcome, 'b'),
       },
     ]
 
@@ -127,7 +129,7 @@ export async function getSongLeaderboard(): Promise<{ songs: SongData[] }> {
         durationSeconds,
         createdAt: b.created_at,
         uniqueTraders,
-        won: s.won,
+        result: s.result,
       }
       entry.battles.push(battle)
     }
@@ -139,15 +141,19 @@ export async function getSongLeaderboard(): Promise<{ songs: SongData[] }> {
   // by scripts/backfill-song-registry.ts, keyed by the same canonical permalink.
   // This replaces ~hundreds of live API calls per render with one cached read.
   // Falls back gracefully (no artwork) if the table isn't populated yet.
-  const { data: registry } = await supabase
+  // fetchAll, not a plain select: the table passed 1,000 rows, and every song past
+  // the cap lost its cover, genre and artist name.
+  const registry = (await fetchAll((from, to) => supabase
     .from('song_registry')
     .select('permalink_key, title, artist_name, genre, artwork_url')
-  const regMap = new Map((registry ?? []).map(r => [r.permalink_key, r]))
+    .order('permalink_key')
+    .range(from, to))) as Array<{ permalink_key: string; title: string | null; artist_name: string | null; genre: string | null; artwork_url: string | null }>
+  const regMap = new Map(registry.map(r => [r.permalink_key, r]))
 
   for (const song of songs) {
     const r = regMap.get(song.key)
     if (r) {
-      song.artUrl = r.artwork_url ?? null
+      song.artUrl = stableArtUrl(r.artwork_url)
       song.genre = r.genre ?? null
       song.artistName = r.artist_name ?? null
       // Prefer the official Audius title over the hand-typed battle name

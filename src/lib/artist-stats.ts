@@ -1,3 +1,4 @@
+import { addResult, emptyTally, quickOutcome, sideResult, undecidedSettlement } from '@/lib/quick-battle-outcome'
 import { createClient } from '@/lib/supabase/server'
 import { getAudiusUser, getUserPfp } from '@/lib/audius'
 import { calculateArtistEarnings, getWinnerLoserPools } from '@/lib/wavewarz-math'
@@ -23,6 +24,8 @@ export type Battle = {
   artist2_pool: number
   winner_artist_a: boolean | null
   winner_decided: boolean
+  poll_winner: string | null
+  dj_wavy_winner: string | null
   is_main_battle: boolean
   is_quick_battle: boolean
   event_subtype: string
@@ -61,6 +64,10 @@ export type ArtistStats = {
   // Quick Battles only
   quickWins: number
   quickLosses: number
+  /** Nobody reached 2 of 3. Not a win or a loss. */
+  quickTies: number
+  /** Ended without ever getting a result. Not a win or a loss. */
+  quickNoResults: number
   totalVolumeSol: number
   totalEarningsSol: number
   tradingFeesSol: number
@@ -234,7 +241,7 @@ export async function getArtistStats(id: string): Promise<ArtistStats | null> {
   // W/L is tallied per EVENT (round majority within a match), same grouping
   // the artist leaderboard uses (src/lib/leaderboards/artists.ts).
   let mainWins = 0, mainLosses = 0
-  let quickWins = 0, quickLosses = 0
+  const quick = emptyTally()
   let tradingFeesSol = 0, settlementBonusSol = 0, totalVolumeSol = 0
   const wonByBattleId = new Map<number, boolean>()
 
@@ -249,7 +256,12 @@ export async function getArtistStats(id: string): Promise<ArtistStats | null> {
     const artistAWon = (b.winner_decided && b.winner_artist_a !== null)
       ? Boolean(b.winner_artist_a)
       : p1 >= p2
-    const { loserPool } = getWinnerLoserPools(p1, p2, artistAWon)
+    // Ties and no-results: no win or loss for either song. The settlement still
+    // paid out on Charts, so earnings follow the bigger pool (see
+    // quick-battle-outcome.ts); level pools were refunded, no bonus.
+    const outcome = b.is_quick_battle ? quickOutcome(b) : null
+    const undecided = outcome === 'tie' || outcome === 'none'
+    const { loserPool } = undecided ? undecidedSettlement(b) : getWinnerLoserPools(p1, p2, artistAWon)
 
     // The competitive unit of a Quick Battle is the SONG, and an artist's record
     // is the sum of their songs' outcomes. Normally the artist has one song in
@@ -273,9 +285,7 @@ export async function getArtistStats(id: string): Promise<ArtistStats | null> {
       // Battle never reaches that, and writing it twice would just overwrite.
       if (!isSelfQuickBattle) wonByBattleId.set(b.battle_id, won)
 
-      if (b.is_quick_battle) {
-        if (won) quickWins++; else quickLosses++
-      }
+      if (outcome) addResult(quick, sideResult(outcome, side))
 
       totalVolumeSol += myVolume
       const earnings = calculateArtistEarnings(myVolume, loserPool, won)
@@ -300,8 +310,8 @@ export async function getArtistStats(id: string): Promise<ArtistStats | null> {
     // an exact round tie decides neither way
   }
 
-  const wins = mainWins + quickWins
-  const losses = mainLosses + quickLosses
+  const wins = mainWins + quick.wins
+  const losses = mainLosses + quick.losses
 
   // No artist in the database has a manually-set profile_picture_url/custom_pfp_url
   // yet -- fall back to their Audius profile photo when they've linked a handle,
@@ -337,8 +347,10 @@ export async function getArtistStats(id: string): Promise<ArtistStats | null> {
     losses,
     mainWins,
     mainLosses,
-    quickWins,
-    quickLosses,
+    quickWins: quick.wins,
+    quickLosses: quick.losses,
+    quickTies: quick.ties,
+    quickNoResults: quick.noResults,
     totalVolumeSol,
     totalEarningsSol: tradingFeesSol + settlementBonusSol,
     tradingFeesSol,

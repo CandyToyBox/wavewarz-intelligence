@@ -1,5 +1,7 @@
 'use client'
 
+import { CoverArt } from '@/components/cover-art'
+import { addResult, emptyTally } from '@/lib/quick-battle-outcome'
 import { useState, useMemo } from 'react'
 import { WwIcon } from '@/components/ww-icon'
 import Link from 'next/link'
@@ -94,7 +96,7 @@ function RankIcon({ position }: { position: number }) {
 
 // ─── W-L Record badge ─────────────────────────────────────────────────────────
 
-function RecordBadge({ wins, losses }: { wins: number; losses: number }) {
+function RecordBadge({ wins, losses, ties }: { wins: number; losses: number; ties: number }) {
   const total = wins + losses
   const winPct = total > 0 ? Math.round((wins / total) * 100) : 0
   return (
@@ -103,8 +105,9 @@ function RecordBadge({ wins, losses }: { wins: number; losses: number }) {
         <span className="text-[#7ec1fb] font-bold">{wins}W</span>
         <span className="text-muted-foreground mx-0.5">–</span>
         <span className="text-red-400 font-bold">{losses}L</span>
+        {ties > 0 && <><span className="text-muted-foreground mx-0.5">–</span><span className="text-white font-bold">{ties}T</span></>}
       </p>
-      <p className="text-[11px] font-mono text-muted-foreground mt-0.5">{winPct}% win rate</p>
+      <p className="text-[11px] font-mono text-muted-foreground mt-0.5">{total > 0 ? `${winPct}% win rate` : 'no winner yet'}</p>
     </div>
   )
 }
@@ -144,6 +147,7 @@ function HeatBar({ heat }: { heat: number }) {
 // ─── Song row ─────────────────────────────────────────────────────────────────
 
 type RankedSong = SongData & {
+  ties: number
   wins: number; losses: number
   totalBattles: number; totalVolume: number; score: number
 }
@@ -166,21 +170,14 @@ function SongRow({
       <RankIcon position={index} />
 
       {/* Album art */}
-      {song.artUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={song.artUrl}
-          alt={song.songTitle}
-          className="w-10 h-10 rounded-lg object-cover border border-border/60 shrink-0"
-        />
-      ) : (
+      <CoverArt src={song.artUrl} alt={song.songTitle} className="w-10 h-10 rounded-lg object-cover border border-border/60 shrink-0" fallback={
         <div
           className="w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 font-display font-bold text-base"
           style={{ backgroundColor: `${color}18`, borderColor: `${color}40`, color }}
         >
           {initial}
         </div>
-      )}
+      } />
 
       {/* Title + meta */}
       <div className="flex-1 min-w-0">
@@ -216,7 +213,7 @@ function SongRow({
       {view === 'trending' && <HeatBar heat={heat} />}
 
       {/* W-L record */}
-      <RecordBadge wins={song.wins} losses={song.losses} />
+      <RecordBadge wins={song.wins} losses={song.losses} ties={song.ties} />
 
       {/* Volume */}
       <VolDisplay sol={song.totalVolume} />
@@ -237,11 +234,11 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
       .map(s => {
         const fb = s.battles.filter(b => new Date(b.createdAt).getTime() >= cutoff)
         if (!fb.length) return null
-        const wins   = fb.filter(b => b.won).length
-        const losses = fb.length - wins
+        const tally = emptyTally()
+        for (const b of fb) addResult(tally, b.result)
         const vol    = fb.reduce((a, b) => a + b.volume1, 0)
         const score  = trendingScore(fb)
-        return { ...s, wins, losses, totalBattles: fb.length, totalVolume: vol, score }
+        return { ...s, ...tally, totalBattles: fb.length, totalVolume: vol, score }
       })
       .filter(Boolean)
       .sort((a, b) => b!.score - a!.score) as RankedSong[]
@@ -376,18 +373,14 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
                 <div key={genre} className="flex items-center gap-3 px-4 py-3 hover:bg-white/[0.03] transition-colors anim-fade-up"
                   style={{ animationDelay: `${i * 0.05}s` }}>
                   <RankIcon position={i} />
-                  {song.artUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={song.artUrl} alt={song.songTitle}
-                      className="w-10 h-10 rounded-lg object-cover border border-border/60 shrink-0" />
-                  ) : (
+                  <CoverArt src={song.artUrl} alt={song.songTitle} className="w-10 h-10 rounded-lg object-cover border border-border/60 shrink-0" fallback={
                     <div
                       className="w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 font-display font-bold text-base"
                       style={{ backgroundColor: `${letterColor(genre.charAt(0))}18`, borderColor: `${letterColor(genre.charAt(0))}40`, color: letterColor(genre.charAt(0)) }}
                     >
                       {song.songTitle.charAt(0).toUpperCase()}
                     </div>
-                  )}
+                  } />
                   <div className="flex-1 min-w-0">
                     {song.musicLink ? (
                       <a href={song.musicLink} target="_blank" rel="noreferrer"
@@ -408,7 +401,7 @@ export default function QBChartsPreview({ songs }: { songs: SongData[] }) {
                       {song.handle && <span className="text-[11px] text-muted-foreground">@{song.handle}</span>}
                     </div>
                   </div>
-                  <RecordBadge wins={song.wins} losses={song.losses} />
+                  <RecordBadge wins={song.wins} losses={song.losses} ties={song.ties} />
                   <VolDisplay sol={song.totalVolume} />
                 </div>
               ))}

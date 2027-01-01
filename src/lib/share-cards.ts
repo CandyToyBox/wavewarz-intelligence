@@ -4,6 +4,7 @@
 //
 // Wording rules (homepage copy, Nov 11 2026): artists get paid win or lose; no profit, ROI or "winnings"
 // language; trader results are not shared as cards at all.
+import { quickOutcome, undecidedSettlement, wonWithoutPick } from '@/lib/quick-battle-outcome'
 import { createClient } from '@/lib/supabase/server'
 import { fetchAll } from '@/lib/supabase/fetch-all'
 import { platformMetrics, type MetricsBattle } from '@/lib/battle-metrics'
@@ -68,18 +69,25 @@ async function battleCard(id: string): Promise<ShareCard | null> {
   const p1 = b.artist1_pool ?? 0, p2 = b.artist2_pool ?? 0
   const vol1 = b.total_volume_a ?? 0, vol2 = b.total_volume_b ?? 0
   const totalVol = vol1 + vol2
-  const decided = b.winner_decided === true
-  const a1Won = decided ? Number(b.winner_artist_a) === 1 : p1 >= p2
-  const { loserPool } = getWinnerLoserPools(p1, p2, a1Won)
-  const earnA = calculateArtistEarnings(vol1, decided ? loserPool : 0, a1Won).totalSol
-  const earnB = calculateArtistEarnings(vol2, decided ? loserPool : 0, !a1Won).totalSol
+  // A tie is finished but has no winner; its settlement paid out on Charts.
+  const outcome = b.is_quick_battle === true ? quickOutcome(b) : null
+  const tie = outcome === 'tie'
+  // No DJ Wavy pick: wavewarz.com leaves the battle open and Charts decide it.
+  const noPickWin = outcome !== null && wonWithoutPick(b)
+  const decided = noPickWin || (b.winner_decided === true && !tie)
+  const paidOut = undecidedSettlement(b)
+  const a1Won = tie ? paidOut.paidA : noPickWin ? outcome === 'a' : decided ? Number(b.winner_artist_a) === 1 : p1 >= p2
+  const loserPool = tie ? paidOut.loserPool : decided ? getWinnerLoserPools(p1, p2, a1Won).loserPool : 0
+  const earnA = calculateArtistEarnings(vol1, loserPool, a1Won).totalSol
+  const earnB = calculateArtistEarnings(vol2, loserPool, !a1Won).totalSol
   const nameA = (b.artist1_name ?? 'Side A').trim(), nameB = (b.artist2_name ?? 'Side B').trim()
   const type = b.is_quick_battle ? 'Quick Battle' : b.is_community_battle ? 'Community Battle' : 'Main Event'
   const winner = a1Won ? nameA : nameB
-  const ended = decided || ['ended', 'completed', 'settled'].includes(String(b.status ?? '').toLowerCase())
+  const ended = decided || tie || ['ended', 'completed', 'settled'].includes(String(b.status ?? '').toLowerCase())
 
   const heroes: ShareHero[] = []
   const paid = earnA + earnB > 0
+  if (tie) heroes.push({ key: 'result', label: `${type} result`, value: 'Tie', sub: paid ? 'No song reached 2 of 3. Both artists got paid.' : 'No song reached 2 of 3.' })
   if (decided) heroes.push({ key: 'result', label: `${type} result`, value: winner, sub: paid ? `took battle #${bid}. Both artists got paid.` : `took battle #${bid}.` })
   if (paid) heroes.push({ key: 'artists', label: 'Paid to both artists', value: sol(earnA + earnB), unit: 'SOL', sub: `${nameA} ${sol(earnA)} · ${nameB} ${sol(earnB)}` })
   if (totalVol > 0) heroes.push({ key: 'volume', label: 'Traded on the music', value: sol(totalVol), unit: 'SOL', sub: `${nameA} ${sol(vol1)} · ${nameB} ${sol(vol2)}` })
@@ -88,18 +96,19 @@ async function battleCard(id: string): Promise<ShareCard | null> {
 
   return {
     kind: 'battle', id: String(bid), path: `/battles/${bid}`,
-    badge: decided ? `${type} · settled` : ended ? `${type} · ended` : `${type} · live`,
+    badge: tie ? `${type} · tie` : decided ? `${type} · settled` : ended ? `${type} · ended` : `${type} · live`,
     title: `${nameA} vs ${nameB}`,
     sides: [nameA, nameB],
     heroes,
     stats: [
       { k: 'Battle', v: `#${bid}` },
-      { k: 'Winner', v: decided ? winner : ended ? 'No majority' : 'Live now' },
+      { k: 'Winner', v: tie ? 'Tie' : decided ? winner : ended ? 'No majority' : 'Live now' },
       { k: 'Traded', v: `${sol(totalVol)} SOL` },
       { k: 'To artists', v: `${sol(earnA + earnB)} SOL` },
     ],
     shareText: decided
       ? `${winner} took the ${type} on WaveWarZ: ${nameA} vs ${nameB}.${paid ? ' Both artists got paid.' : ''} Full stats:`
+      : tie ? `${nameA} vs ${nameB} ended in a tie on WaveWarZ.${paid ? ' Both artists got paid.' : ''} Full stats:`
       : `${nameA} vs ${nameB} on WaveWarZ. Every trade pays the artists. Full stats:`,
   }
 }
@@ -114,13 +123,13 @@ async function artistCard(id: string): Promise<ShareCard | null> {
     title: s.displayName,
     heroes: [
       { key: 'earned', label: 'Earned on WaveWarZ', value: sol(s.totalEarningsSol), unit: 'SOL', sub: `${sol(s.tradingFeesSol)} from trades · ${sol(s.settlementBonusSol)} from settlements` },
-      { key: 'record', label: 'Battle record', value: `${s.wins}-${s.losses}`, sub: played ? `${plural(s.mainWins + s.mainLosses, 'Main Event')} · ${plural(s.quickWins + s.quickLosses, 'Quick Battle')}` : 'first battle coming up' },
+      { key: 'record', label: 'Battle record', value: `${s.wins}-${s.losses}`, sub: played ? `${plural(s.mainWins + s.mainLosses, 'Main Event')} · ${plural(s.quickWins + s.quickLosses + s.quickTies + s.quickNoResults, 'Quick Battle')}` : 'first battle coming up' },
       { key: 'volume', label: 'Traded on their music', value: sol(s.totalVolumeSol), unit: 'SOL', sub: 'every trade pays the artist 1%' },
     ],
     stats: [
       { k: 'Record', v: `${s.wins}-${s.losses}` },
       { k: 'Main Events', v: `${s.mainWins}-${s.mainLosses}` },
-      { k: 'Quick Battles', v: `${s.quickWins}-${s.quickLosses}` },
+      { k: 'Quick Battles', v: `${s.quickWins}-${s.quickLosses}${s.quickTies ? `-${s.quickTies}` : ''}` },
       { k: 'Earned', v: `${sol(s.totalEarningsSol)} SOL` },
     ],
     shareText: `${s.displayName} has earned ${sol(s.totalEarningsSol)} SOL battling on WaveWarZ (${s.wins}-${s.losses}). Artist card:`,

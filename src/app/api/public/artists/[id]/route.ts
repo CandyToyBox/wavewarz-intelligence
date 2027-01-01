@@ -103,6 +103,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
         quickBattle: {
           wins: stats.quickWins,
           losses: stats.quickLosses,
+          ties: stats.quickTies,
+          noResults: stats.quickNoResults,
           battles: stats.quickBattles.length,
         },
       },

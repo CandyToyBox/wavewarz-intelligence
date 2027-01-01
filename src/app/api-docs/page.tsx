@@ -377,7 +377,7 @@ export default function ApiDocsPage() {
       "musicLink": "https://audius.co/GodclouD/fuck-yo-feelingz",
       "genre": "Electronic",
       "artUrl": "https://...",
-      "battles": 22, "wins": 16, "losses": 6, "winRate": 73,
+      "battles": 30, "wins": 21, "losses": 6, "ties": 3, "noResults": 0, "winRate": 78,
       "totalVolumeSol": 8.6312, "totalUniqueTraders": 30,
       "lastPlayed": "2026-07-17T01:50:56.696344+00:00"
     }

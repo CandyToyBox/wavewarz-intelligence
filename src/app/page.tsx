@@ -9,6 +9,8 @@ import { shareOgImages } from '@/lib/share-options'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { resolveAudiusTrack } from '@/lib/audius'
+import { stableArtUrl } from '@/lib/artwork'
+import { quickOutcome, sideResult } from '@/lib/quick-battle-outcome'
 import QBChartsPreview from '@/app/qb-charts-preview'
 import type { SongData, SongBattle } from '@/app/leaderboards/songs/SongChartsClient'
 import type { PinnedEvent } from '@/config/pinned-event'
@@ -115,7 +117,7 @@ async function getQuickBattleData(): Promise<SongData[]> {
     const thirtyDaysAgo = new Date(Date.now() - 30 * 86_400_000).toISOString()
     const { data } = await supabase
       .from('battles')
-      .select('battle_id,artist1_name,artist2_name,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_music_link,artist2_music_link,battle_duration,created_at,unique_traders,winner_decided,winner_artist_a')
+      .select('battle_id,artist1_name,artist2_name,artist1_pool,artist2_pool,total_volume_a,total_volume_b,artist1_music_link,artist2_music_link,battle_duration,created_at,unique_traders,winner_decided,winner_artist_a,poll_winner,dj_wavy_winner')
       .eq('is_quick_battle', true)
       .eq('is_test_battle', false)
       .gte('created_at', thirtyDaysAgo)
@@ -128,15 +130,13 @@ async function getQuickBattleData(): Promise<SongData[]> {
     const map = new Map<string, SongData>()
 
     for (const b of battles) {
-      const aWon = (b.winner_decided && b.winner_artist_a != null)
-        ? Number(b.winner_artist_a) === 1
-        : (b.artist1_pool ?? 0) >= (b.artist2_pool ?? 0)
+      const outcome = quickOutcome(b)
       const durationSeconds = b.battle_duration ?? 0
       const uniqueTraders   = b.unique_traders ?? 0
 
       const sides = [
-        { title: b.artist1_name, musicLink: b.artist1_music_link, pool1: b.artist1_pool ?? 0, pool2: b.artist2_pool ?? 0, volume1: b.total_volume_a ?? 0, won: aWon },
-        { title: b.artist2_name, musicLink: b.artist2_music_link, pool1: b.artist2_pool ?? 0, pool2: b.artist1_pool ?? 0, volume1: b.total_volume_b ?? 0, won: !aWon },
+        { title: b.artist1_name, musicLink: b.artist1_music_link, pool1: b.artist1_pool ?? 0, pool2: b.artist2_pool ?? 0, volume1: b.total_volume_a ?? 0, result: sideResult(outcome, 'a') },
+        { title: b.artist2_name, musicLink: b.artist2_music_link, pool1: b.artist2_pool ?? 0, pool2: b.artist1_pool ?? 0, volume1: b.total_volume_b ?? 0, result: sideResult(outcome, 'b') },
       ]
 
       for (const s of sides) {
@@ -148,7 +148,7 @@ async function getQuickBattleData(): Promise<SongData[]> {
         }
         const entry = map.get(key)!
         if (!entry.musicLink && s.musicLink) { entry.musicLink = s.musicLink; entry.handle = handle }
-        const battle: SongBattle = { battleId: b.battle_id, pool1: s.pool1, pool2: s.pool2, volume1: s.volume1, durationSeconds, createdAt: b.created_at, uniqueTraders, won: s.won }
+        const battle: SongBattle = { battleId: b.battle_id, pool1: s.pool1, pool2: s.pool2, volume1: s.volume1, durationSeconds, createdAt: b.created_at, uniqueTraders, result: s.result }
         entry.battles.push(battle)
       }
     }
@@ -156,9 +156,17 @@ async function getQuickBattleData(): Promise<SongData[]> {
     const songs = Array.from(map.values())
     const uniqueLinks = [...new Set(songs.map(s => s.musicLink).filter(Boolean) as string[])]
     const trackMap = new Map<string, { artUrl: string | null; genre: string | null; artistName: string | null }>()
+    // Saved covers first (same table as the Song Charts); a live Audius lookup only for songs not saved yet.
+    const keyOf = new Map(uniqueLinks.map(link => [link, canonicalSongKey(link, null)]))
+    const { data: saved } = uniqueLinks.length
+      ? await supabase.from('song_registry').select('permalink_key,artwork_url,genre,artist_name').in('permalink_key', [...new Set(keyOf.values())])
+      : { data: [] }
+    const savedByKey = new Map((saved ?? []).map(r => [r.permalink_key as string, r]))
     await Promise.all(uniqueLinks.map(async (link) => {
+      const hit = savedByKey.get(keyOf.get(link)!)
+      if (hit) { trackMap.set(link, { artUrl: stableArtUrl(hit.artwork_url), genre: hit.genre ?? null, artistName: hit.artist_name ?? null }); return }
       const track = await resolveAudiusTrack(link)
-      trackMap.set(link, { artUrl: track?.artwork?.['480x480'] ?? null, genre: track?.genre ?? null, artistName: track?.user?.name ?? null })
+      trackMap.set(link, { artUrl: stableArtUrl(track?.artwork?.['480x480']), genre: track?.genre ?? null, artistName: track?.user?.name ?? null })
     }))
     for (const song of songs) {
       if (song.musicLink) {
@@ -208,7 +216,7 @@ async function getLiveArena(totalBattles: number): Promise<LiveArenaData | null>
       side1: {
         name: candidate.artist1_name ?? 'Side A',
         handle: parseAudiusHandle(candidate.artist1_music_link),
-        artUrl: track1?.artwork?.['480x480'] ?? registry1?.data?.artwork_url ?? null,
+        artUrl: stableArtUrl(track1?.artwork?.['480x480'] ?? registry1?.data?.artwork_url),
         poolSol: candidate.artist1_pool ?? 0,
         // Only Quick Battles play song1 then song2 sequentially -- Main/Community
         // events don't, so leave duration undefined and the arena falls back to
@@ -218,7 +226,7 @@ async function getLiveArena(totalBattles: number): Promise<LiveArenaData | null>
       side2: {
         name: candidate.artist2_name ?? 'Side B',
         handle: parseAudiusHandle(candidate.artist2_music_link),
-        artUrl: track2?.artwork?.['480x480'] ?? registry2?.data?.artwork_url ?? null,
+        artUrl: stableArtUrl(track2?.artwork?.['480x480'] ?? registry2?.data?.artwork_url),
         poolSol: candidate.artist2_pool ?? 0,
         durationSec: candidate.is_quick_battle ? (track2?.duration ?? null) : null,
       },

@@ -26,7 +26,7 @@ export async function followBattle(battleId, theme, onEvent) {
     // Finished battle: replay every stored trade, then show the stored result.
     const { events, outcome } = await fetch(\`\${BASE}/\${battleId}/events?history=1&theme=\${theme}\`).then(r => r.json())
     for (const e of events) onEvent(e)
-    return outcome // { winner: 'A' | 'B', factors } or null
+    return outcome // { winner: 'A' | 'B' | 'tie', factors } or null
   }
 
   // Live battle: get a cursor, then poll for new trades every few seconds.

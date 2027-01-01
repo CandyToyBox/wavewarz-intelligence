@@ -89,10 +89,12 @@ async function main() {
   console.log(`Unique Audius songs: ${uniq.size}`)
 
   // Skip already-resolved unless --refresh
-  let skip = new Set<string>()
-  if (!refresh) {
-    const { data } = await s.from('song_registry').select('permalink_key')
-    skip = new Set((data ?? []).map(r => r.permalink_key))
+  const skip = new Set<string>()
+  for (let at = 0; !refresh; at += 1000) {   // in pages: a plain select stops at 1,000 rows
+    const { data, error } = await s.from('song_registry').select('permalink_key').order('permalink_key').range(at, at + 999)
+    if (error) throw error
+    for (const r of data) skip.add(r.permalink_key)
+    if (data.length < 1000) break
   }
 
   let done = 0, failed = 0, skipped = 0
