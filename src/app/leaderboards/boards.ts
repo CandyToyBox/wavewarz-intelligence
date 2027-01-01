@@ -72,8 +72,8 @@ export const BOARDS: Board[] = [
     label: 'Partner Arenas',
     title: ['Partner', 'Arenas'],
     accent: '#2dd4bf',
-    desc: 'Arenas that run battles on the WaveWarZ program, ranked by battles and SOL paid out onchain.',
-    stats: ['Battles run on the program', 'SOL paid out, read from each battle account', 'Where the arena\'s battles are listed'],
+    desc: 'Arenas that run battles on the WaveWarZ program, ranked by battles and the SOL traders claimed onchain.',
+    stats: ['Battles run on the program', 'SOL claimed by traders, read from each battle account', 'Volume and artist fees, where every trade is recorded'],
   },
 ]
 
