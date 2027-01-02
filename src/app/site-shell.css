@@ -168,6 +168,21 @@ body { background: transparent !important; }
 .ww-hl-list li:first-child .ww-hl-row { border-top: 0; }
 .ww-hl-row:focus-visible { outline-offset: 0; }
 @media (hover: hover) and (pointer: fine) { a.ww-hl-row:hover .ww-hl-t { color: #95fe7c; } }
+/* rows with their own music links: the title link covers the row, the logos sit above it */
+.ww-hl-row.has-logos { position: relative; }
+.ww-hl-open { color: inherit; text-decoration: none; }
+.ww-hl-open::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
+.ww-hl-open:focus-visible { outline: none; }
+.ww-hl-open:focus-visible::after { outline: 2px solid #95fe7c; }
+.ww-hl-row.has-logos .ww-mls { position: relative; z-index: 1; align-self: flex-start; margin: 2px 0 0 -6px; }
+@media (hover: hover) and (pointer: fine) { .ww-hl-row.has-logos:hover .ww-hl-open { color: #95fe7c; } }
+/* small Audius and Spotify logos: 18px drawn, 30px to tap (44px tall on touch screens) */
+.ww-mls { display: inline-flex; align-items: center; }
+.ww-ml { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; opacity: .85; transition: opacity .2s ease; }
+.ww-ml img, .ww-ml svg { display: block; width: 18px; height: 18px; }
+.ww-ml:focus-visible { opacity: 1; outline: 2px solid #95fe7c; outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .ww-ml:hover { opacity: 1; } }
+@media (pointer: coarse) { .ww-ml { width: 44px; height: 44px; } .ww-hl-row.has-logos .ww-mls { margin: 0 0 -8px -13px; } }
 .ww-hl-rk { font: 700 1.1rem 'Space Grotesk', sans-serif; color: #f2a74b; text-align: center; font-variant-numeric: tabular-nums; }
 .ww-hl-art { position: relative; width: 58px; height: 58px; border-radius: 50%; padding: 3px; background: var(--chrome); box-shadow: 0 8px 18px rgba(0, 0, 0, .55); }
 .ww-hl-art b, .ww-hl-art.pair i b { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #0c121c; }
@@ -601,11 +616,12 @@ body { background: transparent !important; }
 .bt-side.b .bt-cover-wid { right: auto; left: -10px; }
 .bt-side-txt { min-width: 0; display: grid; align-content: start; gap: 6px; }
 .bt-side.b .bt-side-txt { justify-items: end; }
+.bt-side.b .bt-by-row { justify-content: flex-end; }
 .bt-win { justify-self: start; display: inline-block; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--side) 16%, transparent); color: var(--side); font: 600 .7rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
 .bt-side.b .bt-win { justify-self: end; }
 .bt-name { margin: 0; font: 700 1.15rem/1.2 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: #fff; overflow-wrap: anywhere; text-wrap: balance; }
 .bt-by { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; font: 400 .8rem 'Outfit', sans-serif; color: #b6c3d1; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bt-by:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.bt-by-row { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; max-width: 100%; }
 .bt-by-pfp { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; background: #0c121c; font: 700 .7rem 'Space Grotesk', sans-serif; color: var(--side); }
 .bt-nums { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 6px 0 0; }
 .bt-side.b .bt-nums { justify-content: flex-end; }
@@ -660,7 +676,7 @@ body { background: transparent !important; }
 .bt-receipts-k { font: 500 .7rem 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #8d9bb0; margin-right: 4px; }
 .bt-rcpt { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(126, 193, 251, .28); color: #7ec1fb; font: 500 .8rem 'Outfit', sans-serif; text-decoration: none; transition: background-color .15s ease, border-color .15s ease; }
 .bt-rcpt:hover { background: rgba(126, 193, 251, .1); border-color: rgba(126, 193, 251, .5); }
-.bt-rcpt:focus-visible, .bt-wallet a:focus-visible, .bt-wallet button:focus-visible, .bt-by:focus-visible, .bt-link:focus-visible { outline: 2px solid #95fe7c; outline-offset: 2px; }
+.bt-rcpt:focus-visible, .bt-wallet a:focus-visible, .bt-wallet button:focus-visible, .bt-link:focus-visible { outline: 2px solid #95fe7c; outline-offset: 2px; }
 
 /* events */
 .bt-ev-top { display: grid; grid-template-columns: 272px minmax(0, 1fr); }

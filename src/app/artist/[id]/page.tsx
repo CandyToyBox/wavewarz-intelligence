@@ -3,6 +3,8 @@ import { addResult, emptyTally, quickOutcome, sideResult, winRateOf, type Tally 
 import { stableArtUrl } from '@/lib/artwork'
 import { canonicalSongKey } from '@/lib/song-identity'
 import { resolveAudiusTrack } from '@/lib/audius'
+import { spotifyForArtist } from '@/lib/spotify-links'
+import { AudiusLogo, SongLogos, SpotifyLogo } from '@/components/music-logos'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
 import { formatSol } from '@/lib/wavewarz-math'
 import { getArtistStats, isUUID, type Battle } from '@/lib/artist-stats'
@@ -47,6 +49,7 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
 
   const totalUsd = stats.totalEarningsSol * solPrice
   const spotifyStreams = Math.floor(totalUsd / 0.003)
+  const spotifyUrl = spotifyForArtist(stats.audiusHandle, stats.profileId)
   const completedBattles = stats.wins + stats.losses
   const winRate = completedBattles > 0
     ? Math.round((stats.wins / completedBattles) * 100)
@@ -71,7 +74,8 @@ export default async function ArtistProfilePage({ params }: { params: Promise<{ 
           : <span>Sub-profile</span>}
         social={<>
           {stats.twitterHandle && <SocialIcon href={`https://x.com/${stats.twitterHandle}`} label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></SocialIcon>}
-          {stats.audiusHandle && <SocialIcon href={`https://audius.co/${stats.audiusHandle}`} label="Audius"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.5 14.5L8 12l7.5-4.5v9z"/></SocialIcon>}
+          {stats.audiusHandle && <a href={`https://audius.co/${stats.audiusHandle}`} target="_blank" rel="noreferrer" aria-label="Audius" title="Audius"><AudiusLogo size={16} /></a>}
+          {spotifyUrl && <a href={spotifyUrl} target="_blank" rel="noreferrer" aria-label="Spotify" title="Spotify"><SpotifyLogo size={16} /></a>}
           {stats.youtubeUrl && <SocialIcon href={stats.youtubeUrl} label="YouTube"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></SocialIcon>}
           {stats.instagramHandle && <SocialIcon href={`https://instagram.com/${stats.instagramHandle}`} label="Instagram"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></SocialIcon>}
           {stats.tiktokHandle && <SocialIcon href={`https://tiktok.com/@${stats.tiktokHandle}`} label="TikTok"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></SocialIcon>}
@@ -324,12 +328,15 @@ async function QuickBattleSongTable({ battles, allWallets, solPrice }: {
                       {s.musicLink ? (
                         <a href={s.musicLink} target="_blank" rel="noreferrer"
                           className="font-display font-bold text-white hover:text-[#7ec1fb] transition-colors text-sm leading-tight block">
-                          {s.title} ↗
+                          {s.title}
                         </a>
                       ) : (
                         <span className="font-display font-bold text-white text-sm">{s.title}</span>
                       )}
-                      <span className="text-[11px] text-muted-foreground">{total} battles</span>
+                      <span className="flex items-center gap-2">
+                        <span className="text-[11px] text-muted-foreground">{total} {total === 1 ? 'battle' : 'battles'}</span>
+                        <SongLogos title={s.title} musicLink={s.musicLink} />
+                      </span>
                     </div>
                   </div>
                 </td>
