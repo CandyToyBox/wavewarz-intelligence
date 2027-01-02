@@ -5,6 +5,7 @@ import { canonicalSongKey } from '@/lib/song-identity'
 import { getLiveSolPrice, solToUsd } from '@/lib/coingecko'
 import { formatSol, calculateArtistEarnings, calculatePlatformRevenue, calculateSettlementBreakdown, getWinnerLoserPools } from '@/lib/wavewarz-math'
 import { resolveAudiusTrack } from '@/lib/audius'
+import { ArtistLogos } from '@/components/music-logos'
 import { getBattleAddress, getBattleVaultAddress, getArtistAMintAddress, getArtistBMintAddress, PROGRAM_ID } from '@/lib/solana/pda'
 import { Badge } from '@/components/ui/badge'
 import { ShareStatz } from '@/components/share-statz'
@@ -838,19 +839,14 @@ function ArtistProfileCard({
         )}
 
         {/* Social links */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {profile?.twitter_handle && (
             <a href={`https://x.com/${profile.twitter_handle}`} target="_blank" rel="noreferrer"
               className="text-[11px] text-[#7ec1fb] hover:text-white transition-colors border border-[#7ec1fb]/20 rounded px-1.5 py-0.5">
               @{profile.twitter_handle}
             </a>
           )}
-          {profile?.audius_handle && (
-            <a href={`https://audius.co/${profile.audius_handle}`} target="_blank" rel="noreferrer"
-              className="text-[11px] text-[#7ec1fb] hover:text-white transition-colors border border-[#7ec1fb]/20 rounded px-1.5 py-0.5">
-              Audius ↗
-            </a>
-          )}
+          <ArtistLogos name={displayName} audius={profile?.audius_handle} profileId={profile?.artist_id} />
         </div>
 
         {wallet && !profile?.twitter_handle && !profile?.audius_handle && (

@@ -1,6 +1,7 @@
 // One row of the song chart. A plain module (no 'use client'): it only renders the RankRow client component,
 // so the Songs board and the landing page can both use it.
 import { RankRow } from '@/components/rank-list'
+import { SongLogos } from '@/components/music-logos'
 import { relativeHeat, timeAgo, formatSolShort, recordText, type RankedSong, type Category } from '@/lib/leaderboards/song-rank'
 
 export function songRow(song: RankedSong, rank: number, category: Category, maxScore: number) {
@@ -17,6 +18,7 @@ export function songRow(song: RankedSong, rank: number, category: Category, maxS
     : [`${song.wins} ${song.wins === 1 ? 'win' : 'wins'}`, `${Math.round(song.winRate)}% win rate`, [{ k: 'Heat', v: String(heat) }, traded]]
   return (
     <RankRow key={song.key} rank={rank} art={song.artUrl} cover href={song.musicLink ?? undefined} external
-      title={song.songTitle} sub={sub} extras={extras} stat={stat} small={small} />
+      title={song.songTitle} sub={sub} extras={extras} stat={stat} small={small}
+      logos={song.musicLink ? <SongLogos title={song.songTitle} musicLink={song.musicLink} /> : undefined} />
   )
 }

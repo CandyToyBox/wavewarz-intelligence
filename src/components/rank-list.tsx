@@ -34,7 +34,7 @@ function Pic({ src }: { src: string | null | undefined }) {
 
 export type RankExtra = { k: string; v: ReactNode }
 
-export function RankRow({ rank, art, cover, pair, title, sub, extras, stat, small, href, external }: {
+export function RankRow({ rank, art, cover, pair, title, sub, extras, stat, small, href, external, logos }: {
   rank: number
   art?: string | null
   /** draw the art as a CD jewel case (songs) instead of the round chrome avatar (people) */
@@ -47,6 +47,8 @@ export function RankRow({ rank, art, cover, pair, title, sub, extras, stat, smal
   small: string
   href?: string
   external?: boolean
+  /** small links of their own (Audius, Spotify) under the title; the rest of the row still opens href */
+  logos?: ReactNode
 }) {
   const body = (
     <>
@@ -57,8 +59,9 @@ export function RankRow({ rank, art, cover, pair, title, sub, extras, stat, smal
         ? <span className="ww-hl-art pair" aria-hidden="true"><i><Pic src={pair[0]} /></i><i><Pic src={pair[1]} /></i></span>
         : <span className="ww-hl-art" aria-hidden="true"><Pic src={art} /></span>}
       <span className="ww-hl-tx">
-        <span className="ww-hl-t">{title}</span>
+        <span className="ww-hl-t">{logos && href ? <a className="ww-hl-open" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{title}</a> : title}</span>
         {sub && <span className="ww-hl-s">{sub}</span>}
+        {logos}
       </span>
       <span className="ww-hl-x">
         {extras?.map(e => <span key={e.k}><b>{e.v}</b><small>{e.k}</small></span>)}
@@ -68,11 +71,11 @@ export function RankRow({ rank, art, cover, pair, title, sub, extras, stat, smal
   )
   return (
     <li>
-      {href
+      {href && !logos
         ? external
           ? <a className="ww-hl-row" href={href} target="_blank" rel="noopener noreferrer">{body}</a>
           : <Link className="ww-hl-row" href={href}>{body}</Link>
-        : <div className="ww-hl-row">{body}</div>}
+        : <div className={logos ? 'ww-hl-row has-logos' : 'ww-hl-row'}>{body}</div>}
     </li>
   )
 }

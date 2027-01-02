@@ -146,7 +146,7 @@ export default function SongChartsClient({ songs }: { songs: SongData[] }) {
       <LeaderboardNav />
 
       <BoardHead k="songs" aside={<BoardFigure label="Charted" value={songs.length} unit={songs.length === 1 ? 'song' : 'songs'} />}>
-        Every song that has played a Quick Battle. Tap a song to listen on Audius.
+        Every song that has played a Quick Battle. Tap a logo to hear the song.
       </BoardHead>
 
       {category === 'genre'

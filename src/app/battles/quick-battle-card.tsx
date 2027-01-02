@@ -3,6 +3,7 @@
 // A Quick Battle as a two-side scoreboard: song A (blue) on the left, song B (green) on the right, the decided
 // result and its three factors in the middle, then every money number in one ledger and the onchain receipts.
 // Winner logic is unchanged (decided 2-of-3 from page.tsx); this file only presents it. Styles: .bt-* in site-shell.css.
+import { SongLogos } from '@/components/music-logos'
 import { Cd } from '@/components/cd'
 import type { QuickOutcome } from '@/lib/quick-battle-outcome'
 import type { CSSProperties } from 'react'
@@ -218,9 +219,10 @@ function Side({ side, title, art, wavid, pfp, handle, link, win, pool, earned }:
         {win && <span className="bt-win"><WwIcon name="trophy" size={14} />Winner</span>}
         <h3 className="bt-name">{title}</h3>
         {handle && link && (
-          <a className="bt-by" href={link} target="_blank" rel="noreferrer">
-            <Pfp className="bt-by-pfp" src={pfp} name={handle} />@{handle} on Audius
-          </a>
+          <div className="bt-by-row">
+            <span className="bt-by"><Pfp className="bt-by-pfp" src={pfp} name={handle} />@{handle}</span>
+            <SongLogos title={title} musicLink={link} />
+          </div>
         )}
         <dl className="bt-nums">
           <div><dt><WwIcon name="chart" size={14} />Final pool</dt><dd><b>◎{pool[0]}</b><small>{pool[1]}</small></dd></div>
