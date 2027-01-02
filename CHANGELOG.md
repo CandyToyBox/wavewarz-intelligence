@@ -16,7 +16,7 @@ buried here.
 
 **Small Audius and Spotify logos on the music.** Song charts, the Battles feed, battle
 pages and artist pages show a logo for each place the music plays, in place of the words
-"on Audius". 134 battle songs open on the exact Spotify track. Other songs by those
+"on Audius". 188 battle songs open on the exact Spotify track. Other songs by those
 artists open the artist's Spotify page, and songs with no Spotify match show Audius only.
 Getting Started uses logos too, and links the playlist with all the WaveWarZ artists.
 
